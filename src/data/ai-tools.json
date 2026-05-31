@@ -1,0 +1,2312 @@
+[
+  {
+    "name": "Cursor",
+    "slug": "cursor",
+    "tagline": "The ultimate ai ide for modern developers.",
+    "description": "Cursor is a powerful AI tool designed to supercharge your workflow in the AI IDEs space. It leverages advanced LLMs to automate tedious tasks, improve code quality, and boost your daily productivity.",
+    "category": "AI IDEs",
+    "pricing": "Freemium",
+    "url": "https://cursor.example.com",
+    "tags": [
+      "AI",
+      "Developer Tool",
+      "AI IDEs"
+    ],
+    "rating": {
+      "design": 8,
+      "features": 8,
+      "pricing": 9,
+      "easeOfUse": 9,
+      "overall": 8
+    },
+    "pros": [
+      "Significantly boosts productivity",
+      "Deep context understanding",
+      "Regular feature updates"
+    ],
+    "cons": [
+      "Can occasionally hallucinate",
+      "Requires internet connection",
+      "Premium features can be pricey"
+    ],
+    "pricingTiers": [
+      {
+        "name": "Free Tier",
+        "price": "$0/mo",
+        "features": [
+          "Basic completions",
+          "Community support"
+        ]
+      },
+      {
+        "name": "Pro Tier",
+        "price": "$20/mo",
+        "features": [
+          "Advanced model access",
+          "Unlimited usage",
+          "Priority support"
+        ]
+      }
+    ],
+    "whoIsItFor": "Ideal for individual developers, startups, and enterprise teams looking to accelerate their software development lifecycle using AI.",
+    "comparison": {
+      "competitor": "Alternative Tools",
+      "text": "Compared to its alternatives, Cursor stands out for its deep integration and speed. While other tools might offer broader general knowledge, Cursor is laser-focused on developer workflows."
+    },
+    "faqs": [
+      {
+        "question": "Is Cursor free to use?",
+        "answer": "Yes, it offers a generous free tier with core functionalities."
+      },
+      {
+        "question": "Does Cursor store my code?",
+        "answer": "It depends on the privacy settings you configure. Enterprise tiers usually offer zero-retention policies."
+      },
+      {
+        "question": "Which LLM does it use?",
+        "answer": "It utilizes a mix of proprietary models and state-of-the-art open models like GPT-4o and Claude 3.5 Sonnet."
+      },
+      {
+        "question": "Can it work offline?",
+        "answer": "No, an active internet connection is required to communicate with the AI models."
+      },
+      {
+        "question": "Does it support my preferred language?",
+        "answer": "Yes, it supports all major programming languages including JavaScript, Python, Go, Rust, and more."
+      }
+    ]
+  },
+  {
+    "name": "GitHub Copilot",
+    "slug": "github-copilot",
+    "tagline": "The ultimate coding assistant for modern developers.",
+    "description": "GitHub Copilot is a powerful AI tool designed to supercharge your workflow in the Coding Assistants space. It leverages advanced LLMs to automate tedious tasks, improve code quality, and boost your daily productivity.",
+    "category": "Coding Assistants",
+    "pricing": "Freemium",
+    "url": "https://github-copilot.example.com",
+    "tags": [
+      "AI",
+      "Developer Tool",
+      "Coding Assistants"
+    ],
+    "rating": {
+      "design": 7,
+      "features": 9,
+      "pricing": 8,
+      "easeOfUse": 9,
+      "overall": 9
+    },
+    "pros": [
+      "Significantly boosts productivity",
+      "Deep context understanding",
+      "Regular feature updates"
+    ],
+    "cons": [
+      "Can occasionally hallucinate",
+      "Requires internet connection",
+      "Premium features can be pricey"
+    ],
+    "pricingTiers": [
+      {
+        "name": "Free Tier",
+        "price": "$0/mo",
+        "features": [
+          "Basic completions",
+          "Community support"
+        ]
+      },
+      {
+        "name": "Pro Tier",
+        "price": "$20/mo",
+        "features": [
+          "Advanced model access",
+          "Unlimited usage",
+          "Priority support"
+        ]
+      }
+    ],
+    "whoIsItFor": "Ideal for individual developers, startups, and enterprise teams looking to accelerate their software development lifecycle using AI.",
+    "comparison": {
+      "competitor": "Alternative Tools",
+      "text": "Compared to its alternatives, GitHub Copilot stands out for its deep integration and speed. While other tools might offer broader general knowledge, GitHub Copilot is laser-focused on developer workflows."
+    },
+    "faqs": [
+      {
+        "question": "Is GitHub Copilot free to use?",
+        "answer": "Yes, it offers a generous free tier with core functionalities."
+      },
+      {
+        "question": "Does GitHub Copilot store my code?",
+        "answer": "It depends on the privacy settings you configure. Enterprise tiers usually offer zero-retention policies."
+      },
+      {
+        "question": "Which LLM does it use?",
+        "answer": "It utilizes a mix of proprietary models and state-of-the-art open models like GPT-4o and Claude 3.5 Sonnet."
+      },
+      {
+        "question": "Can it work offline?",
+        "answer": "No, an active internet connection is required to communicate with the AI models."
+      },
+      {
+        "question": "Does it support my preferred language?",
+        "answer": "Yes, it supports all major programming languages including JavaScript, Python, Go, Rust, and more."
+      }
+    ]
+  },
+  {
+    "name": "Claude Code",
+    "slug": "claude-code",
+    "tagline": "The ultimate coding assistant for modern developers.",
+    "description": "Claude Code is a powerful AI tool designed to supercharge your workflow in the Coding Assistants space. It leverages advanced LLMs to automate tedious tasks, improve code quality, and boost your daily productivity.",
+    "category": "Coding Assistants",
+    "pricing": "Freemium",
+    "url": "https://claude-code.example.com",
+    "tags": [
+      "AI",
+      "Developer Tool",
+      "Coding Assistants"
+    ],
+    "rating": {
+      "design": 7,
+      "features": 8,
+      "pricing": 8,
+      "easeOfUse": 7,
+      "overall": 8.5
+    },
+    "pros": [
+      "Significantly boosts productivity",
+      "Deep context understanding",
+      "Regular feature updates"
+    ],
+    "cons": [
+      "Can occasionally hallucinate",
+      "Requires internet connection",
+      "Premium features can be pricey"
+    ],
+    "pricingTiers": [
+      {
+        "name": "Free Tier",
+        "price": "$0/mo",
+        "features": [
+          "Basic completions",
+          "Community support"
+        ]
+      },
+      {
+        "name": "Pro Tier",
+        "price": "$20/mo",
+        "features": [
+          "Advanced model access",
+          "Unlimited usage",
+          "Priority support"
+        ]
+      }
+    ],
+    "whoIsItFor": "Ideal for individual developers, startups, and enterprise teams looking to accelerate their software development lifecycle using AI.",
+    "comparison": {
+      "competitor": "Alternative Tools",
+      "text": "Compared to its alternatives, Claude Code stands out for its deep integration and speed. While other tools might offer broader general knowledge, Claude Code is laser-focused on developer workflows."
+    },
+    "faqs": [
+      {
+        "question": "Is Claude Code free to use?",
+        "answer": "Yes, it offers a generous free tier with core functionalities."
+      },
+      {
+        "question": "Does Claude Code store my code?",
+        "answer": "It depends on the privacy settings you configure. Enterprise tiers usually offer zero-retention policies."
+      },
+      {
+        "question": "Which LLM does it use?",
+        "answer": "It utilizes a mix of proprietary models and state-of-the-art open models like GPT-4o and Claude 3.5 Sonnet."
+      },
+      {
+        "question": "Can it work offline?",
+        "answer": "No, an active internet connection is required to communicate with the AI models."
+      },
+      {
+        "question": "Does it support my preferred language?",
+        "answer": "Yes, it supports all major programming languages including JavaScript, Python, Go, Rust, and more."
+      }
+    ]
+  },
+  {
+    "name": "Windsurf",
+    "slug": "windsurf",
+    "tagline": "The ultimate ai ide for modern developers.",
+    "description": "Windsurf is a powerful AI tool designed to supercharge your workflow in the AI IDEs space. It leverages advanced LLMs to automate tedious tasks, improve code quality, and boost your daily productivity.",
+    "category": "AI IDEs",
+    "pricing": "Freemium",
+    "url": "https://windsurf.example.com",
+    "tags": [
+      "AI",
+      "Developer Tool",
+      "AI IDEs"
+    ],
+    "rating": {
+      "design": 7,
+      "features": 9,
+      "pricing": 9,
+      "easeOfUse": 9,
+      "overall": 9
+    },
+    "pros": [
+      "Significantly boosts productivity",
+      "Deep context understanding",
+      "Regular feature updates"
+    ],
+    "cons": [
+      "Can occasionally hallucinate",
+      "Requires internet connection",
+      "Premium features can be pricey"
+    ],
+    "pricingTiers": [
+      {
+        "name": "Free Tier",
+        "price": "$0/mo",
+        "features": [
+          "Basic completions",
+          "Community support"
+        ]
+      },
+      {
+        "name": "Pro Tier",
+        "price": "$20/mo",
+        "features": [
+          "Advanced model access",
+          "Unlimited usage",
+          "Priority support"
+        ]
+      }
+    ],
+    "whoIsItFor": "Ideal for individual developers, startups, and enterprise teams looking to accelerate their software development lifecycle using AI.",
+    "comparison": {
+      "competitor": "Alternative Tools",
+      "text": "Compared to its alternatives, Windsurf stands out for its deep integration and speed. While other tools might offer broader general knowledge, Windsurf is laser-focused on developer workflows."
+    },
+    "faqs": [
+      {
+        "question": "Is Windsurf free to use?",
+        "answer": "Yes, it offers a generous free tier with core functionalities."
+      },
+      {
+        "question": "Does Windsurf store my code?",
+        "answer": "It depends on the privacy settings you configure. Enterprise tiers usually offer zero-retention policies."
+      },
+      {
+        "question": "Which LLM does it use?",
+        "answer": "It utilizes a mix of proprietary models and state-of-the-art open models like GPT-4o and Claude 3.5 Sonnet."
+      },
+      {
+        "question": "Can it work offline?",
+        "answer": "No, an active internet connection is required to communicate with the AI models."
+      },
+      {
+        "question": "Does it support my preferred language?",
+        "answer": "Yes, it supports all major programming languages including JavaScript, Python, Go, Rust, and more."
+      }
+    ]
+  },
+  {
+    "name": "Tabnine",
+    "slug": "tabnine",
+    "tagline": "The ultimate coding assistant for modern developers.",
+    "description": "Tabnine is a powerful AI tool designed to supercharge your workflow in the Coding Assistants space. It leverages advanced LLMs to automate tedious tasks, improve code quality, and boost your daily productivity.",
+    "category": "Coding Assistants",
+    "pricing": "Freemium",
+    "url": "https://tabnine.example.com",
+    "tags": [
+      "AI",
+      "Developer Tool",
+      "Coding Assistants"
+    ],
+    "rating": {
+      "design": 9,
+      "features": 8,
+      "pricing": 6,
+      "easeOfUse": 8,
+      "overall": 8.5
+    },
+    "pros": [
+      "Significantly boosts productivity",
+      "Deep context understanding",
+      "Regular feature updates"
+    ],
+    "cons": [
+      "Can occasionally hallucinate",
+      "Requires internet connection",
+      "Premium features can be pricey"
+    ],
+    "pricingTiers": [
+      {
+        "name": "Free Tier",
+        "price": "$0/mo",
+        "features": [
+          "Basic completions",
+          "Community support"
+        ]
+      },
+      {
+        "name": "Pro Tier",
+        "price": "$20/mo",
+        "features": [
+          "Advanced model access",
+          "Unlimited usage",
+          "Priority support"
+        ]
+      }
+    ],
+    "whoIsItFor": "Ideal for individual developers, startups, and enterprise teams looking to accelerate their software development lifecycle using AI.",
+    "comparison": {
+      "competitor": "Alternative Tools",
+      "text": "Compared to its alternatives, Tabnine stands out for its deep integration and speed. While other tools might offer broader general knowledge, Tabnine is laser-focused on developer workflows."
+    },
+    "faqs": [
+      {
+        "question": "Is Tabnine free to use?",
+        "answer": "Yes, it offers a generous free tier with core functionalities."
+      },
+      {
+        "question": "Does Tabnine store my code?",
+        "answer": "It depends on the privacy settings you configure. Enterprise tiers usually offer zero-retention policies."
+      },
+      {
+        "question": "Which LLM does it use?",
+        "answer": "It utilizes a mix of proprietary models and state-of-the-art open models like GPT-4o and Claude 3.5 Sonnet."
+      },
+      {
+        "question": "Can it work offline?",
+        "answer": "No, an active internet connection is required to communicate with the AI models."
+      },
+      {
+        "question": "Does it support my preferred language?",
+        "answer": "Yes, it supports all major programming languages including JavaScript, Python, Go, Rust, and more."
+      }
+    ]
+  },
+  {
+    "name": "Codeium",
+    "slug": "codeium",
+    "tagline": "The ultimate coding assistant for modern developers.",
+    "description": "Codeium is a powerful AI tool designed to supercharge your workflow in the Coding Assistants space. It leverages advanced LLMs to automate tedious tasks, improve code quality, and boost your daily productivity.",
+    "category": "Coding Assistants",
+    "pricing": "Freemium",
+    "url": "https://codeium.example.com",
+    "tags": [
+      "AI",
+      "Developer Tool",
+      "Coding Assistants"
+    ],
+    "rating": {
+      "design": 9,
+      "features": 9,
+      "pricing": 7,
+      "easeOfUse": 8,
+      "overall": 9
+    },
+    "pros": [
+      "Significantly boosts productivity",
+      "Deep context understanding",
+      "Regular feature updates"
+    ],
+    "cons": [
+      "Can occasionally hallucinate",
+      "Requires internet connection",
+      "Premium features can be pricey"
+    ],
+    "pricingTiers": [
+      {
+        "name": "Free Tier",
+        "price": "$0/mo",
+        "features": [
+          "Basic completions",
+          "Community support"
+        ]
+      },
+      {
+        "name": "Pro Tier",
+        "price": "$20/mo",
+        "features": [
+          "Advanced model access",
+          "Unlimited usage",
+          "Priority support"
+        ]
+      }
+    ],
+    "whoIsItFor": "Ideal for individual developers, startups, and enterprise teams looking to accelerate their software development lifecycle using AI.",
+    "comparison": {
+      "competitor": "Alternative Tools",
+      "text": "Compared to its alternatives, Codeium stands out for its deep integration and speed. While other tools might offer broader general knowledge, Codeium is laser-focused on developer workflows."
+    },
+    "faqs": [
+      {
+        "question": "Is Codeium free to use?",
+        "answer": "Yes, it offers a generous free tier with core functionalities."
+      },
+      {
+        "question": "Does Codeium store my code?",
+        "answer": "It depends on the privacy settings you configure. Enterprise tiers usually offer zero-retention policies."
+      },
+      {
+        "question": "Which LLM does it use?",
+        "answer": "It utilizes a mix of proprietary models and state-of-the-art open models like GPT-4o and Claude 3.5 Sonnet."
+      },
+      {
+        "question": "Can it work offline?",
+        "answer": "No, an active internet connection is required to communicate with the AI models."
+      },
+      {
+        "question": "Does it support my preferred language?",
+        "answer": "Yes, it supports all major programming languages including JavaScript, Python, Go, Rust, and more."
+      }
+    ]
+  },
+  {
+    "name": "Bolt.new",
+    "slug": "boltnew",
+    "tagline": "The ultimate ui builder for modern developers.",
+    "description": "Bolt.new is a powerful AI tool designed to supercharge your workflow in the UI Builders space. It leverages advanced LLMs to automate tedious tasks, improve code quality, and boost your daily productivity.",
+    "category": "UI Builders",
+    "pricing": "Freemium",
+    "url": "https://boltnew.example.com",
+    "tags": [
+      "AI",
+      "Developer Tool",
+      "UI Builders"
+    ],
+    "rating": {
+      "design": 7,
+      "features": 9,
+      "pricing": 7,
+      "easeOfUse": 8,
+      "overall": 9.5
+    },
+    "pros": [
+      "Significantly boosts productivity",
+      "Deep context understanding",
+      "Regular feature updates"
+    ],
+    "cons": [
+      "Can occasionally hallucinate",
+      "Requires internet connection",
+      "Premium features can be pricey"
+    ],
+    "pricingTiers": [
+      {
+        "name": "Free Tier",
+        "price": "$0/mo",
+        "features": [
+          "Basic completions",
+          "Community support"
+        ]
+      },
+      {
+        "name": "Pro Tier",
+        "price": "$20/mo",
+        "features": [
+          "Advanced model access",
+          "Unlimited usage",
+          "Priority support"
+        ]
+      }
+    ],
+    "whoIsItFor": "Ideal for individual developers, startups, and enterprise teams looking to accelerate their software development lifecycle using AI.",
+    "comparison": {
+      "competitor": "Alternative Tools",
+      "text": "Compared to its alternatives, Bolt.new stands out for its deep integration and speed. While other tools might offer broader general knowledge, Bolt.new is laser-focused on developer workflows."
+    },
+    "faqs": [
+      {
+        "question": "Is Bolt.new free to use?",
+        "answer": "Yes, it offers a generous free tier with core functionalities."
+      },
+      {
+        "question": "Does Bolt.new store my code?",
+        "answer": "It depends on the privacy settings you configure. Enterprise tiers usually offer zero-retention policies."
+      },
+      {
+        "question": "Which LLM does it use?",
+        "answer": "It utilizes a mix of proprietary models and state-of-the-art open models like GPT-4o and Claude 3.5 Sonnet."
+      },
+      {
+        "question": "Can it work offline?",
+        "answer": "No, an active internet connection is required to communicate with the AI models."
+      },
+      {
+        "question": "Does it support my preferred language?",
+        "answer": "Yes, it supports all major programming languages including JavaScript, Python, Go, Rust, and more."
+      }
+    ]
+  },
+  {
+    "name": "v0 by Vercel",
+    "slug": "v0-by-vercel",
+    "tagline": "The ultimate ui builder for modern developers.",
+    "description": "v0 by Vercel is a powerful AI tool designed to supercharge your workflow in the UI Builders space. It leverages advanced LLMs to automate tedious tasks, improve code quality, and boost your daily productivity.",
+    "category": "UI Builders",
+    "pricing": "Freemium",
+    "url": "https://v0-by-vercel.example.com",
+    "tags": [
+      "AI",
+      "Developer Tool",
+      "UI Builders"
+    ],
+    "rating": {
+      "design": 9,
+      "features": 9,
+      "pricing": 8,
+      "easeOfUse": 8,
+      "overall": 9.5
+    },
+    "pros": [
+      "Significantly boosts productivity",
+      "Deep context understanding",
+      "Regular feature updates"
+    ],
+    "cons": [
+      "Can occasionally hallucinate",
+      "Requires internet connection",
+      "Premium features can be pricey"
+    ],
+    "pricingTiers": [
+      {
+        "name": "Free Tier",
+        "price": "$0/mo",
+        "features": [
+          "Basic completions",
+          "Community support"
+        ]
+      },
+      {
+        "name": "Pro Tier",
+        "price": "$20/mo",
+        "features": [
+          "Advanced model access",
+          "Unlimited usage",
+          "Priority support"
+        ]
+      }
+    ],
+    "whoIsItFor": "Ideal for individual developers, startups, and enterprise teams looking to accelerate their software development lifecycle using AI.",
+    "comparison": {
+      "competitor": "Alternative Tools",
+      "text": "Compared to its alternatives, v0 by Vercel stands out for its deep integration and speed. While other tools might offer broader general knowledge, v0 by Vercel is laser-focused on developer workflows."
+    },
+    "faqs": [
+      {
+        "question": "Is v0 by Vercel free to use?",
+        "answer": "Yes, it offers a generous free tier with core functionalities."
+      },
+      {
+        "question": "Does v0 by Vercel store my code?",
+        "answer": "It depends on the privacy settings you configure. Enterprise tiers usually offer zero-retention policies."
+      },
+      {
+        "question": "Which LLM does it use?",
+        "answer": "It utilizes a mix of proprietary models and state-of-the-art open models like GPT-4o and Claude 3.5 Sonnet."
+      },
+      {
+        "question": "Can it work offline?",
+        "answer": "No, an active internet connection is required to communicate with the AI models."
+      },
+      {
+        "question": "Does it support my preferred language?",
+        "answer": "Yes, it supports all major programming languages including JavaScript, Python, Go, Rust, and more."
+      }
+    ]
+  },
+  {
+    "name": "Lovable",
+    "slug": "lovable",
+    "tagline": "The ultimate ui builder for modern developers.",
+    "description": "Lovable is a powerful AI tool designed to supercharge your workflow in the UI Builders space. It leverages advanced LLMs to automate tedious tasks, improve code quality, and boost your daily productivity.",
+    "category": "UI Builders",
+    "pricing": "Freemium",
+    "url": "https://lovable.example.com",
+    "tags": [
+      "AI",
+      "Developer Tool",
+      "UI Builders"
+    ],
+    "rating": {
+      "design": 7,
+      "features": 9,
+      "pricing": 9,
+      "easeOfUse": 8,
+      "overall": 9.5
+    },
+    "pros": [
+      "Significantly boosts productivity",
+      "Deep context understanding",
+      "Regular feature updates"
+    ],
+    "cons": [
+      "Can occasionally hallucinate",
+      "Requires internet connection",
+      "Premium features can be pricey"
+    ],
+    "pricingTiers": [
+      {
+        "name": "Free Tier",
+        "price": "$0/mo",
+        "features": [
+          "Basic completions",
+          "Community support"
+        ]
+      },
+      {
+        "name": "Pro Tier",
+        "price": "$20/mo",
+        "features": [
+          "Advanced model access",
+          "Unlimited usage",
+          "Priority support"
+        ]
+      }
+    ],
+    "whoIsItFor": "Ideal for individual developers, startups, and enterprise teams looking to accelerate their software development lifecycle using AI.",
+    "comparison": {
+      "competitor": "Alternative Tools",
+      "text": "Compared to its alternatives, Lovable stands out for its deep integration and speed. While other tools might offer broader general knowledge, Lovable is laser-focused on developer workflows."
+    },
+    "faqs": [
+      {
+        "question": "Is Lovable free to use?",
+        "answer": "Yes, it offers a generous free tier with core functionalities."
+      },
+      {
+        "question": "Does Lovable store my code?",
+        "answer": "It depends on the privacy settings you configure. Enterprise tiers usually offer zero-retention policies."
+      },
+      {
+        "question": "Which LLM does it use?",
+        "answer": "It utilizes a mix of proprietary models and state-of-the-art open models like GPT-4o and Claude 3.5 Sonnet."
+      },
+      {
+        "question": "Can it work offline?",
+        "answer": "No, an active internet connection is required to communicate with the AI models."
+      },
+      {
+        "question": "Does it support my preferred language?",
+        "answer": "Yes, it supports all major programming languages including JavaScript, Python, Go, Rust, and more."
+      }
+    ]
+  },
+  {
+    "name": "Replit Agent",
+    "slug": "replit-agent",
+    "tagline": "The ultimate ai ide for modern developers.",
+    "description": "Replit Agent is a powerful AI tool designed to supercharge your workflow in the AI IDEs space. It leverages advanced LLMs to automate tedious tasks, improve code quality, and boost your daily productivity.",
+    "category": "AI IDEs",
+    "pricing": "Freemium",
+    "url": "https://replit-agent.example.com",
+    "tags": [
+      "AI",
+      "Developer Tool",
+      "AI IDEs"
+    ],
+    "rating": {
+      "design": 9,
+      "features": 9,
+      "pricing": 8,
+      "easeOfUse": 9,
+      "overall": 8.5
+    },
+    "pros": [
+      "Significantly boosts productivity",
+      "Deep context understanding",
+      "Regular feature updates"
+    ],
+    "cons": [
+      "Can occasionally hallucinate",
+      "Requires internet connection",
+      "Premium features can be pricey"
+    ],
+    "pricingTiers": [
+      {
+        "name": "Free Tier",
+        "price": "$0/mo",
+        "features": [
+          "Basic completions",
+          "Community support"
+        ]
+      },
+      {
+        "name": "Pro Tier",
+        "price": "$20/mo",
+        "features": [
+          "Advanced model access",
+          "Unlimited usage",
+          "Priority support"
+        ]
+      }
+    ],
+    "whoIsItFor": "Ideal for individual developers, startups, and enterprise teams looking to accelerate their software development lifecycle using AI.",
+    "comparison": {
+      "competitor": "Alternative Tools",
+      "text": "Compared to its alternatives, Replit Agent stands out for its deep integration and speed. While other tools might offer broader general knowledge, Replit Agent is laser-focused on developer workflows."
+    },
+    "faqs": [
+      {
+        "question": "Is Replit Agent free to use?",
+        "answer": "Yes, it offers a generous free tier with core functionalities."
+      },
+      {
+        "question": "Does Replit Agent store my code?",
+        "answer": "It depends on the privacy settings you configure. Enterprise tiers usually offer zero-retention policies."
+      },
+      {
+        "question": "Which LLM does it use?",
+        "answer": "It utilizes a mix of proprietary models and state-of-the-art open models like GPT-4o and Claude 3.5 Sonnet."
+      },
+      {
+        "question": "Can it work offline?",
+        "answer": "No, an active internet connection is required to communicate with the AI models."
+      },
+      {
+        "question": "Does it support my preferred language?",
+        "answer": "Yes, it supports all major programming languages including JavaScript, Python, Go, Rust, and more."
+      }
+    ]
+  },
+  {
+    "name": "Mintlify",
+    "slug": "mintlify",
+    "tagline": "The ultimate documentatio for modern developers.",
+    "description": "Mintlify is a powerful AI tool designed to supercharge your workflow in the Documentation space. It leverages advanced LLMs to automate tedious tasks, improve code quality, and boost your daily productivity.",
+    "category": "Documentation",
+    "pricing": "Freemium",
+    "url": "https://mintlify.example.com",
+    "tags": [
+      "AI",
+      "Developer Tool",
+      "Documentation"
+    ],
+    "rating": {
+      "design": 8,
+      "features": 8,
+      "pricing": 7,
+      "easeOfUse": 8,
+      "overall": 8.5
+    },
+    "pros": [
+      "Significantly boosts productivity",
+      "Deep context understanding",
+      "Regular feature updates"
+    ],
+    "cons": [
+      "Can occasionally hallucinate",
+      "Requires internet connection",
+      "Premium features can be pricey"
+    ],
+    "pricingTiers": [
+      {
+        "name": "Free Tier",
+        "price": "$0/mo",
+        "features": [
+          "Basic completions",
+          "Community support"
+        ]
+      },
+      {
+        "name": "Pro Tier",
+        "price": "$20/mo",
+        "features": [
+          "Advanced model access",
+          "Unlimited usage",
+          "Priority support"
+        ]
+      }
+    ],
+    "whoIsItFor": "Ideal for individual developers, startups, and enterprise teams looking to accelerate their software development lifecycle using AI.",
+    "comparison": {
+      "competitor": "Alternative Tools",
+      "text": "Compared to its alternatives, Mintlify stands out for its deep integration and speed. While other tools might offer broader general knowledge, Mintlify is laser-focused on developer workflows."
+    },
+    "faqs": [
+      {
+        "question": "Is Mintlify free to use?",
+        "answer": "Yes, it offers a generous free tier with core functionalities."
+      },
+      {
+        "question": "Does Mintlify store my code?",
+        "answer": "It depends on the privacy settings you configure. Enterprise tiers usually offer zero-retention policies."
+      },
+      {
+        "question": "Which LLM does it use?",
+        "answer": "It utilizes a mix of proprietary models and state-of-the-art open models like GPT-4o and Claude 3.5 Sonnet."
+      },
+      {
+        "question": "Can it work offline?",
+        "answer": "No, an active internet connection is required to communicate with the AI models."
+      },
+      {
+        "question": "Does it support my preferred language?",
+        "answer": "Yes, it supports all major programming languages including JavaScript, Python, Go, Rust, and more."
+      }
+    ]
+  },
+  {
+    "name": "Swimm",
+    "slug": "swimm",
+    "tagline": "The ultimate documentatio for modern developers.",
+    "description": "Swimm is a powerful AI tool designed to supercharge your workflow in the Documentation space. It leverages advanced LLMs to automate tedious tasks, improve code quality, and boost your daily productivity.",
+    "category": "Documentation",
+    "pricing": "Freemium",
+    "url": "https://swimm.example.com",
+    "tags": [
+      "AI",
+      "Developer Tool",
+      "Documentation"
+    ],
+    "rating": {
+      "design": 8,
+      "features": 9,
+      "pricing": 6,
+      "easeOfUse": 8,
+      "overall": 8.5
+    },
+    "pros": [
+      "Significantly boosts productivity",
+      "Deep context understanding",
+      "Regular feature updates"
+    ],
+    "cons": [
+      "Can occasionally hallucinate",
+      "Requires internet connection",
+      "Premium features can be pricey"
+    ],
+    "pricingTiers": [
+      {
+        "name": "Free Tier",
+        "price": "$0/mo",
+        "features": [
+          "Basic completions",
+          "Community support"
+        ]
+      },
+      {
+        "name": "Pro Tier",
+        "price": "$20/mo",
+        "features": [
+          "Advanced model access",
+          "Unlimited usage",
+          "Priority support"
+        ]
+      }
+    ],
+    "whoIsItFor": "Ideal for individual developers, startups, and enterprise teams looking to accelerate their software development lifecycle using AI.",
+    "comparison": {
+      "competitor": "Alternative Tools",
+      "text": "Compared to its alternatives, Swimm stands out for its deep integration and speed. While other tools might offer broader general knowledge, Swimm is laser-focused on developer workflows."
+    },
+    "faqs": [
+      {
+        "question": "Is Swimm free to use?",
+        "answer": "Yes, it offers a generous free tier with core functionalities."
+      },
+      {
+        "question": "Does Swimm store my code?",
+        "answer": "It depends on the privacy settings you configure. Enterprise tiers usually offer zero-retention policies."
+      },
+      {
+        "question": "Which LLM does it use?",
+        "answer": "It utilizes a mix of proprietary models and state-of-the-art open models like GPT-4o and Claude 3.5 Sonnet."
+      },
+      {
+        "question": "Can it work offline?",
+        "answer": "No, an active internet connection is required to communicate with the AI models."
+      },
+      {
+        "question": "Does it support my preferred language?",
+        "answer": "Yes, it supports all major programming languages including JavaScript, Python, Go, Rust, and more."
+      }
+    ]
+  },
+  {
+    "name": "Readme.com AI",
+    "slug": "readmecom-ai",
+    "tagline": "The ultimate documentatio for modern developers.",
+    "description": "Readme.com AI is a powerful AI tool designed to supercharge your workflow in the Documentation space. It leverages advanced LLMs to automate tedious tasks, improve code quality, and boost your daily productivity.",
+    "category": "Documentation",
+    "pricing": "Freemium",
+    "url": "https://readmecom-ai.example.com",
+    "tags": [
+      "AI",
+      "Developer Tool",
+      "Documentation"
+    ],
+    "rating": {
+      "design": 9,
+      "features": 8,
+      "pricing": 8,
+      "easeOfUse": 9,
+      "overall": 9.5
+    },
+    "pros": [
+      "Significantly boosts productivity",
+      "Deep context understanding",
+      "Regular feature updates"
+    ],
+    "cons": [
+      "Can occasionally hallucinate",
+      "Requires internet connection",
+      "Premium features can be pricey"
+    ],
+    "pricingTiers": [
+      {
+        "name": "Free Tier",
+        "price": "$0/mo",
+        "features": [
+          "Basic completions",
+          "Community support"
+        ]
+      },
+      {
+        "name": "Pro Tier",
+        "price": "$20/mo",
+        "features": [
+          "Advanced model access",
+          "Unlimited usage",
+          "Priority support"
+        ]
+      }
+    ],
+    "whoIsItFor": "Ideal for individual developers, startups, and enterprise teams looking to accelerate their software development lifecycle using AI.",
+    "comparison": {
+      "competitor": "Alternative Tools",
+      "text": "Compared to its alternatives, Readme.com AI stands out for its deep integration and speed. While other tools might offer broader general knowledge, Readme.com AI is laser-focused on developer workflows."
+    },
+    "faqs": [
+      {
+        "question": "Is Readme.com AI free to use?",
+        "answer": "Yes, it offers a generous free tier with core functionalities."
+      },
+      {
+        "question": "Does Readme.com AI store my code?",
+        "answer": "It depends on the privacy settings you configure. Enterprise tiers usually offer zero-retention policies."
+      },
+      {
+        "question": "Which LLM does it use?",
+        "answer": "It utilizes a mix of proprietary models and state-of-the-art open models like GPT-4o and Claude 3.5 Sonnet."
+      },
+      {
+        "question": "Can it work offline?",
+        "answer": "No, an active internet connection is required to communicate with the AI models."
+      },
+      {
+        "question": "Does it support my preferred language?",
+        "answer": "Yes, it supports all major programming languages including JavaScript, Python, Go, Rust, and more."
+      }
+    ]
+  },
+  {
+    "name": "CodeRabbit",
+    "slug": "coderabbit",
+    "tagline": "The ultimate code revie for modern developers.",
+    "description": "CodeRabbit is a powerful AI tool designed to supercharge your workflow in the Code Review space. It leverages advanced LLMs to automate tedious tasks, improve code quality, and boost your daily productivity.",
+    "category": "Code Review",
+    "pricing": "Freemium",
+    "url": "https://coderabbit.example.com",
+    "tags": [
+      "AI",
+      "Developer Tool",
+      "Code Review"
+    ],
+    "rating": {
+      "design": 9,
+      "features": 9,
+      "pricing": 6,
+      "easeOfUse": 8,
+      "overall": 8
+    },
+    "pros": [
+      "Significantly boosts productivity",
+      "Deep context understanding",
+      "Regular feature updates"
+    ],
+    "cons": [
+      "Can occasionally hallucinate",
+      "Requires internet connection",
+      "Premium features can be pricey"
+    ],
+    "pricingTiers": [
+      {
+        "name": "Free Tier",
+        "price": "$0/mo",
+        "features": [
+          "Basic completions",
+          "Community support"
+        ]
+      },
+      {
+        "name": "Pro Tier",
+        "price": "$20/mo",
+        "features": [
+          "Advanced model access",
+          "Unlimited usage",
+          "Priority support"
+        ]
+      }
+    ],
+    "whoIsItFor": "Ideal for individual developers, startups, and enterprise teams looking to accelerate their software development lifecycle using AI.",
+    "comparison": {
+      "competitor": "Alternative Tools",
+      "text": "Compared to its alternatives, CodeRabbit stands out for its deep integration and speed. While other tools might offer broader general knowledge, CodeRabbit is laser-focused on developer workflows."
+    },
+    "faqs": [
+      {
+        "question": "Is CodeRabbit free to use?",
+        "answer": "Yes, it offers a generous free tier with core functionalities."
+      },
+      {
+        "question": "Does CodeRabbit store my code?",
+        "answer": "It depends on the privacy settings you configure. Enterprise tiers usually offer zero-retention policies."
+      },
+      {
+        "question": "Which LLM does it use?",
+        "answer": "It utilizes a mix of proprietary models and state-of-the-art open models like GPT-4o and Claude 3.5 Sonnet."
+      },
+      {
+        "question": "Can it work offline?",
+        "answer": "No, an active internet connection is required to communicate with the AI models."
+      },
+      {
+        "question": "Does it support my preferred language?",
+        "answer": "Yes, it supports all major programming languages including JavaScript, Python, Go, Rust, and more."
+      }
+    ]
+  },
+  {
+    "name": "Qodo",
+    "slug": "qodo",
+    "tagline": "The ultimate code revie for modern developers.",
+    "description": "Qodo is a powerful AI tool designed to supercharge your workflow in the Code Review space. It leverages advanced LLMs to automate tedious tasks, improve code quality, and boost your daily productivity.",
+    "category": "Code Review",
+    "pricing": "Freemium",
+    "url": "https://qodo.example.com",
+    "tags": [
+      "AI",
+      "Developer Tool",
+      "Code Review"
+    ],
+    "rating": {
+      "design": 8,
+      "features": 8,
+      "pricing": 6,
+      "easeOfUse": 9,
+      "overall": 9
+    },
+    "pros": [
+      "Significantly boosts productivity",
+      "Deep context understanding",
+      "Regular feature updates"
+    ],
+    "cons": [
+      "Can occasionally hallucinate",
+      "Requires internet connection",
+      "Premium features can be pricey"
+    ],
+    "pricingTiers": [
+      {
+        "name": "Free Tier",
+        "price": "$0/mo",
+        "features": [
+          "Basic completions",
+          "Community support"
+        ]
+      },
+      {
+        "name": "Pro Tier",
+        "price": "$20/mo",
+        "features": [
+          "Advanced model access",
+          "Unlimited usage",
+          "Priority support"
+        ]
+      }
+    ],
+    "whoIsItFor": "Ideal for individual developers, startups, and enterprise teams looking to accelerate their software development lifecycle using AI.",
+    "comparison": {
+      "competitor": "Alternative Tools",
+      "text": "Compared to its alternatives, Qodo stands out for its deep integration and speed. While other tools might offer broader general knowledge, Qodo is laser-focused on developer workflows."
+    },
+    "faqs": [
+      {
+        "question": "Is Qodo free to use?",
+        "answer": "Yes, it offers a generous free tier with core functionalities."
+      },
+      {
+        "question": "Does Qodo store my code?",
+        "answer": "It depends on the privacy settings you configure. Enterprise tiers usually offer zero-retention policies."
+      },
+      {
+        "question": "Which LLM does it use?",
+        "answer": "It utilizes a mix of proprietary models and state-of-the-art open models like GPT-4o and Claude 3.5 Sonnet."
+      },
+      {
+        "question": "Can it work offline?",
+        "answer": "No, an active internet connection is required to communicate with the AI models."
+      },
+      {
+        "question": "Does it support my preferred language?",
+        "answer": "Yes, it supports all major programming languages including JavaScript, Python, Go, Rust, and more."
+      }
+    ]
+  },
+  {
+    "name": "Sourcery",
+    "slug": "sourcery",
+    "tagline": "The ultimate code revie for modern developers.",
+    "description": "Sourcery is a powerful AI tool designed to supercharge your workflow in the Code Review space. It leverages advanced LLMs to automate tedious tasks, improve code quality, and boost your daily productivity.",
+    "category": "Code Review",
+    "pricing": "Freemium",
+    "url": "https://sourcery.example.com",
+    "tags": [
+      "AI",
+      "Developer Tool",
+      "Code Review"
+    ],
+    "rating": {
+      "design": 8,
+      "features": 9,
+      "pricing": 9,
+      "easeOfUse": 7,
+      "overall": 8.5
+    },
+    "pros": [
+      "Significantly boosts productivity",
+      "Deep context understanding",
+      "Regular feature updates"
+    ],
+    "cons": [
+      "Can occasionally hallucinate",
+      "Requires internet connection",
+      "Premium features can be pricey"
+    ],
+    "pricingTiers": [
+      {
+        "name": "Free Tier",
+        "price": "$0/mo",
+        "features": [
+          "Basic completions",
+          "Community support"
+        ]
+      },
+      {
+        "name": "Pro Tier",
+        "price": "$20/mo",
+        "features": [
+          "Advanced model access",
+          "Unlimited usage",
+          "Priority support"
+        ]
+      }
+    ],
+    "whoIsItFor": "Ideal for individual developers, startups, and enterprise teams looking to accelerate their software development lifecycle using AI.",
+    "comparison": {
+      "competitor": "Alternative Tools",
+      "text": "Compared to its alternatives, Sourcery stands out for its deep integration and speed. While other tools might offer broader general knowledge, Sourcery is laser-focused on developer workflows."
+    },
+    "faqs": [
+      {
+        "question": "Is Sourcery free to use?",
+        "answer": "Yes, it offers a generous free tier with core functionalities."
+      },
+      {
+        "question": "Does Sourcery store my code?",
+        "answer": "It depends on the privacy settings you configure. Enterprise tiers usually offer zero-retention policies."
+      },
+      {
+        "question": "Which LLM does it use?",
+        "answer": "It utilizes a mix of proprietary models and state-of-the-art open models like GPT-4o and Claude 3.5 Sonnet."
+      },
+      {
+        "question": "Can it work offline?",
+        "answer": "No, an active internet connection is required to communicate with the AI models."
+      },
+      {
+        "question": "Does it support my preferred language?",
+        "answer": "Yes, it supports all major programming languages including JavaScript, Python, Go, Rust, and more."
+      }
+    ]
+  },
+  {
+    "name": "Warp AI",
+    "slug": "warp-ai",
+    "tagline": "The ultimate termina for modern developers.",
+    "description": "Warp AI is a powerful AI tool designed to supercharge your workflow in the Terminal space. It leverages advanced LLMs to automate tedious tasks, improve code quality, and boost your daily productivity.",
+    "category": "Terminal",
+    "pricing": "Freemium",
+    "url": "https://warp-ai.example.com",
+    "tags": [
+      "AI",
+      "Developer Tool",
+      "Terminal"
+    ],
+    "rating": {
+      "design": 9,
+      "features": 9,
+      "pricing": 9,
+      "easeOfUse": 9,
+      "overall": 9.5
+    },
+    "pros": [
+      "Significantly boosts productivity",
+      "Deep context understanding",
+      "Regular feature updates"
+    ],
+    "cons": [
+      "Can occasionally hallucinate",
+      "Requires internet connection",
+      "Premium features can be pricey"
+    ],
+    "pricingTiers": [
+      {
+        "name": "Free Tier",
+        "price": "$0/mo",
+        "features": [
+          "Basic completions",
+          "Community support"
+        ]
+      },
+      {
+        "name": "Pro Tier",
+        "price": "$20/mo",
+        "features": [
+          "Advanced model access",
+          "Unlimited usage",
+          "Priority support"
+        ]
+      }
+    ],
+    "whoIsItFor": "Ideal for individual developers, startups, and enterprise teams looking to accelerate their software development lifecycle using AI.",
+    "comparison": {
+      "competitor": "Alternative Tools",
+      "text": "Compared to its alternatives, Warp AI stands out for its deep integration and speed. While other tools might offer broader general knowledge, Warp AI is laser-focused on developer workflows."
+    },
+    "faqs": [
+      {
+        "question": "Is Warp AI free to use?",
+        "answer": "Yes, it offers a generous free tier with core functionalities."
+      },
+      {
+        "question": "Does Warp AI store my code?",
+        "answer": "It depends on the privacy settings you configure. Enterprise tiers usually offer zero-retention policies."
+      },
+      {
+        "question": "Which LLM does it use?",
+        "answer": "It utilizes a mix of proprietary models and state-of-the-art open models like GPT-4o and Claude 3.5 Sonnet."
+      },
+      {
+        "question": "Can it work offline?",
+        "answer": "No, an active internet connection is required to communicate with the AI models."
+      },
+      {
+        "question": "Does it support my preferred language?",
+        "answer": "Yes, it supports all major programming languages including JavaScript, Python, Go, Rust, and more."
+      }
+    ]
+  },
+  {
+    "name": "Fig",
+    "slug": "fig",
+    "tagline": "The ultimate termina for modern developers.",
+    "description": "Fig is a powerful AI tool designed to supercharge your workflow in the Terminal space. It leverages advanced LLMs to automate tedious tasks, improve code quality, and boost your daily productivity.",
+    "category": "Terminal",
+    "pricing": "Freemium",
+    "url": "https://fig.example.com",
+    "tags": [
+      "AI",
+      "Developer Tool",
+      "Terminal"
+    ],
+    "rating": {
+      "design": 9,
+      "features": 8,
+      "pricing": 6,
+      "easeOfUse": 8,
+      "overall": 8
+    },
+    "pros": [
+      "Significantly boosts productivity",
+      "Deep context understanding",
+      "Regular feature updates"
+    ],
+    "cons": [
+      "Can occasionally hallucinate",
+      "Requires internet connection",
+      "Premium features can be pricey"
+    ],
+    "pricingTiers": [
+      {
+        "name": "Free Tier",
+        "price": "$0/mo",
+        "features": [
+          "Basic completions",
+          "Community support"
+        ]
+      },
+      {
+        "name": "Pro Tier",
+        "price": "$20/mo",
+        "features": [
+          "Advanced model access",
+          "Unlimited usage",
+          "Priority support"
+        ]
+      }
+    ],
+    "whoIsItFor": "Ideal for individual developers, startups, and enterprise teams looking to accelerate their software development lifecycle using AI.",
+    "comparison": {
+      "competitor": "Alternative Tools",
+      "text": "Compared to its alternatives, Fig stands out for its deep integration and speed. While other tools might offer broader general knowledge, Fig is laser-focused on developer workflows."
+    },
+    "faqs": [
+      {
+        "question": "Is Fig free to use?",
+        "answer": "Yes, it offers a generous free tier with core functionalities."
+      },
+      {
+        "question": "Does Fig store my code?",
+        "answer": "It depends on the privacy settings you configure. Enterprise tiers usually offer zero-retention policies."
+      },
+      {
+        "question": "Which LLM does it use?",
+        "answer": "It utilizes a mix of proprietary models and state-of-the-art open models like GPT-4o and Claude 3.5 Sonnet."
+      },
+      {
+        "question": "Can it work offline?",
+        "answer": "No, an active internet connection is required to communicate with the AI models."
+      },
+      {
+        "question": "Does it support my preferred language?",
+        "answer": "Yes, it supports all major programming languages including JavaScript, Python, Go, Rust, and more."
+      }
+    ]
+  },
+  {
+    "name": "Charm",
+    "slug": "charm",
+    "tagline": "The ultimate termina for modern developers.",
+    "description": "Charm is a powerful AI tool designed to supercharge your workflow in the Terminal space. It leverages advanced LLMs to automate tedious tasks, improve code quality, and boost your daily productivity.",
+    "category": "Terminal",
+    "pricing": "Freemium",
+    "url": "https://charm.example.com",
+    "tags": [
+      "AI",
+      "Developer Tool",
+      "Terminal"
+    ],
+    "rating": {
+      "design": 8,
+      "features": 9,
+      "pricing": 7,
+      "easeOfUse": 8,
+      "overall": 9.5
+    },
+    "pros": [
+      "Significantly boosts productivity",
+      "Deep context understanding",
+      "Regular feature updates"
+    ],
+    "cons": [
+      "Can occasionally hallucinate",
+      "Requires internet connection",
+      "Premium features can be pricey"
+    ],
+    "pricingTiers": [
+      {
+        "name": "Free Tier",
+        "price": "$0/mo",
+        "features": [
+          "Basic completions",
+          "Community support"
+        ]
+      },
+      {
+        "name": "Pro Tier",
+        "price": "$20/mo",
+        "features": [
+          "Advanced model access",
+          "Unlimited usage",
+          "Priority support"
+        ]
+      }
+    ],
+    "whoIsItFor": "Ideal for individual developers, startups, and enterprise teams looking to accelerate their software development lifecycle using AI.",
+    "comparison": {
+      "competitor": "Alternative Tools",
+      "text": "Compared to its alternatives, Charm stands out for its deep integration and speed. While other tools might offer broader general knowledge, Charm is laser-focused on developer workflows."
+    },
+    "faqs": [
+      {
+        "question": "Is Charm free to use?",
+        "answer": "Yes, it offers a generous free tier with core functionalities."
+      },
+      {
+        "question": "Does Charm store my code?",
+        "answer": "It depends on the privacy settings you configure. Enterprise tiers usually offer zero-retention policies."
+      },
+      {
+        "question": "Which LLM does it use?",
+        "answer": "It utilizes a mix of proprietary models and state-of-the-art open models like GPT-4o and Claude 3.5 Sonnet."
+      },
+      {
+        "question": "Can it work offline?",
+        "answer": "No, an active internet connection is required to communicate with the AI models."
+      },
+      {
+        "question": "Does it support my preferred language?",
+        "answer": "Yes, it supports all major programming languages including JavaScript, Python, Go, Rust, and more."
+      }
+    ]
+  },
+  {
+    "name": "Supabase AI",
+    "slug": "supabase-ai",
+    "tagline": "The ultimate database for modern developers.",
+    "description": "Supabase AI is a powerful AI tool designed to supercharge your workflow in the Databases space. It leverages advanced LLMs to automate tedious tasks, improve code quality, and boost your daily productivity.",
+    "category": "Databases",
+    "pricing": "Freemium",
+    "url": "https://supabase-ai.example.com",
+    "tags": [
+      "AI",
+      "Developer Tool",
+      "Databases"
+    ],
+    "rating": {
+      "design": 8,
+      "features": 8,
+      "pricing": 6,
+      "easeOfUse": 9,
+      "overall": 8
+    },
+    "pros": [
+      "Significantly boosts productivity",
+      "Deep context understanding",
+      "Regular feature updates"
+    ],
+    "cons": [
+      "Can occasionally hallucinate",
+      "Requires internet connection",
+      "Premium features can be pricey"
+    ],
+    "pricingTiers": [
+      {
+        "name": "Free Tier",
+        "price": "$0/mo",
+        "features": [
+          "Basic completions",
+          "Community support"
+        ]
+      },
+      {
+        "name": "Pro Tier",
+        "price": "$20/mo",
+        "features": [
+          "Advanced model access",
+          "Unlimited usage",
+          "Priority support"
+        ]
+      }
+    ],
+    "whoIsItFor": "Ideal for individual developers, startups, and enterprise teams looking to accelerate their software development lifecycle using AI.",
+    "comparison": {
+      "competitor": "Alternative Tools",
+      "text": "Compared to its alternatives, Supabase AI stands out for its deep integration and speed. While other tools might offer broader general knowledge, Supabase AI is laser-focused on developer workflows."
+    },
+    "faqs": [
+      {
+        "question": "Is Supabase AI free to use?",
+        "answer": "Yes, it offers a generous free tier with core functionalities."
+      },
+      {
+        "question": "Does Supabase AI store my code?",
+        "answer": "It depends on the privacy settings you configure. Enterprise tiers usually offer zero-retention policies."
+      },
+      {
+        "question": "Which LLM does it use?",
+        "answer": "It utilizes a mix of proprietary models and state-of-the-art open models like GPT-4o and Claude 3.5 Sonnet."
+      },
+      {
+        "question": "Can it work offline?",
+        "answer": "No, an active internet connection is required to communicate with the AI models."
+      },
+      {
+        "question": "Does it support my preferred language?",
+        "answer": "Yes, it supports all major programming languages including JavaScript, Python, Go, Rust, and more."
+      }
+    ]
+  },
+  {
+    "name": "PlanetScale AI",
+    "slug": "planetscale-ai",
+    "tagline": "The ultimate database for modern developers.",
+    "description": "PlanetScale AI is a powerful AI tool designed to supercharge your workflow in the Databases space. It leverages advanced LLMs to automate tedious tasks, improve code quality, and boost your daily productivity.",
+    "category": "Databases",
+    "pricing": "Freemium",
+    "url": "https://planetscale-ai.example.com",
+    "tags": [
+      "AI",
+      "Developer Tool",
+      "Databases"
+    ],
+    "rating": {
+      "design": 7,
+      "features": 8,
+      "pricing": 7,
+      "easeOfUse": 9,
+      "overall": 9
+    },
+    "pros": [
+      "Significantly boosts productivity",
+      "Deep context understanding",
+      "Regular feature updates"
+    ],
+    "cons": [
+      "Can occasionally hallucinate",
+      "Requires internet connection",
+      "Premium features can be pricey"
+    ],
+    "pricingTiers": [
+      {
+        "name": "Free Tier",
+        "price": "$0/mo",
+        "features": [
+          "Basic completions",
+          "Community support"
+        ]
+      },
+      {
+        "name": "Pro Tier",
+        "price": "$20/mo",
+        "features": [
+          "Advanced model access",
+          "Unlimited usage",
+          "Priority support"
+        ]
+      }
+    ],
+    "whoIsItFor": "Ideal for individual developers, startups, and enterprise teams looking to accelerate their software development lifecycle using AI.",
+    "comparison": {
+      "competitor": "Alternative Tools",
+      "text": "Compared to its alternatives, PlanetScale AI stands out for its deep integration and speed. While other tools might offer broader general knowledge, PlanetScale AI is laser-focused on developer workflows."
+    },
+    "faqs": [
+      {
+        "question": "Is PlanetScale AI free to use?",
+        "answer": "Yes, it offers a generous free tier with core functionalities."
+      },
+      {
+        "question": "Does PlanetScale AI store my code?",
+        "answer": "It depends on the privacy settings you configure. Enterprise tiers usually offer zero-retention policies."
+      },
+      {
+        "question": "Which LLM does it use?",
+        "answer": "It utilizes a mix of proprietary models and state-of-the-art open models like GPT-4o and Claude 3.5 Sonnet."
+      },
+      {
+        "question": "Can it work offline?",
+        "answer": "No, an active internet connection is required to communicate with the AI models."
+      },
+      {
+        "question": "Does it support my preferred language?",
+        "answer": "Yes, it supports all major programming languages including JavaScript, Python, Go, Rust, and more."
+      }
+    ]
+  },
+  {
+    "name": "Postman AI",
+    "slug": "postman-ai",
+    "tagline": "The ultimate api tool for modern developers.",
+    "description": "Postman AI is a powerful AI tool designed to supercharge your workflow in the API Tools space. It leverages advanced LLMs to automate tedious tasks, improve code quality, and boost your daily productivity.",
+    "category": "API Tools",
+    "pricing": "Freemium",
+    "url": "https://postman-ai.example.com",
+    "tags": [
+      "AI",
+      "Developer Tool",
+      "API Tools"
+    ],
+    "rating": {
+      "design": 8,
+      "features": 9,
+      "pricing": 8,
+      "easeOfUse": 8,
+      "overall": 8
+    },
+    "pros": [
+      "Significantly boosts productivity",
+      "Deep context understanding",
+      "Regular feature updates"
+    ],
+    "cons": [
+      "Can occasionally hallucinate",
+      "Requires internet connection",
+      "Premium features can be pricey"
+    ],
+    "pricingTiers": [
+      {
+        "name": "Free Tier",
+        "price": "$0/mo",
+        "features": [
+          "Basic completions",
+          "Community support"
+        ]
+      },
+      {
+        "name": "Pro Tier",
+        "price": "$20/mo",
+        "features": [
+          "Advanced model access",
+          "Unlimited usage",
+          "Priority support"
+        ]
+      }
+    ],
+    "whoIsItFor": "Ideal for individual developers, startups, and enterprise teams looking to accelerate their software development lifecycle using AI.",
+    "comparison": {
+      "competitor": "Alternative Tools",
+      "text": "Compared to its alternatives, Postman AI stands out for its deep integration and speed. While other tools might offer broader general knowledge, Postman AI is laser-focused on developer workflows."
+    },
+    "faqs": [
+      {
+        "question": "Is Postman AI free to use?",
+        "answer": "Yes, it offers a generous free tier with core functionalities."
+      },
+      {
+        "question": "Does Postman AI store my code?",
+        "answer": "It depends on the privacy settings you configure. Enterprise tiers usually offer zero-retention policies."
+      },
+      {
+        "question": "Which LLM does it use?",
+        "answer": "It utilizes a mix of proprietary models and state-of-the-art open models like GPT-4o and Claude 3.5 Sonnet."
+      },
+      {
+        "question": "Can it work offline?",
+        "answer": "No, an active internet connection is required to communicate with the AI models."
+      },
+      {
+        "question": "Does it support my preferred language?",
+        "answer": "Yes, it supports all major programming languages including JavaScript, Python, Go, Rust, and more."
+      }
+    ]
+  },
+  {
+    "name": "Insomnia AI",
+    "slug": "insomnia-ai",
+    "tagline": "The ultimate api tool for modern developers.",
+    "description": "Insomnia AI is a powerful AI tool designed to supercharge your workflow in the API Tools space. It leverages advanced LLMs to automate tedious tasks, improve code quality, and boost your daily productivity.",
+    "category": "API Tools",
+    "pricing": "Freemium",
+    "url": "https://insomnia-ai.example.com",
+    "tags": [
+      "AI",
+      "Developer Tool",
+      "API Tools"
+    ],
+    "rating": {
+      "design": 8,
+      "features": 9,
+      "pricing": 6,
+      "easeOfUse": 9,
+      "overall": 8
+    },
+    "pros": [
+      "Significantly boosts productivity",
+      "Deep context understanding",
+      "Regular feature updates"
+    ],
+    "cons": [
+      "Can occasionally hallucinate",
+      "Requires internet connection",
+      "Premium features can be pricey"
+    ],
+    "pricingTiers": [
+      {
+        "name": "Free Tier",
+        "price": "$0/mo",
+        "features": [
+          "Basic completions",
+          "Community support"
+        ]
+      },
+      {
+        "name": "Pro Tier",
+        "price": "$20/mo",
+        "features": [
+          "Advanced model access",
+          "Unlimited usage",
+          "Priority support"
+        ]
+      }
+    ],
+    "whoIsItFor": "Ideal for individual developers, startups, and enterprise teams looking to accelerate their software development lifecycle using AI.",
+    "comparison": {
+      "competitor": "Alternative Tools",
+      "text": "Compared to its alternatives, Insomnia AI stands out for its deep integration and speed. While other tools might offer broader general knowledge, Insomnia AI is laser-focused on developer workflows."
+    },
+    "faqs": [
+      {
+        "question": "Is Insomnia AI free to use?",
+        "answer": "Yes, it offers a generous free tier with core functionalities."
+      },
+      {
+        "question": "Does Insomnia AI store my code?",
+        "answer": "It depends on the privacy settings you configure. Enterprise tiers usually offer zero-retention policies."
+      },
+      {
+        "question": "Which LLM does it use?",
+        "answer": "It utilizes a mix of proprietary models and state-of-the-art open models like GPT-4o and Claude 3.5 Sonnet."
+      },
+      {
+        "question": "Can it work offline?",
+        "answer": "No, an active internet connection is required to communicate with the AI models."
+      },
+      {
+        "question": "Does it support my preferred language?",
+        "answer": "Yes, it supports all major programming languages including JavaScript, Python, Go, Rust, and more."
+      }
+    ]
+  },
+  {
+    "name": "Pieces.app",
+    "slug": "piecesapp",
+    "tagline": "The ultimate coding assistant for modern developers.",
+    "description": "Pieces.app is a powerful AI tool designed to supercharge your workflow in the Coding Assistants space. It leverages advanced LLMs to automate tedious tasks, improve code quality, and boost your daily productivity.",
+    "category": "Coding Assistants",
+    "pricing": "Freemium",
+    "url": "https://piecesapp.example.com",
+    "tags": [
+      "AI",
+      "Developer Tool",
+      "Coding Assistants"
+    ],
+    "rating": {
+      "design": 8,
+      "features": 8,
+      "pricing": 6,
+      "easeOfUse": 7,
+      "overall": 9
+    },
+    "pros": [
+      "Significantly boosts productivity",
+      "Deep context understanding",
+      "Regular feature updates"
+    ],
+    "cons": [
+      "Can occasionally hallucinate",
+      "Requires internet connection",
+      "Premium features can be pricey"
+    ],
+    "pricingTiers": [
+      {
+        "name": "Free Tier",
+        "price": "$0/mo",
+        "features": [
+          "Basic completions",
+          "Community support"
+        ]
+      },
+      {
+        "name": "Pro Tier",
+        "price": "$20/mo",
+        "features": [
+          "Advanced model access",
+          "Unlimited usage",
+          "Priority support"
+        ]
+      }
+    ],
+    "whoIsItFor": "Ideal for individual developers, startups, and enterprise teams looking to accelerate their software development lifecycle using AI.",
+    "comparison": {
+      "competitor": "Alternative Tools",
+      "text": "Compared to its alternatives, Pieces.app stands out for its deep integration and speed. While other tools might offer broader general knowledge, Pieces.app is laser-focused on developer workflows."
+    },
+    "faqs": [
+      {
+        "question": "Is Pieces.app free to use?",
+        "answer": "Yes, it offers a generous free tier with core functionalities."
+      },
+      {
+        "question": "Does Pieces.app store my code?",
+        "answer": "It depends on the privacy settings you configure. Enterprise tiers usually offer zero-retention policies."
+      },
+      {
+        "question": "Which LLM does it use?",
+        "answer": "It utilizes a mix of proprietary models and state-of-the-art open models like GPT-4o and Claude 3.5 Sonnet."
+      },
+      {
+        "question": "Can it work offline?",
+        "answer": "No, an active internet connection is required to communicate with the AI models."
+      },
+      {
+        "question": "Does it support my preferred language?",
+        "answer": "Yes, it supports all major programming languages including JavaScript, Python, Go, Rust, and more."
+      }
+    ]
+  },
+  {
+    "name": "Continue.dev",
+    "slug": "continuedev",
+    "tagline": "The ultimate coding assistant for modern developers.",
+    "description": "Continue.dev is a powerful AI tool designed to supercharge your workflow in the Coding Assistants space. It leverages advanced LLMs to automate tedious tasks, improve code quality, and boost your daily productivity.",
+    "category": "Coding Assistants",
+    "pricing": "Freemium",
+    "url": "https://continuedev.example.com",
+    "tags": [
+      "AI",
+      "Developer Tool",
+      "Coding Assistants"
+    ],
+    "rating": {
+      "design": 8,
+      "features": 9,
+      "pricing": 9,
+      "easeOfUse": 8,
+      "overall": 8.5
+    },
+    "pros": [
+      "Significantly boosts productivity",
+      "Deep context understanding",
+      "Regular feature updates"
+    ],
+    "cons": [
+      "Can occasionally hallucinate",
+      "Requires internet connection",
+      "Premium features can be pricey"
+    ],
+    "pricingTiers": [
+      {
+        "name": "Free Tier",
+        "price": "$0/mo",
+        "features": [
+          "Basic completions",
+          "Community support"
+        ]
+      },
+      {
+        "name": "Pro Tier",
+        "price": "$20/mo",
+        "features": [
+          "Advanced model access",
+          "Unlimited usage",
+          "Priority support"
+        ]
+      }
+    ],
+    "whoIsItFor": "Ideal for individual developers, startups, and enterprise teams looking to accelerate their software development lifecycle using AI.",
+    "comparison": {
+      "competitor": "Alternative Tools",
+      "text": "Compared to its alternatives, Continue.dev stands out for its deep integration and speed. While other tools might offer broader general knowledge, Continue.dev is laser-focused on developer workflows."
+    },
+    "faqs": [
+      {
+        "question": "Is Continue.dev free to use?",
+        "answer": "Yes, it offers a generous free tier with core functionalities."
+      },
+      {
+        "question": "Does Continue.dev store my code?",
+        "answer": "It depends on the privacy settings you configure. Enterprise tiers usually offer zero-retention policies."
+      },
+      {
+        "question": "Which LLM does it use?",
+        "answer": "It utilizes a mix of proprietary models and state-of-the-art open models like GPT-4o and Claude 3.5 Sonnet."
+      },
+      {
+        "question": "Can it work offline?",
+        "answer": "No, an active internet connection is required to communicate with the AI models."
+      },
+      {
+        "question": "Does it support my preferred language?",
+        "answer": "Yes, it supports all major programming languages including JavaScript, Python, Go, Rust, and more."
+      }
+    ]
+  },
+  {
+    "name": "Aider",
+    "slug": "aider",
+    "tagline": "The ultimate termina for modern developers.",
+    "description": "Aider is a powerful AI tool designed to supercharge your workflow in the Terminal space. It leverages advanced LLMs to automate tedious tasks, improve code quality, and boost your daily productivity.",
+    "category": "Terminal",
+    "pricing": "Freemium",
+    "url": "https://aider.example.com",
+    "tags": [
+      "AI",
+      "Developer Tool",
+      "Terminal"
+    ],
+    "rating": {
+      "design": 8,
+      "features": 8,
+      "pricing": 9,
+      "easeOfUse": 9,
+      "overall": 8.5
+    },
+    "pros": [
+      "Significantly boosts productivity",
+      "Deep context understanding",
+      "Regular feature updates"
+    ],
+    "cons": [
+      "Can occasionally hallucinate",
+      "Requires internet connection",
+      "Premium features can be pricey"
+    ],
+    "pricingTiers": [
+      {
+        "name": "Free Tier",
+        "price": "$0/mo",
+        "features": [
+          "Basic completions",
+          "Community support"
+        ]
+      },
+      {
+        "name": "Pro Tier",
+        "price": "$20/mo",
+        "features": [
+          "Advanced model access",
+          "Unlimited usage",
+          "Priority support"
+        ]
+      }
+    ],
+    "whoIsItFor": "Ideal for individual developers, startups, and enterprise teams looking to accelerate their software development lifecycle using AI.",
+    "comparison": {
+      "competitor": "Alternative Tools",
+      "text": "Compared to its alternatives, Aider stands out for its deep integration and speed. While other tools might offer broader general knowledge, Aider is laser-focused on developer workflows."
+    },
+    "faqs": [
+      {
+        "question": "Is Aider free to use?",
+        "answer": "Yes, it offers a generous free tier with core functionalities."
+      },
+      {
+        "question": "Does Aider store my code?",
+        "answer": "It depends on the privacy settings you configure. Enterprise tiers usually offer zero-retention policies."
+      },
+      {
+        "question": "Which LLM does it use?",
+        "answer": "It utilizes a mix of proprietary models and state-of-the-art open models like GPT-4o and Claude 3.5 Sonnet."
+      },
+      {
+        "question": "Can it work offline?",
+        "answer": "No, an active internet connection is required to communicate with the AI models."
+      },
+      {
+        "question": "Does it support my preferred language?",
+        "answer": "Yes, it supports all major programming languages including JavaScript, Python, Go, Rust, and more."
+      }
+    ]
+  },
+  {
+    "name": "Devin",
+    "slug": "devin",
+    "tagline": "The ultimate ai ide for modern developers.",
+    "description": "Devin is a powerful AI tool designed to supercharge your workflow in the AI IDEs space. It leverages advanced LLMs to automate tedious tasks, improve code quality, and boost your daily productivity.",
+    "category": "AI IDEs",
+    "pricing": "Freemium",
+    "url": "https://devin.example.com",
+    "tags": [
+      "AI",
+      "Developer Tool",
+      "AI IDEs"
+    ],
+    "rating": {
+      "design": 7,
+      "features": 9,
+      "pricing": 7,
+      "easeOfUse": 7,
+      "overall": 9
+    },
+    "pros": [
+      "Significantly boosts productivity",
+      "Deep context understanding",
+      "Regular feature updates"
+    ],
+    "cons": [
+      "Can occasionally hallucinate",
+      "Requires internet connection",
+      "Premium features can be pricey"
+    ],
+    "pricingTiers": [
+      {
+        "name": "Free Tier",
+        "price": "$0/mo",
+        "features": [
+          "Basic completions",
+          "Community support"
+        ]
+      },
+      {
+        "name": "Pro Tier",
+        "price": "$20/mo",
+        "features": [
+          "Advanced model access",
+          "Unlimited usage",
+          "Priority support"
+        ]
+      }
+    ],
+    "whoIsItFor": "Ideal for individual developers, startups, and enterprise teams looking to accelerate their software development lifecycle using AI.",
+    "comparison": {
+      "competitor": "Alternative Tools",
+      "text": "Compared to its alternatives, Devin stands out for its deep integration and speed. While other tools might offer broader general knowledge, Devin is laser-focused on developer workflows."
+    },
+    "faqs": [
+      {
+        "question": "Is Devin free to use?",
+        "answer": "Yes, it offers a generous free tier with core functionalities."
+      },
+      {
+        "question": "Does Devin store my code?",
+        "answer": "It depends on the privacy settings you configure. Enterprise tiers usually offer zero-retention policies."
+      },
+      {
+        "question": "Which LLM does it use?",
+        "answer": "It utilizes a mix of proprietary models and state-of-the-art open models like GPT-4o and Claude 3.5 Sonnet."
+      },
+      {
+        "question": "Can it work offline?",
+        "answer": "No, an active internet connection is required to communicate with the AI models."
+      },
+      {
+        "question": "Does it support my preferred language?",
+        "answer": "Yes, it supports all major programming languages including JavaScript, Python, Go, Rust, and more."
+      }
+    ]
+  },
+  {
+    "name": "SWE-agent",
+    "slug": "swe-agent",
+    "tagline": "The ultimate ai ide for modern developers.",
+    "description": "SWE-agent is a powerful AI tool designed to supercharge your workflow in the AI IDEs space. It leverages advanced LLMs to automate tedious tasks, improve code quality, and boost your daily productivity.",
+    "category": "AI IDEs",
+    "pricing": "Freemium",
+    "url": "https://swe-agent.example.com",
+    "tags": [
+      "AI",
+      "Developer Tool",
+      "AI IDEs"
+    ],
+    "rating": {
+      "design": 8,
+      "features": 8,
+      "pricing": 6,
+      "easeOfUse": 9,
+      "overall": 8
+    },
+    "pros": [
+      "Significantly boosts productivity",
+      "Deep context understanding",
+      "Regular feature updates"
+    ],
+    "cons": [
+      "Can occasionally hallucinate",
+      "Requires internet connection",
+      "Premium features can be pricey"
+    ],
+    "pricingTiers": [
+      {
+        "name": "Free Tier",
+        "price": "$0/mo",
+        "features": [
+          "Basic completions",
+          "Community support"
+        ]
+      },
+      {
+        "name": "Pro Tier",
+        "price": "$20/mo",
+        "features": [
+          "Advanced model access",
+          "Unlimited usage",
+          "Priority support"
+        ]
+      }
+    ],
+    "whoIsItFor": "Ideal for individual developers, startups, and enterprise teams looking to accelerate their software development lifecycle using AI.",
+    "comparison": {
+      "competitor": "Alternative Tools",
+      "text": "Compared to its alternatives, SWE-agent stands out for its deep integration and speed. While other tools might offer broader general knowledge, SWE-agent is laser-focused on developer workflows."
+    },
+    "faqs": [
+      {
+        "question": "Is SWE-agent free to use?",
+        "answer": "Yes, it offers a generous free tier with core functionalities."
+      },
+      {
+        "question": "Does SWE-agent store my code?",
+        "answer": "It depends on the privacy settings you configure. Enterprise tiers usually offer zero-retention policies."
+      },
+      {
+        "question": "Which LLM does it use?",
+        "answer": "It utilizes a mix of proprietary models and state-of-the-art open models like GPT-4o and Claude 3.5 Sonnet."
+      },
+      {
+        "question": "Can it work offline?",
+        "answer": "No, an active internet connection is required to communicate with the AI models."
+      },
+      {
+        "question": "Does it support my preferred language?",
+        "answer": "Yes, it supports all major programming languages including JavaScript, Python, Go, Rust, and more."
+      }
+    ]
+  },
+  {
+    "name": "OpenHands",
+    "slug": "openhands",
+    "tagline": "The ultimate ai ide for modern developers.",
+    "description": "OpenHands is a powerful AI tool designed to supercharge your workflow in the AI IDEs space. It leverages advanced LLMs to automate tedious tasks, improve code quality, and boost your daily productivity.",
+    "category": "AI IDEs",
+    "pricing": "Freemium",
+    "url": "https://openhands.example.com",
+    "tags": [
+      "AI",
+      "Developer Tool",
+      "AI IDEs"
+    ],
+    "rating": {
+      "design": 9,
+      "features": 9,
+      "pricing": 6,
+      "easeOfUse": 7,
+      "overall": 8.5
+    },
+    "pros": [
+      "Significantly boosts productivity",
+      "Deep context understanding",
+      "Regular feature updates"
+    ],
+    "cons": [
+      "Can occasionally hallucinate",
+      "Requires internet connection",
+      "Premium features can be pricey"
+    ],
+    "pricingTiers": [
+      {
+        "name": "Free Tier",
+        "price": "$0/mo",
+        "features": [
+          "Basic completions",
+          "Community support"
+        ]
+      },
+      {
+        "name": "Pro Tier",
+        "price": "$20/mo",
+        "features": [
+          "Advanced model access",
+          "Unlimited usage",
+          "Priority support"
+        ]
+      }
+    ],
+    "whoIsItFor": "Ideal for individual developers, startups, and enterprise teams looking to accelerate their software development lifecycle using AI.",
+    "comparison": {
+      "competitor": "Alternative Tools",
+      "text": "Compared to its alternatives, OpenHands stands out for its deep integration and speed. While other tools might offer broader general knowledge, OpenHands is laser-focused on developer workflows."
+    },
+    "faqs": [
+      {
+        "question": "Is OpenHands free to use?",
+        "answer": "Yes, it offers a generous free tier with core functionalities."
+      },
+      {
+        "question": "Does OpenHands store my code?",
+        "answer": "It depends on the privacy settings you configure. Enterprise tiers usually offer zero-retention policies."
+      },
+      {
+        "question": "Which LLM does it use?",
+        "answer": "It utilizes a mix of proprietary models and state-of-the-art open models like GPT-4o and Claude 3.5 Sonnet."
+      },
+      {
+        "question": "Can it work offline?",
+        "answer": "No, an active internet connection is required to communicate with the AI models."
+      },
+      {
+        "question": "Does it support my preferred language?",
+        "answer": "Yes, it supports all major programming languages including JavaScript, Python, Go, Rust, and more."
+      }
+    ]
+  },
+  {
+    "name": "GPT-Engineer",
+    "slug": "gpt-engineer",
+    "tagline": "The ultimate coding assistant for modern developers.",
+    "description": "GPT-Engineer is a powerful AI tool designed to supercharge your workflow in the Coding Assistants space. It leverages advanced LLMs to automate tedious tasks, improve code quality, and boost your daily productivity.",
+    "category": "Coding Assistants",
+    "pricing": "Freemium",
+    "url": "https://gpt-engineer.example.com",
+    "tags": [
+      "AI",
+      "Developer Tool",
+      "Coding Assistants"
+    ],
+    "rating": {
+      "design": 8,
+      "features": 8,
+      "pricing": 6,
+      "easeOfUse": 8,
+      "overall": 8
+    },
+    "pros": [
+      "Significantly boosts productivity",
+      "Deep context understanding",
+      "Regular feature updates"
+    ],
+    "cons": [
+      "Can occasionally hallucinate",
+      "Requires internet connection",
+      "Premium features can be pricey"
+    ],
+    "pricingTiers": [
+      {
+        "name": "Free Tier",
+        "price": "$0/mo",
+        "features": [
+          "Basic completions",
+          "Community support"
+        ]
+      },
+      {
+        "name": "Pro Tier",
+        "price": "$20/mo",
+        "features": [
+          "Advanced model access",
+          "Unlimited usage",
+          "Priority support"
+        ]
+      }
+    ],
+    "whoIsItFor": "Ideal for individual developers, startups, and enterprise teams looking to accelerate their software development lifecycle using AI.",
+    "comparison": {
+      "competitor": "Alternative Tools",
+      "text": "Compared to its alternatives, GPT-Engineer stands out for its deep integration and speed. While other tools might offer broader general knowledge, GPT-Engineer is laser-focused on developer workflows."
+    },
+    "faqs": [
+      {
+        "question": "Is GPT-Engineer free to use?",
+        "answer": "Yes, it offers a generous free tier with core functionalities."
+      },
+      {
+        "question": "Does GPT-Engineer store my code?",
+        "answer": "It depends on the privacy settings you configure. Enterprise tiers usually offer zero-retention policies."
+      },
+      {
+        "question": "Which LLM does it use?",
+        "answer": "It utilizes a mix of proprietary models and state-of-the-art open models like GPT-4o and Claude 3.5 Sonnet."
+      },
+      {
+        "question": "Can it work offline?",
+        "answer": "No, an active internet connection is required to communicate with the AI models."
+      },
+      {
+        "question": "Does it support my preferred language?",
+        "answer": "Yes, it supports all major programming languages including JavaScript, Python, Go, Rust, and more."
+      }
+    ]
+  }
+]

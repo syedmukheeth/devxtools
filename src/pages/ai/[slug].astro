@@ -1,0 +1,181 @@
+---
+import ReviewLayout from '../../layouts/ReviewLayout.astro';
+import AdBanner from '../../components/AdBanner.astro';
+import toolsData from '../../data/ai-tools.json';
+
+export async function getStaticPaths() {
+  return toolsData.map((tool: any) => ({
+    params: { slug: tool.slug },
+    props: { tool },
+  }));
+}
+
+const { tool } = Astro.props;
+
+const title = `${tool.name} Review 2025 — Is it worth it? | DevXTools`;
+const description = `Read our full developer review of ${tool.name}. Explore features, pricing, pros, cons, and alternatives.`;
+---
+
+<ReviewLayout title={title} description={description} toolData={tool}>
+  <!-- Header -->
+  <header class="mb-12 border-b border-border pb-8">
+    <div class="flex flex-col md:flex-row md:items-start justify-between gap-6">
+      <div>
+        <div class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-background border border-border text-textmuted mb-4">
+          {tool.category}
+        </div>
+        <h1 class="text-4xl md:text-5xl font-extrabold mb-4 text-textprimary tracking-tight">
+          {tool.name} <span class="text-textmuted font-normal text-3xl hidden sm:inline">— Full Review</span>
+        </h1>
+        <p class="text-xl text-textmuted max-w-2xl">
+          {tool.tagline}
+        </p>
+      </div>
+      <div class="flex-shrink-0">
+        <a href={tool.url} target="_blank" rel="noopener nofollow" class="inline-flex items-center justify-center px-6 py-3 bg-primary/10 text-primary border border-primary/20 hover:bg-primary/20 hover:border-primary transition-colors font-bold rounded-lg group">
+          Try {tool.name}
+          <svg class="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Rating Card -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+    <div class="md:col-span-1 bg-surface border border-border rounded-xl p-6 flex flex-col items-center justify-center text-center">
+      <div class="text-5xl font-mono font-bold text-secondary mb-2">{tool.rating.overall.toFixed(1)}</div>
+      <div class="flex items-center gap-1 mb-2 text-yellow-500">
+        {Array.from({ length: 5 }).map((_, i) => (
+          <svg class="w-5 h-5" fill={i < Math.round(tool.rating.overall / 2) ? "currentColor" : "none"} stroke="currentColor" viewBox="0 0 20 20"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+        ))}
+      </div>
+      <div class="text-sm font-medium text-textmuted uppercase tracking-wider">Overall Score</div>
+    </div>
+    
+    <div class="md:col-span-2 bg-surface border border-border rounded-xl p-6">
+      <h3 class="text-lg font-semibold mb-4 border-b border-border pb-2">Breakdown</h3>
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-textmuted text-sm">Features</span>
+          <div class="flex items-center gap-3 w-1/2">
+            <div class="h-2 bg-background rounded-full flex-grow overflow-hidden"><div class="h-full bg-primary" style={`width: ${tool.rating.features * 10}%`}></div></div>
+            <span class="text-sm font-mono">{tool.rating.features}/10</span>
+          </div>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-textmuted text-sm">Ease of Use</span>
+          <div class="flex items-center gap-3 w-1/2">
+            <div class="h-2 bg-background rounded-full flex-grow overflow-hidden"><div class="h-full bg-primary" style={`width: ${tool.rating.easeOfUse * 10}%`}></div></div>
+            <span class="text-sm font-mono">{tool.rating.easeOfUse}/10</span>
+          </div>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-textmuted text-sm">Pricing Value</span>
+          <div class="flex items-center gap-3 w-1/2">
+            <div class="h-2 bg-background rounded-full flex-grow overflow-hidden"><div class="h-full bg-primary" style={`width: ${tool.rating.pricing * 10}%`}></div></div>
+            <span class="text-sm font-mono">{tool.rating.pricing}/10</span>
+          </div>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-textmuted text-sm">Design & UX</span>
+          <div class="flex items-center gap-3 w-1/2">
+            <div class="h-2 bg-background rounded-full flex-grow overflow-hidden"><div class="h-full bg-primary" style={`width: ${tool.rating.design * 10}%`}></div></div>
+            <span class="text-sm font-mono">{tool.rating.design}/10</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="prose prose-invert prose-p:text-textmuted prose-headings:text-textprimary max-w-none mb-12">
+    <h2>What is {tool.name}?</h2>
+    <p>{tool.description}</p>
+    
+    <h2>Who is it for?</h2>
+    <p>{tool.whoIsItFor}</p>
+  </div>
+
+  <!-- Pros and Cons -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+    <div class="bg-surface border border-border rounded-xl p-6">
+      <h3 class="text-lg font-bold mb-4 flex items-center gap-2 text-green-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+        Pros
+      </h3>
+      <ul class="space-y-2">
+        {tool.pros.map((pro: string) => (
+          <li class="flex items-start gap-2 text-textmuted text-sm">
+            <svg class="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            <span>{pro}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="bg-surface border border-border rounded-xl p-6">
+      <h3 class="text-lg font-bold mb-4 flex items-center gap-2 text-red-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"></path></svg>
+        Cons
+      </h3>
+      <ul class="space-y-2">
+        {tool.cons.map((con: string) => (
+          <li class="flex items-start gap-2 text-textmuted text-sm">
+            <svg class="w-4 h-4 text-red-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            <span>{con}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <AdBanner />
+
+  <!-- Pricing -->
+  <div class="mb-12">
+    <h2 class="text-2xl font-bold mb-6 text-textprimary">Pricing</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      {tool.pricingTiers.map((tier: any) => (
+        <div class="bg-surface border border-border rounded-xl p-6">
+          <h4 class="text-lg font-medium text-textprimary mb-1">{tier.name}</h4>
+          <div class="text-2xl font-bold font-mono text-secondary mb-4">{tier.price}</div>
+          <ul class="space-y-2">
+            {tier.features.map((feature: string) => (
+              <li class="text-sm text-textmuted flex items-center gap-2">
+                <div class="w-1.5 h-1.5 rounded-full bg-primary/50"></div>
+                {feature}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- Comparison -->
+  <div class="mb-16 bg-background border-l-4 border-primary p-6 rounded-r-xl border border-y-border border-r-border">
+    <h2 class="text-xl font-bold mb-3 text-textprimary">How it compares to {tool.comparison.competitor}</h2>
+    <p class="text-textmuted leading-relaxed">
+      {tool.comparison.text}
+    </p>
+  </div>
+
+  <!-- FAQs -->
+  <div class="mb-16">
+    <h2 class="text-2xl font-bold mb-6 text-textprimary">Frequently Asked Questions</h2>
+    <div class="space-y-4">
+      {tool.faqs.map((faq: any) => (
+        <details class="group bg-surface border border-border rounded-xl [&_summary::-webkit-details-marker]:hidden">
+          <summary class="flex items-center justify-between cursor-pointer p-4 font-medium text-textprimary">
+            {faq.question}
+            <span class="transition group-open:rotate-180">
+              <svg fill="none" height="24" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="24"><path d="M6 9l6 6 6-6"></path></svg>
+            </span>
+          </summary>
+          <div class="px-4 pb-4 pt-0 text-textmuted text-sm">
+            {faq.answer}
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+
+</ReviewLayout>

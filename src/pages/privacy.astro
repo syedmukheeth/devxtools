@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Privacy Policy | DevXTools">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl py-16 prose prose-invert prose-p:text-textmuted prose-headings:text-textprimary prose-a:text-primary hover:prose-a:text-secondary">
+    <h1>Privacy Policy</h1>
+    <p>Last updated: {new Date().toLocaleDateString()}</p>
+    
+    <h2>1. Introduction</h2>
+    <p>At DevXTools, we respect your privacy and are committed to protecting it. Our tools are designed to be "privacy-first", meaning the vast majority of processing happens locally within your browser.</p>
+
+    <h2>2. Data Collection</h2>
+    <p>We do not collect, store, or transmit your data to our servers unless explicitly stated on a specific tool (e.g., AI tools that require an API call). For local tools (like JSON Formatters, Base64 Converters), your data never leaves your device.</p>
+
+    <h2>3. Analytics</h2>
+    <p>We use minimal, privacy-friendly analytics to understand basic traffic patterns. This does not track individual users or use invasive cookies.</p>
+
+    <h2>4. Third-party APIs</h2>
+    <p>Some of our AI features may rely on third-party APIs (like OpenAI). When using these specific tools, your input is sent to these providers in accordance with their respective privacy policies.</p>
+  </div>
+</BaseLayout>

@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ToolCard from '../../components/ToolCard.astro';
+import AdBanner from '../../components/AdBanner.astro';
+
+// Simplified icons for demonstration
+const FileJsonIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><path d="M10 12a1 1 0 0 0-1 1v1a1 1 0 0 1-1 1 1 1 0 0 1 1 1v1a1 1 0 0 0 1 1"></path><path d="M14 18a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1 1 1 0 0 1-1-1v-1a1 1 0 0 0-1-1"></path></svg>`;
+const HashIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line></svg>`;
+const NetworkIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="6" height="6" rx="1"></rect><rect x="2" y="16" width="6" height="6" rx="1"></rect><rect x="9" y="2" width="6" height="6" rx="1"></rect><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"></path><path d="M12 12V8"></path></svg>`;
+const CodeIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>`;
+
+const tools = [
+  { title: 'JSON Formatter', description: 'Format, validate, and minify your JSON payloads instantly.', icon: FileJsonIcon, href: '/tools/json-formatter', tags: ['json'] },
+  { title: 'JWT Decoder', description: 'Decode and inspect JSON Web Tokens securely.', icon: HashIcon, href: '/tools/jwt-decoder', tags: ['jwt', 'security'] },
+  { title: 'Base64 Converter', description: 'Encode and decode strings or files using Base64.', icon: NetworkIcon, href: '/tools/base64-converter', tags: ['base64'] },
+  { title: 'Regex Tester', description: 'Test regular expressions with real-time matching.', icon: CodeIcon, href: '/tools/regex-tester', tags: ['regex'] },
+  { title: 'URL Encoder/Decoder', description: 'Easily encode or decode URL strings.', icon: NetworkIcon, href: '/tools/url-encoder', tags: ['url'] },
+  { title: 'Hash Generator', description: 'Generate MD5, SHA-1, SHA-256, and other hashes.', icon: HashIcon, href: '/tools/hash-generator', tags: ['crypto', 'hash'] },
+  { title: 'Lorem Ipsum Generator', description: 'Generate placeholder text for your designs.', icon: CodeIcon, href: '/tools/lorem-ipsum', tags: ['text'] },
+];
+---
+
+<BaseLayout title="Developer Tools | DevXTools" description="Browse all 27 free tools for developers.">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl py-12">
+    <div class="border-b border-border pb-8 mb-8">
+      <h1 class="text-4xl font-bold mb-4">All Tools</h1>
+      <p class="text-textmuted text-lg max-w-2xl">
+        Browse our collection of fast, secure, and privacy-friendly developer tools. Everything runs locally in your browser when possible.
+      </p>
+    </div>
+    
+    <!-- Category Filter (Mockup) -->
+    <div class="flex flex-wrap gap-3 mb-8">
+      <button class="px-4 py-2 rounded-full bg-primary/10 text-primary border border-primary/20 text-sm font-medium transition-colors hover:bg-primary/20">All</button>
+      <button class="px-4 py-2 rounded-full bg-surface border border-border text-textmuted text-sm font-medium transition-colors hover:border-primary hover:text-textprimary">Data Formatters</button>
+      <button class="px-4 py-2 rounded-full bg-surface border border-border text-textmuted text-sm font-medium transition-colors hover:border-primary hover:text-textprimary">Cryptography</button>
+      <button class="px-4 py-2 rounded-full bg-surface border border-border text-textmuted text-sm font-medium transition-colors hover:border-primary hover:text-textprimary">Generators</button>
+      <button class="px-4 py-2 rounded-full bg-surface border border-border text-textmuted text-sm font-medium transition-colors hover:border-primary hover:text-textprimary">Converters</button>
+    </div>
+
+    <AdBanner />
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      {tools.map((tool) => (
+        <ToolCard {...tool} />
+      ))}
+    </div>
+  </div>
+</BaseLayout>

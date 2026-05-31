@@ -1,0 +1,137 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AIToolCard from '../../components/AIToolCard.astro';
+import AdBanner from '../../components/AdBanner.astro';
+
+import toolsData from '../../data/ai-tools.json';
+
+// Get unique categories
+const categories = ["All", ...Array.from(new Set(toolsData.map((t: any) => t.category)))];
+---
+
+<BaseLayout title="AI Tools Directory for Developers | DevXTools" description="The most comprehensive directory of AI coding assistants, IDEs, and tools for modern developers.">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl py-12">
+    <!-- Hero -->
+    <div class="border-b border-border pb-10 mb-10 text-center max-w-3xl mx-auto">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary border border-primary/20 text-xs font-mono font-medium mb-6">
+        <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+        Curated Directory
+      </div>
+      <h1 class="text-4xl md:text-5xl font-extrabold mb-6">
+        The only AI tools directory built for developers
+      </h1>
+      <p class="text-xl text-textmuted mb-8">
+        Discover, compare, and review {toolsData.length}+ AI assistants, IDEs, and utilities to supercharge your workflow.
+      </p>
+      
+      <!-- Search Bar -->
+      <div class="relative max-w-xl mx-auto">
+        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+          <svg class="h-5 w-5 text-textmuted" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z" clip-rule="evenodd" />
+          </svg>
+        </div>
+        <input 
+          type="text" 
+          id="toolSearch"
+          placeholder="Search AI tools... (e.g., Cursor, UI builder)" 
+          class="w-full pl-11 pr-4 py-3 bg-surface border border-border rounded-lg text-textprimary focus:outline-none focus:border-primary transition-colors shadow-sm"
+        >
+      </div>
+    </div>
+
+    <!-- Category Filters -->
+    <div class="flex flex-wrap justify-center gap-2 mb-10" id="categoryFilters">
+      {categories.map((cat, idx) => (
+        <button 
+          class={`filter-btn px-4 py-2 rounded-full text-sm font-medium transition-colors border ${idx === 0 ? 'bg-primary/10 text-primary border-primary/20' : 'bg-surface text-textmuted border-border hover:border-primary hover:text-textprimary'}`}
+          data-category={cat}
+        >
+          {cat}
+        </button>
+      ))}
+    </div>
+
+    <AdBanner />
+
+    <!-- Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="toolsGrid">
+      {toolsData.map((tool: any) => (
+        <div class="tool-item" data-category={tool.category} data-name={tool.name.toLowerCase()} data-tags={tool.tags.join(' ').toLowerCase()}>
+          <AIToolCard 
+            name={tool.name}
+            slug={tool.slug}
+            tagline={tool.tagline}
+            category={tool.category}
+            rating={tool.rating.overall}
+            pricing={tool.pricing}
+          />
+        </div>
+      ))}
+    </div>
+
+    <!-- Submit a tool -->
+    <div class="mt-20 bg-surface border border-border rounded-2xl p-8 md:p-12 text-center max-w-4xl mx-auto">
+      <h2 class="text-2xl font-bold mb-4">Building an AI tool for developers?</h2>
+      <p class="text-textmuted mb-6 max-w-2xl mx-auto">
+        Get your tool in front of thousands of developers. We're constantly updating our directory with the best new tools in the ecosystem.
+      </p>
+      <a href="/contact" class="inline-flex items-center justify-center px-6 py-3 border border-border bg-background text-textprimary font-medium rounded-lg hover:border-primary hover:text-primary transition-colors">
+        Submit a Tool
+      </a>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  // Client-side filtering and search
+  const searchInput = document.getElementById('toolSearch') as HTMLInputElement;
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const toolItems = document.querySelectorAll('.tool-item');
+
+  let currentCategory = 'All';
+  let searchQuery = '';
+
+  function filterTools() {
+    toolItems.forEach((item) => {
+      const el = item as HTMLElement;
+      const category = el.dataset.category || '';
+      const name = el.dataset.name || '';
+      const tags = el.dataset.tags || '';
+
+      const matchesCategory = currentCategory === 'All' || category === currentCategory;
+      const matchesSearch = name.includes(searchQuery) || tags.includes(searchQuery);
+
+      if (matchesCategory && matchesSearch) {
+        el.style.display = 'block';
+      } else {
+        el.style.display = 'none';
+      }
+    });
+  }
+
+  // Event Listeners
+  if (searchInput) {
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = (e.target as HTMLInputElement).value.toLowerCase();
+      filterTools();
+    });
+  }
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const target = e.currentTarget as HTMLElement;
+      currentCategory = target.dataset.category || 'All';
+
+      // Update active state
+      filterBtns.forEach(b => {
+        b.classList.remove('bg-primary/10', 'text-primary', 'border-primary/20');
+        b.classList.add('bg-surface', 'text-textmuted', 'border-border');
+      });
+      target.classList.remove('bg-surface', 'text-textmuted', 'border-border');
+      target.classList.add('bg-primary/10', 'text-primary', 'border-primary/20');
+
+      filterTools();
+    });
+  });
+</script>

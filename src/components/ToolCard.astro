@@ -1,0 +1,48 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  icon: string;
+  href: string;
+  tags?: string[];
+  isNew?: boolean;
+}
+
+const { title, description, icon, href, tags = [], isNew = false } = Astro.props;
+---
+
+<a href={href} class="group block h-full">
+  <div class="h-full bg-surface border border-border rounded-lg p-6 transition-all duration-300 hover:border-primary hover:-translate-y-1 hover:shadow-[0_0_15px_rgba(0,255,136,0.1)] relative overflow-hidden flex flex-col">
+    <!-- Hover gradient effect -->
+    <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
+    
+    <div class="flex items-start justify-between mb-4 relative z-10">
+      <div class="w-12 h-12 rounded-md bg-background border border-border flex items-center justify-center text-2xl text-primary group-hover:scale-110 transition-transform duration-300">
+        <Fragment set:html={icon} />
+      </div>
+      {isNew && (
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-secondary/10 text-secondary border border-secondary/20">
+          NEW
+        </span>
+      )}
+    </div>
+    
+    <h3 class="text-xl font-semibold text-textprimary mb-2 group-hover:text-primary transition-colors relative z-10">
+      {title}
+    </h3>
+    
+    <p class="text-textmuted text-sm flex-grow relative z-10">
+      {description}
+    </p>
+    
+    {tags.length > 0 && (
+      <div class="mt-4 flex flex-wrap gap-2 relative z-10">
+        {tags.map(tag => (
+          <span class="text-xs font-mono text-textmuted bg-background border border-border px-2 py-1 rounded">
+            {tag}
+          </span>
+        ))}
+      </div>
+    )}
+  </div>
+</a>

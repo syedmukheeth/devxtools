@@ -1,0 +1,50 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  toolData: any;
+}
+
+const { title, description, toolData } = Astro.props;
+
+// Review schema structured data
+const schemaData = {
+  "@context": "https://schema.org/",
+  "@type": ["SoftwareApplication", "Review"],
+  "name": toolData.name,
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "reviewRating": {
+    "@type": "Rating",
+    "ratingValue": toolData.rating.overall,
+    "bestRating": "10",
+    "worstRating": "1"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "DevXTools"
+  }
+};
+---
+
+<BaseLayout title={title} description={description}>
+  <script type="application/ld+json" set:html={JSON.stringify(schemaData)} />
+  
+  <article class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl py-12">
+    <!-- Breadcrumbs -->
+    <nav class="flex items-center text-sm font-mono text-textmuted mb-8" aria-label="Breadcrumb">
+      <a href="/ai/" class="hover:text-primary transition-colors">AI Directory</a>
+      <svg class="flex-shrink-0 mx-2 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+      <span class="text-textprimary">{toolData.name}</span>
+    </nav>
+
+    <slot />
+  </article>
+</BaseLayout>
