@@ -2,6 +2,9 @@
 import '../styles/global.css';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
+import Toast from '../components/Toast.astro';
+import SearchModal from '../components/SearchModal.astro';
+import ShortcutGuide from '../components/ShortcutGuide.astro';
 
 interface Props {
 	title?: string;
@@ -38,39 +41,90 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://devxtool
 		<!-- Google AdSense Placeholder -->
 		<meta name="google-adsense-account" content="pub-XXXXXXXXXXXXXXXX">
 
-		<!-- Canonical URL -->
-		<link rel="canonical" href={canonicalURL} />
+		<!-- Meta Tags Slot -->
+		{Astro.slots.has('head') ? (
+			<slot name="head" />
+		) : (
+			<>
+				<!-- Canonical URL -->
+				<link rel="canonical" href={canonicalURL} />
 
-		<!-- Primary Meta Tags -->
-		<title>{title}</title>
-		<meta name="title" content={title} />
-		<meta name="description" content={description} />
-		<meta name="robots" content="index, follow" />
+				<!-- Primary Meta Tags -->
+				<title>{title}</title>
+				<meta name="title" content={title} />
+				<meta name="description" content={description} />
+				<meta name="robots" content="index, follow" />
 
-		<!-- Open Graph / Facebook -->
-		<meta property="og:type" content="website" />
-		<meta property="og:url" content={canonicalURL} />
-		<meta property="og:title" content={title} />
-		<meta property="og:description" content={description} />
-		<meta property="og:image" content={new URL(image, canonicalURL)} />
+				<!-- Open Graph / Facebook -->
+				<meta property="og:type" content="website" />
+				<meta property="og:url" content={canonicalURL} />
+				<meta property="og:title" content={title} />
+				<meta property="og:description" content={description} />
+				<meta property="og:image" content={new URL(image, canonicalURL)} />
 
-		<!-- Twitter -->
-		<meta property="twitter:card" content="summary_large_image" />
-		<meta property="twitter:url" content={canonicalURL} />
-		<meta property="twitter:title" content={title} />
-		<meta property="twitter:description" content={description} />
-		<meta property="twitter:image" content={new URL(image, canonicalURL)} />
+				<!-- Twitter -->
+				<meta property="twitter:card" content="summary_large_image" />
+				<meta property="twitter:url" content={canonicalURL} />
+				<meta property="twitter:title" content={title} />
+				<meta property="twitter:description" content={description} />
+				<meta property="twitter:image" content={new URL(image, canonicalURL)} />
+			</>
+		)}
 
-		<!-- Fonts -->
+		<!-- Fonts and Resource Hints -->
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
+		<link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin />
 		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+		<!-- Web App Manifest -->
+		<link rel="manifest" href="/manifest.json" />
+		<meta name="theme-color" content="#00ff88" />
 	</head>
-	<body class="flex flex-col min-h-screen bg-background text-textprimary antialiased font-sans selection:bg-primary/30 selection:text-primary">
+	<body class="flex flex-col min-h-screen bg-background text-textprimary antialiased font-sans selection:bg-primary/30 selection:text-primary pb-16 md:pb-0">
+		<a href="#main-content" class="skip-link">Skip to main content</a>
 		<Navbar />
-		<main class="flex-grow flex flex-col relative z-0">
+		<main id="main-content" class="flex-grow flex flex-col relative z-0">
 			<slot />
 		</main>
 		<Footer />
+		
+		<!-- Global UX Components -->
+		<SearchModal />
+		<ShortcutGuide />
+		<Toast />
+
+		<!-- Recently Used Tracker -->
+		<script>
+			const path = window.location.pathname;
+			if (path.startsWith('/tools/') && path !== '/tools' && path !== '/tools/') {
+				const slug = path.replace('/tools/', '').replace('/', '');
+				const RECENT_KEY = 'devx_recent_tools';
+				
+				let recents = [];
+				try {
+					const stored = localStorage.getItem(RECENT_KEY);
+					if (stored) recents = JSON.parse(stored);
+				} catch (e) {}
+
+				recents = recents.filter(r => r !== slug);
+				recents.unshift(slug);
+				if (recents.length > 5) recents.pop();
+				
+				localStorage.setItem(RECENT_KEY, JSON.stringify(recents));
+			}
+
+			// Register Service Worker for offline support
+			if ('serviceWorker' in navigator) {
+			  window.addEventListener('load', function() {
+			    navigator.serviceWorker.register('/sw.js').then(function(reg) {
+			      console.log('SW registered:', reg.scope);
+			    }).catch(function(err) {
+			      console.log('SW registration failed:', err);
+			    });
+			  });
+			}
+		</script>
 	</body>
 </html>

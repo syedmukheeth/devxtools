@@ -85,7 +85,7 @@ const categories = ["All", ...Array.from(new Set(toolsData.map((t: any) => t.cat
 
 <script>
   // Client-side filtering and search
-  const searchInput = document.getElementById('toolSearch') as HTMLInputElement;
+  const searchInput = document.getElementById('toolSearch');
   const filterBtns = document.querySelectorAll('.filter-btn');
   const toolItems = document.querySelectorAll('.tool-item');
 
@@ -94,7 +94,7 @@ const categories = ["All", ...Array.from(new Set(toolsData.map((t: any) => t.cat
 
   function filterTools() {
     toolItems.forEach((item) => {
-      const el = item as HTMLElement;
+      const el = item;
       const category = el.dataset.category || '';
       const name = el.dataset.name || '';
       const tags = el.dataset.tags || '';
@@ -113,14 +113,14 @@ const categories = ["All", ...Array.from(new Set(toolsData.map((t: any) => t.cat
   // Event Listeners
   if (searchInput) {
     searchInput.addEventListener('input', (e) => {
-      searchQuery = (e.target as HTMLInputElement).value.toLowerCase();
+      searchQuery = e.target.value.toLowerCase();
       filterTools();
     });
   }
 
   filterBtns.forEach(btn => {
     btn.addEventListener('click', (e) => {
-      const target = e.currentTarget as HTMLElement;
+      const target = e.currentTarget;
       currentCategory = target.dataset.category || 'All';
 
       // Update active state

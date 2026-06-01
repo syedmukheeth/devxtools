@@ -1,49 +1,240 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ToolCard from '../../components/ToolCard.astro';
-import AdBanner from '../../components/AdBanner.astro';
+import toolsData from '../../data/dev-tools.json';
 
-// Simplified icons for demonstration
-const FileJsonIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><path d="M10 12a1 1 0 0 0-1 1v1a1 1 0 0 1-1 1 1 1 0 0 1 1 1v1a1 1 0 0 0 1 1"></path><path d="M14 18a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1 1 1 0 0 1-1-1v-1a1 1 0 0 0-1-1"></path></svg>`;
-const HashIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line></svg>`;
-const NetworkIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="6" height="6" rx="1"></rect><rect x="2" y="16" width="6" height="6" rx="1"></rect><rect x="9" y="2" width="6" height="6" rx="1"></rect><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"></path><path d="M12 12V8"></path></svg>`;
-const CodeIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>`;
+const visibleTools = toolsData.filter(t => !t.hidden);
+const categories = ["All", ...new Set(visibleTools.map(t => t.category))];
 
-const tools = [
-  { title: 'JSON Formatter', description: 'Format, validate, and minify your JSON payloads instantly.', icon: FileJsonIcon, href: '/tools/json-formatter', tags: ['json'] },
-  { title: 'JWT Decoder', description: 'Decode and inspect JSON Web Tokens securely.', icon: HashIcon, href: '/tools/jwt-decoder', tags: ['jwt', 'security'] },
-  { title: 'Base64 Converter', description: 'Encode and decode strings or files using Base64.', icon: NetworkIcon, href: '/tools/base64-converter', tags: ['base64'] },
-  { title: 'Regex Tester', description: 'Test regular expressions with real-time matching.', icon: CodeIcon, href: '/tools/regex-tester', tags: ['regex'] },
-  { title: 'URL Encoder/Decoder', description: 'Easily encode or decode URL strings.', icon: NetworkIcon, href: '/tools/url-encoder', tags: ['url'] },
-  { title: 'Hash Generator', description: 'Generate MD5, SHA-1, SHA-256, and other hashes.', icon: HashIcon, href: '/tools/hash-generator', tags: ['crypto', 'hash'] },
-  { title: 'Lorem Ipsum Generator', description: 'Generate placeholder text for your designs.', icon: CodeIcon, href: '/tools/lorem-ipsum', tags: ['text'] },
-];
+// Strip icons for client-side script (SVG in define:vars breaks esbuild)
+const clientToolsData = visibleTools.map(t => ({ name: t.name, slug: t.slug, category: t.category }));
 ---
 
-<BaseLayout title="Developer Tools | DevXTools" description="Browse all 27 free tools for developers.">
-  <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl py-12">
-    <div class="border-b border-border pb-8 mb-8">
-      <h1 class="text-4xl font-bold mb-4">All Tools</h1>
+<BaseLayout 
+  title="All Developer Tools | DevXTools"
+  description="Browse 27 free, client-side tools for developers. Formatters, converters, generators, and AI token utilities."
+>
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12 max-w-7xl">
+    
+    <!-- Header -->
+    <div class="mb-12">
+      <h1 class="text-4xl sm:text-5xl font-black mb-4 tracking-tight">Developer Tools</h1>
       <p class="text-textmuted text-lg max-w-2xl">
-        Browse our collection of fast, secure, and privacy-friendly developer tools. Everything runs locally in your browser when possible.
+        A collection of blazing fast, client-side utilities. No servers, no tracking, just pure speed.
       </p>
     </div>
-    
-    <!-- Category Filter (Mockup) -->
-    <div class="flex flex-wrap gap-3 mb-8">
-      <button class="px-4 py-2 rounded-full bg-primary/10 text-primary border border-primary/20 text-sm font-medium transition-colors hover:bg-primary/20">All</button>
-      <button class="px-4 py-2 rounded-full bg-surface border border-border text-textmuted text-sm font-medium transition-colors hover:border-primary hover:text-textprimary">Data Formatters</button>
-      <button class="px-4 py-2 rounded-full bg-surface border border-border text-textmuted text-sm font-medium transition-colors hover:border-primary hover:text-textprimary">Cryptography</button>
-      <button class="px-4 py-2 rounded-full bg-surface border border-border text-textmuted text-sm font-medium transition-colors hover:border-primary hover:text-textprimary">Generators</button>
-      <button class="px-4 py-2 rounded-full bg-surface border border-border text-textmuted text-sm font-medium transition-colors hover:border-primary hover:text-textprimary">Converters</button>
+
+    <!-- Recently Used (Client Side Only) -->
+    <div id="recent-tools-section" class="mb-12 hidden">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-bold text-textprimary flex items-center gap-2">
+          <svg class="w-5 h-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+          Recently Used
+        </h2>
+        <button id="clear-recent" class="text-xs text-textmuted hover:text-red-400 transition-colors">Clear History</button>
+      </div>
+      <div id="recent-tools-grid" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
+        <!-- Injected by JS -->
+      </div>
     </div>
 
-    <AdBanner />
+    <!-- Content Area: Sidebar + Grid -->
+    <div class="flex flex-col lg:flex-row gap-8">
+      
+      <!-- Sidebar -->
+      <aside class="w-full lg:w-64 flex-shrink-0">
+        <div class="sticky top-24 space-y-6">
+          <!-- Search Input -->
+          <div class="relative w-full">
+            <svg class="w-5 h-5 text-textmuted absolute left-3 top-1/2 transform -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input 
+              type="text" 
+              id="tool-search" 
+              placeholder="Search tools..." 
+              class="w-full bg-[#111111] border border-[#2e2e2e] rounded-lg py-2 pl-10 pr-4 text-textprimary placeholder-textmuted focus:border-primary outline-none transition-colors"
+            />
+          </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-      {tools.map((tool) => (
-        <ToolCard {...tool} />
-      ))}
-    </div>
+          <!-- Category Filters -->
+          <div>
+            <h3 class="text-xs font-bold text-textmuted uppercase tracking-wider mb-3 hidden lg:block">Categories</h3>
+            <div class="flex lg:flex-col items-center lg:items-stretch gap-2 overflow-x-auto pb-2 lg:pb-0 hide-scrollbar">
+              {categories.map((cat, i) => (
+                <button 
+                  class={`filter-btn whitespace-nowrap lg:text-left px-4 py-2 rounded-lg text-sm font-medium transition-colors border lg:border-none ${i === 0 ? 'bg-primary/10 text-primary border-primary/30 lg:bg-[#111111] lg:border-l-2 lg:border-l-primary lg:rounded-l-none' : 'bg-surface lg:bg-transparent text-textmuted border-transparent hover:text-textprimary'}`}
+                  data-category={cat}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Grid Area -->
+      <div class="flex-1">
+        <!-- Results Info -->
+        <div class="flex justify-between items-center mb-6">
+          <span id="results-count" class="text-sm font-mono text-textmuted">
+            Showing {visibleTools.length} of {visibleTools.length} tools
+          </span>
+        </div>
+
+        <!-- Tools Grid -->
+        <div id="tools-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {visibleTools.map(tool => (
+            <a 
+              href={`/tools/${tool.slug}`} 
+              class="tool-card hover-glow group block bg-surface border border-border hover:border-primary/50 rounded-xl p-4 sm:p-6 transition-all duration-300 hover:-translate-y-1"
+              data-name={tool.name.toLowerCase()}
+              data-desc={tool.description.toLowerCase()}
+              data-cat={tool.category}
+            >
+              <div class="flex items-start justify-between mb-4">
+                <div class="w-12 h-12 rounded-lg bg-[#1a1a1a] border border-[#2e2e2e] flex items-center justify-center text-primary group-hover:bg-primary/10 transition-colors">
+                  <Fragment set:html={tool.icon} />
+                </div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-textmuted bg-[#1a1a1a] px-2 py-1 rounded">
+                  {tool.category}
+                </span>
+              </div>
+              <h3 class="text-xl font-bold text-textprimary mb-2 group-hover:text-primary transition-colors">{tool.name}</h3>
+              <p class="text-textmuted text-sm line-clamp-2">{tool.description}</p>
+            </a>
+          ))}
+        </div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden text-center py-24 bg-surface border border-dashed border-[#2e2e2e] rounded-xl">
+        <svg class="w-12 h-12 text-textmuted mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <h3 class="text-xl font-bold text-textprimary mb-2">No tools found</h3>
+        <p class="text-textmuted mb-6">We couldn't find anything matching your search.</p>
+        <a href="https://github.com/YOURUSERNAME/devxtools/issues" target="_blank" class="inline-flex items-center gap-2 bg-primary text-background font-bold px-6 py-2 rounded-lg hover:bg-primary/90 transition-colors">
+          Suggest a Tool &rarr;
+        </a>
+      </div>
+    </div> <!-- End Main Grid Area -->
+
   </div>
 </BaseLayout>
+
+<style>
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+</style>
+
+<script define:vars={{ clientToolsData }}>
+  // Filter Logic
+  const searchInput = document.getElementById('tool-search');
+// Duplicate visibleTools declaration removed
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const toolCards = document.querySelectorAll('.tool-card');
+  const resultsCount = document.getElementById('results-count');
+  const emptyState = document.getElementById('empty-state');
+  const toolsGrid = document.getElementById('tools-grid');
+
+  let currentCategory = 'All';
+  let currentSearch = '';
+
+  function filterTools() {
+    let visibleCount = 0;
+
+    toolCards.forEach(card => {
+      const name = card.dataset.name;
+      const desc = card.dataset.desc;
+      const cat = card.dataset.cat;
+
+      const matchesSearch = name.includes(currentSearch) || desc.includes(currentSearch);
+      const matchesCategory = currentCategory === 'All' || cat === currentCategory;
+
+      if (matchesSearch && matchesCategory) {
+        card.classList.remove('hidden');
+        visibleCount++;
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+
+    resultsCount.textContent = \`Showing \${visibleCount} of \${clientToolsData.length} tools\`;
+
+    if (visibleCount === 0) {
+      toolsGrid.classList.add('hidden');
+      emptyState.classList.remove('hidden');
+    } else {
+      toolsGrid.classList.remove('hidden');
+      emptyState.classList.add('hidden');
+    }
+  }
+
+  searchInput?.addEventListener('input', (e) => {
+    currentSearch = e.target.value.toLowerCase();
+    filterTools();
+  });
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      // Update UI
+      filterBtns.forEach(b => {
+        b.classList.remove('bg-primary/10', 'text-primary', 'border-primary/30', 'lg:bg-[#111111]', 'lg:border-l-2', 'lg:border-l-primary', 'lg:rounded-l-none');
+        b.classList.add('bg-surface', 'lg:bg-transparent', 'text-textmuted', 'border-transparent');
+      });
+      
+      const target = e.currentTarget;
+      target.classList.remove('bg-surface', 'lg:bg-transparent', 'text-textmuted', 'border-transparent');
+      target.classList.add('bg-primary/10', 'text-primary', 'border-primary/30', 'lg:bg-[#111111]', 'lg:border-l-2', 'lg:border-l-primary', 'lg:rounded-l-none');
+
+      currentCategory = target.dataset.category;
+      filterTools();
+    });
+  });
+
+  // Recently Used Logic
+  const RECENT_KEY = 'devx_recent_tools';
+  const recentSection = document.getElementById('recent-tools-section');
+  const recentGrid = document.getElementById('recent-tools-grid');
+  const clearRecentBtn = document.getElementById('clear-recent');
+
+  function loadRecent() {
+    try {
+      const stored = localStorage.getItem(RECENT_KEY);
+      if (stored) {
+        const recents = JSON.parse(stored);
+        if (recents.length > 0) {
+          
+          const recentTools = recents.map(slug => clientToolsData.find(t => t.slug === slug)).filter(Boolean);
+          
+          if (recentTools.length > 0) {
+            recentGrid.innerHTML = recentTools.map(tool => \`
+              <a href="/tools/\${tool.slug}" class="bg-surface border border-[#2e2e2e] hover:border-primary hover:bg-[#1a1a1a] rounded-lg p-3 transition-colors flex items-center gap-3">
+                <div class="w-8 h-8 rounded bg-[#111111] border border-[#2e2e2e] flex items-center justify-center text-primary text-xs font-bold font-mono">
+                  \${tool.name.charAt(0)}
+                </div>
+                <span class="text-sm font-medium text-textprimary truncate">\${tool.name}</span>
+              </a>
+            \`).join('');
+            
+            recentSection.classList.remove('hidden');
+            return;
+          }
+        }
+      }
+    } catch (e) {}
+    recentSection.classList.add('hidden');
+  }
+
+  clearRecentBtn?.addEventListener('click', () => {
+    localStorage.removeItem(RECENT_KEY);
+    recentSection.classList.add('hidden');
+  });
+
+  loadRecent();
+</script>

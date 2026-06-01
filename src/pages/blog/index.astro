@@ -1,18 +1,96 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const tags = [...new Set(posts.map((post) => post.data.tags).flat())];
+
+function getReadTime(body: string) {
+  const words = body.split(/\s+/).length;
+  const minutes = Math.ceil(words / 200);
+  return `${minutes} min read`;
+}
 ---
 
-<BaseLayout title="Blog | DevXTools" description="Latest updates and articles from DevXTools.">
-  <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl py-20 text-center">
-    <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-surface border border-border text-primary mb-8">
-      <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+<BaseLayout 
+  title="DevXTools Blog | Developer Guides & Tutorials"
+  description="Read the latest articles on developer tools, AI coding assistants, token optimization, and modern web development."
+>
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12 max-w-7xl">
+    
+    <!-- Header -->
+    <div class="mb-12">
+      <h1 class="text-4xl sm:text-5xl font-black mb-4 tracking-tight">The DevX Blog</h1>
+      <p class="text-textmuted text-lg max-w-2xl">
+        Insights, guides, and deep-dives for modern developers.
+      </p>
     </div>
-    <h1 class="text-4xl font-bold mb-6">DevXTools Blog</h1>
-    <p class="text-xl text-textmuted mb-10 max-w-2xl mx-auto">
-      We're busy building tools right now. Check back later for articles on developer productivity, tool building, and technical deep-dives.
-    </p>
-    <a href="/" class="inline-flex items-center justify-center px-6 py-3 border border-border text-base font-medium rounded-md text-textprimary bg-surface hover:bg-surface/80 hover:text-primary transition-colors">
-      Return Home
-    </a>
+
+    <div class="flex flex-col lg:flex-row gap-12">
+      <!-- Main Content (Post List) -->
+      <div class="lg:w-3/4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {posts.map((post) => (
+            <a href={`/blog/${post.slug}`} class="group flex flex-col bg-surface border border-border rounded-xl overflow-hidden hover:border-primary/50 transition-all duration-300 hover:shadow-[0_0_30px_rgba(0,255,136,0.05)] hover:-translate-y-1">
+              <div class="p-6 flex flex-col flex-grow">
+                <div class="flex items-center gap-2 mb-4">
+                  {post.data.tags.slice(0, 2).map((tag) => (
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-textmuted bg-[#1a1a1a] px-2 py-1 rounded">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <h2 class="text-xl font-bold text-textprimary mb-3 group-hover:text-primary transition-colors line-clamp-2">
+                  {post.data.title}
+                </h2>
+                <p class="text-textmuted text-sm line-clamp-3 mb-6 flex-grow">
+                  {post.data.description}
+                </p>
+                <div class="flex items-center justify-between mt-auto pt-4 border-t border-border/50 text-xs text-textmuted font-mono">
+                  <time datetime={post.data.pubDate.toISOString()}>
+                    {post.data.pubDate.toLocaleDateString('en-us', {
+                      year: 'numeric',
+                      month: 'short',
+                      day: 'numeric',
+                    })}
+                  </time>
+                  <span>{getReadTime(post.body)}</span>
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- Sidebar (Tags) -->
+      <aside class="lg:w-1/4">
+        <div class="sticky top-24 space-y-8">
+          <div class="bg-surface border border-border rounded-xl p-6">
+            <h3 class="text-lg font-bold text-textprimary mb-4 flex items-center gap-2">
+              <span class="text-primary font-mono">{`#`}</span> Topics
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              {tags.map((tag) => (
+                <span class="inline-block bg-[#1a1a1a] border border-[#2e2e2e] text-textmuted text-xs px-3 py-1.5 rounded-full hover:text-primary hover:border-primary/50 transition-colors cursor-pointer">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div class="bg-primary/10 border border-primary/30 rounded-xl p-6 text-center">
+            <h3 class="text-lg font-bold text-primary mb-2">Free Developer Tools</h3>
+            <p class="text-sm text-textprimary mb-4">Speed up your workflow with our client-side utilities.</p>
+            <a href="/tools/" class="inline-block w-full bg-primary text-background font-bold px-4 py-2 rounded-lg hover:bg-primary/90 transition-colors">
+              Browse Tools &rarr;
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+
   </div>
 </BaseLayout>
