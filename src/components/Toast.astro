@@ -1,0 +1,96 @@
+---
+// Global Toast System Container
+---
+
+<div id="devx-toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-3 pointer-events-none items-end max-w-sm w-full px-4 sm:px-0"></div>
+
+<script>
+  // Expose global showToast function
+  declare global {
+    interface Window {
+      showToast: (message: string, type?: 'success' | 'error' | 'info') => void;
+    }
+  }
+
+  const TOAST_DURATION = 2500;
+
+  window.showToast = (message: string, type: 'success' | 'error' | 'info' = 'success') => {
+    const container = document.getElementById('devx-toast-container');
+    if (!container) return;
+
+    const toast = document.createElement('div');
+    
+    // Style configurations based on type
+    const styles = {
+      success: {
+        border: 'border-[#00ff88]',
+        text: 'text-[#00ff88]',
+        bg: 'bg-[#00ff88]',
+        icon: '<svg class="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>'
+      },
+      error: {
+        border: 'border-red-500',
+        text: 'text-red-400',
+        bg: 'bg-red-500',
+        icon: '<svg class="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>'
+      },
+      info: {
+        border: 'border-blue-500',
+        text: 'text-blue-400',
+        bg: 'bg-blue-500',
+        icon: '<svg class="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>'
+      }
+    };
+    
+    const config = styles[type];
+
+    toast.className = `relative overflow-hidden bg-[#111111] border ${config.border} ${config.text} px-4 py-3 rounded-lg font-mono text-sm shadow-xl flex items-center gap-3 transform translate-x-[120%] opacity-0 transition-all duration-300 ease-out pointer-events-auto`;
+    
+    toast.innerHTML = `
+      ${config.icon}
+      <span class="flex-grow">${message}</span>
+      <button class="toast-close ml-2 text-textmuted hover:${config.text} transition-colors">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+      <div class="absolute bottom-0 left-0 h-1 ${config.bg} toast-progress" style="width: 100%;"></div>
+    `;
+
+    container.appendChild(toast);
+
+    // Animation: Slide In
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-x-[120%]', 'opacity-0');
+      });
+    });
+
+    // Progress Bar Animation
+    const progressBar = toast.querySelector('.toast-progress') as HTMLElement;
+    if (progressBar) {
+      progressBar.style.transition = `width ${TOAST_DURATION}ms linear`;
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          progressBar.style.width = '0%';
+        });
+      });
+    }
+
+    // Dismiss Logic
+    let dismissed = false;
+    const dismiss = () => {
+      if (dismissed) return;
+      dismissed = true;
+      toast.classList.add('translate-x-[120%]', 'opacity-0');
+      setTimeout(() => toast.remove(), 300);
+    };
+
+    const timeoutId = setTimeout(dismiss, TOAST_DURATION);
+
+    // Close button
+    const closeBtn = toast.querySelector('.toast-close');
+    closeBtn?.addEventListener('click', () => {
+      clearTimeout(timeoutId);
+      dismiss();
+    });
+  };
+</script>

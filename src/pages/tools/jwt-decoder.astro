@@ -1,0 +1,318 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import Button from '../../components/ui/Button.astro';
+import Card from '../../components/ui/Card.astro';
+import Divider from '../../components/ui/Divider.astro';
+import CopyButton from '../../components/CopyButton.astro';
+
+const faqs = [
+  { q: "How do you decode a JWT locally?", a: "A JSON Web Token (JWT) is composed of three parts separated by dots: header, payload, and signature. The header and payload are Base64Url encoded. Our secure local JWT decoder simply splits the string and decodes the Base64 in your browser to reveal the underlying JSON data." },
+  { q: "Is it safe to view a JWT payload offline?", a: "Yes! It is completely free and works 100% locally in your browser without a backend. Your sensitive tokens are never sent to any server, making it safe for production debugging." },
+  { q: "What are JWT claims?", a: "Claims are statements about an entity (typically, the user) and additional data. Common claims include 'iss' (issuer), 'exp' (expiration time), 'sub' (subject), and 'iat' (issued at). They reside in the payload section." },
+  { q: "JWT vs Session Token: What's the difference?", a: "A session token is a reference ID stored in a server database, while a JWT is a self-contained token that holds all user information within the token itself (stateless), verified by a cryptographic signature." },
+  { q: "How can I check if a JWT is expired?", a: "Look at the 'exp' (expiration) claim in the decoded payload. It represents a Unix timestamp. If the current Unix time is greater than the 'exp' time, the token is expired." }
+];
+
+const relatedTools = [
+  { name: "Base64 Encoder", slug: "base64-encoder", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect><polyline points="17 2 12 7 7 2"></polyline></svg>' },
+  { name: "Hash Generator", slug: "hash-generator", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>' },
+  { name: "Password Generator", slug: "password-generator", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>' }
+];
+
+const relatedArticles = [
+  { title: "JSON vs YAML for Configuration", url: "/blog/json-vs-yaml" }
+];
+
+const howToSteps = [
+  "Paste your encoded JSON Web Token (JWT) into the input box. It should contain two dots separating the three segments.",
+  "The tool will automatically decode the Base64Url strings and display the Header and Payload as formatted JSON.",
+  "Check the Expiration status indicator to quickly see if the token's 'exp' claim has passed the current time."
+];
+---
+
+<ToolLayout
+  title="JWT Decoder — Decode & Inspect JWT Tokens Free"
+  description="Decode JWT tokens instantly. View header, payload, expiry status. 100% client-side — tokens never leave your browser."
+  toolSlug="jwt-decoder"
+  keywords="jwt decoder, decode jwt token, jwt inspector, jwt payload, jwt expiry checker"
+  faqs={faqs}
+  relatedTools={relatedTools}
+  relatedArticles={relatedArticles}
+  howToSteps={howToSteps}
+>
+  <div class="flex flex-col gap-6">
+    <div id="error-msg" role="alert" aria-live="polite" style="display:none;color:#f87171;background:#1a0505;border:1px solid #f8717144;padding:10px 14px;border-radius:6px;font-size:13px;margin-top:8px"></div>
+    <!-- Action Bar -->
+    <div class="flex flex-col sm:flex-row flex-wrap items-center gap-3 pb-4 border-b border-border">
+      <Button id="btn-decode"  variant="primary" size="md" class="tool-btn gap-2">
+        Decode JWT <kbd class="hidden sm:inline-block font-mono text-[10px] bg-primary/20 px-1.5 py-0.5 rounded text-primary">⌘↵</kbd>
+      </Button>
+      <Button id="btn-clear"  variant="danger" size="md" class="tool-btn gap-2" aria-label="Clear all input">
+        Clear <kbd class="hidden sm:inline-block font-mono text-[10px] bg-surface border border-border px-1.5 py-0.5 rounded text-textmuted group-hover:text-red-500">⌘⇧X</kbd>
+       </Button>
+      <Button id="btn-example"  variant="ghost" size="md" class="tool-btn gap-2" aria-label="Load example data">
+        Try Example
+      </Button>
+    </div>
+
+    <!-- Input Section -->
+    <div class="flex flex-col">
+      <label for="jwt-input" class="mb-2 text-sm font-medium font-mono text-primary/80 tracking-wide uppercase">Encoded JWT</label>
+      <textarea
+        id="jwt-input"
+        placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI..."
+        class="w-full h-32 md:h-48 bg-[#0d0d0d] border border-[#1e1e1e] rounded-lg p-4 text-[#f0f0f0] font-mono text-[16px] leading-relaxed resize-y outline-none transition-all duration-300 placeholder:text-textmuted/50 focus:border-[#00ff88] focus:ring-1 focus:ring-[#00ff88]/50 break-all"
+      ></textarea>
+    </div>
+
+    <!-- Error Banner -->
+    <div id="error-banner" class="hidden bg-red-500/10 border border-red-500/50 text-red-400 p-4 rounded-lg font-mono text-sm break-all">
+    </div>
+
+    <!-- Warning Banner -->
+    <div class="bg-yellow-500/10 border border-yellow-500/50 text-yellow-400 p-4 rounded-lg font-mono text-sm flex items-start gap-3">
+      <svg class="w-5 h-5 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+      <div>
+        <strong>Client-side limitation:</strong> This tool only decodes the Base64 contents. It does <em>not</em> verify the cryptographic signature against a secret key.
+      </div>
+    </div>
+
+    <!-- Output Section -->
+    <div id="output-section" class="hidden flex-col gap-6" aria-live="polite" aria-label="Tool Output">
+      
+      <!-- Expiry Status -->
+      <div class="bg-surface border border-border rounded-xl p-4 flex items-center justify-between">
+        <span class="font-medium text-textprimary text-sm uppercase tracking-wide">Expiration Status</span>
+        <div id="expiry-status" class="font-mono font-bold text-sm flex items-center gap-2">
+          <!-- Injected via JS -->
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Header -->
+        <div class="flex flex-col h-full relative group">
+          <label for="jwt-header" class="mb-2 text-sm font-medium font-mono text-red-400 tracking-wide uppercase">Header (Alg & Type)</label>
+          <div class="relative w-full h-48 bg-[#0a0a0a] border border-[#1e1e1e] group-focus-within:border-red-400/50 rounded-lg overflow-hidden transition-colors">
+            <textarea id="jwt-header" readonly class="absolute inset-0 w-full h-full p-4 bg-transparent text-red-200 font-mono text-[14px] resize-none outline-none z-10"></textarea>
+            <div class="absolute bottom-4 left-4 right-4 sm:left-auto z-40">
+              <CopyButton targetId="jwt-header" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Payload -->
+        <div class="flex flex-col h-full relative group">
+          <label for="jwt-payload" class="mb-2 text-sm font-medium font-mono text-purple-400 tracking-wide uppercase">Payload (Data)</label>
+          <div class="relative w-full h-48 bg-[#0a0a0a] border border-[#1e1e1e] group-focus-within:border-purple-400/50 rounded-lg overflow-hidden transition-colors">
+            <textarea id="jwt-payload" readonly class="absolute inset-0 w-full h-full p-4 bg-transparent text-purple-200 font-mono text-[14px] resize-none outline-none z-10"></textarea>
+            <div class="absolute bottom-4 left-4 right-4 sm:left-auto z-40">
+              <CopyButton targetId="jwt-payload" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Signature -->
+      <div class="flex flex-col relative group">
+        <label for="jwt-signature" class="mb-2 text-sm font-medium font-mono text-blue-400 tracking-wide uppercase">Signature</label>
+        <div class="relative w-full h-32 bg-[#0a0a0a] border border-[#1e1e1e] group-focus-within:border-blue-400/50 rounded-lg overflow-hidden transition-colors">
+          <textarea id="jwt-signature" readonly class="absolute inset-0 w-full h-full p-4 bg-transparent text-blue-200 font-mono text-[14px] resize-none outline-none break-all z-10"></textarea>
+          <div class="absolute bottom-4 left-4 right-4 sm:left-auto z-40">
+            <CopyButton targetId="jwt-signature" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ToolLayout>
+
+<script>
+  function initTool() {
+    function showError(msg) {
+      var el = document.getElementById('error-msg');
+      if (el) { el.textContent = msg; el.style.display = 'block'; }
+    }
+
+    const inputEl = document.getElementById('jwt-input') as HTMLTextAreaElement;
+    const headerEl = document.getElementById('jwt-header') as HTMLTextAreaElement;
+    const payloadEl = document.getElementById('jwt-payload') as HTMLTextAreaElement;
+    const signatureEl = document.getElementById('jwt-signature') as HTMLTextAreaElement;
+    const outputSection = document.getElementById('output-section');
+    const errorBanner = document.getElementById('error-banner');
+    const expiryStatus = document.getElementById('expiry-status');
+    
+    const btnDecode = document.getElementById('btn-decode') as HTMLButtonElement;
+    const btnClear = document.getElementById('btn-clear') as HTMLButtonElement;
+    const btnExample = document.getElementById('btn-example') as HTMLButtonElement;
+
+    if (!inputEl || !outputSection) return;
+
+    const STORAGE_KEY = 'devx_jwt';
+
+    // Base64Url decode logic
+    function base64UrlDecode(str: string) {
+      str = str.replace(/-/g, '+').replace(/_/g, '/');
+      const pad = str.length % 4;
+      if (pad) {
+        if (pad === 1) throw new Error('InvalidLengthError');
+        str += new Array(5 - pad).join('=');
+      }
+      const decoded = atob(str);
+      try {
+        return decodeURIComponent(decoded.split('').map(function(c) {
+          return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+        }).join(''));
+      } catch {
+        return decoded;
+      }
+    }
+
+    function formatJson(str: string) {
+      try {
+        return JSON.stringify(JSON.parse(str), null, 2);
+      } catch {
+        return str;
+      }
+    }
+
+    function checkExpiry(payloadObj: any) {
+      if (!expiryStatus) return;
+      
+      if (!payloadObj.exp) {
+        expiryStatus.innerHTML = '<span class="text-textmuted">No "exp" claim found</span>';
+        return;
+      }
+
+      const expTime = payloadObj.exp * 1000;
+      const now = Date.now();
+      const dateStr = new Date(expTime).toLocaleString();
+
+      if (now > expTime) {
+        expiryStatus.innerHTML = `<span class="text-red-500 flex items-center gap-1"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg> Expired at ${dateStr}</span>`;
+      } else {
+        expiryStatus.innerHTML = `<span class="text-green-500 flex items-center gap-1"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg> Valid until ${dateStr}</span>`;
+      }
+    }
+
+    function decodeJwt() {
+      const raw = inputEl.value.trim();
+      if (!raw) {
+        outputSection?.classList.add('hidden');
+        outputSection?.classList.remove('flex');
+        errorBanner?.classList.add('hidden');
+        return;
+      }
+
+      const parts = raw.split('.');
+      
+      if (parts.length !== 3) {
+        if (errorBanner) {
+          errorBanner.textContent = '❌ Invalid JWT format. A valid token must contain 3 parts separated by dots.';
+          errorBanner.classList.remove('hidden');
+        }
+        showError('Something went wrong: Invalid JWT format. A valid token must contain 3 parts separated by dots.');
+        outputSection?.classList.add('hidden');
+        outputSection?.classList.remove('flex');
+        return;
+      }
+
+      try {
+        const headerRaw = base64UrlDecode(parts[0]);
+        const payloadRaw = base64UrlDecode(parts[1]);
+        const signature = parts[2];
+
+        headerEl.value = formatJson(headerRaw);
+        payloadEl.value = formatJson(payloadRaw);
+        signatureEl.value = signature;
+
+        try {
+          const payloadObj = JSON.parse(payloadRaw);
+          checkExpiry(payloadObj);
+        } catch (e) {
+          if(expiryStatus) expiryStatus.innerHTML = '<span class="text-textmuted">Invalid JSON payload</span>';
+        }
+
+        errorBanner?.classList.add('hidden');
+        outputSection?.classList.remove('hidden');
+        outputSection?.classList.add('flex');
+        
+        localStorage.setItem(STORAGE_KEY, raw);
+      } catch (e: any) {
+        if (errorBanner) {
+          errorBanner.textContent = `❌ Failed to decode token: ${e.message}`;
+          errorBanner.classList.remove('hidden');
+        }
+        showError('Something went wrong: ' + e.message);
+        outputSection?.classList.add('hidden');
+        outputSection?.classList.remove('flex');
+      }
+    }
+
+    // Event Listeners
+    btnDecode?.addEventListener('click', decodeJwt);
+    
+    btnClear?.addEventListener('click', () => {
+      inputEl.value = '';
+      headerEl.value = '';
+      payloadEl.value = '';
+      signatureEl.value = '';
+      errorBanner?.classList.add('hidden');
+      outputSection?.classList.add('hidden');
+      outputSection?.classList.remove('flex');
+      localStorage.removeItem(STORAGE_KEY);
+      inputEl.focus();
+    });
+
+    btnExample?.addEventListener('click', () => {
+      const header = btoa('{"alg":"HS256","typ":"JWT"}').replace(/=/g, '');
+      const payload = btoa('{"sub":"1234567890","name":"John Doe","iat":1516239022,"exp":1893456000}').replace(/=/g, '');
+      const signature = "SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c";
+      
+      inputEl.value = `${header}.${payload}.${signature}`;
+      decodeJwt();
+    });
+
+    // Auto decode on input
+    let timeout: ReturnType<typeof setTimeout>;
+    inputEl.addEventListener('input', () => {
+      clearTimeout(timeout);
+      timeout = setTimeout(() => decodeJwt(), 300);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        e.preventDefault();
+        decodeJwt();
+      }
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'x') {
+        e.preventDefault();
+        btnClear?.click();
+      }
+    });
+
+    // Load from storage
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      inputEl.value = saved;
+      decodeJwt();
+    }
+  
+    const lsKey = 'devx_jwt-decoder';
+    const mainInput = document.querySelector('textarea') || document.querySelector('input[type="text"]') || document.querySelector('input[type="number"]');
+    if (mainInput) {
+      const saved = localStorage.getItem(lsKey);
+      if (saved) {
+        mainInput.value = saved;
+        mainInput.dispatchEvent(new Event('input'));
+      }
+      mainInput.addEventListener('input', () => {
+        localStorage.setItem(lsKey, mainInput.value);
+        const errEl = document.getElementById('error-msg');
+        if(errEl) errEl.style.display = 'none';
+      });
+    }
+    }
+
+  document.addEventListener('DOMContentLoaded', initTool);
+  document.addEventListener('astro:page-load', initTool);
+</script>

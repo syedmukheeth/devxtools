@@ -1,0 +1,119 @@
+---
+// Keyboard Shortcut Guide Modal
+---
+
+<!-- Shortcut Guide Overlay -->
+<div id="shortcut-modal" class="fixed inset-0 z-50 hidden opacity-0 transition-opacity duration-200">
+  <!-- Backdrop -->
+  <div id="shortcut-backdrop" class="absolute inset-0 bg-[#0a0a0a]/80 backdrop-blur-sm"></div>
+
+  <!-- Modal -->
+  <div class="absolute inset-0 flex items-center justify-center p-4 pointer-events-none">
+    <div class="bg-[#111111] border border-[#2e2e2e] w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden pointer-events-auto transform scale-95 transition-transform duration-200" id="shortcut-container">
+      
+      <!-- Header -->
+      <div class="flex items-center justify-between border-b border-[#2e2e2e] p-5">
+        <h3 class="text-xl font-bold text-textprimary flex items-center gap-2">
+          <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+          </svg>
+          Keyboard Shortcuts
+        </h3>
+        <button id="close-shortcut-modal" class="text-textmuted hover:text-textprimary transition-colors">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Content -->
+      <div class="p-5">
+        <div class="space-y-6">
+          
+          <!-- Global -->
+          <div>
+            <h4 class="text-sm font-mono text-primary uppercase tracking-wider mb-3 border-b border-[#2e2e2e] pb-1">Global</h4>
+            <div class="flex items-center justify-between py-2 border-b border-white/[0.03]">
+              <span class="text-textprimary text-sm">Open Search Menu</span>
+              <kbd class="bg-[#1e1e1e] border border-[#2e2e2e] rounded px-2 py-1 text-xs font-mono text-textmuted">Cmd/Ctrl + K</kbd>
+            </div>
+            <div class="flex items-center justify-between py-2 border-b border-white/[0.03]">
+              <span class="text-textprimary text-sm">Close Modal/Dropdown</span>
+              <kbd class="bg-[#1e1e1e] border border-[#2e2e2e] rounded px-2 py-1 text-xs font-mono text-textmuted">ESC</kbd>
+            </div>
+          </div>
+
+          <!-- Tool specific -->
+          <div>
+            <h4 class="text-sm font-mono text-primary uppercase tracking-wider mb-3 border-b border-[#2e2e2e] pb-1">Tool Execution</h4>
+            <div class="flex items-center justify-between py-2 border-b border-white/[0.03]">
+              <span class="text-textprimary text-sm">Run Main Action (Format, Decode, etc.)</span>
+              <kbd class="bg-[#1e1e1e] border border-[#2e2e2e] rounded px-2 py-1 text-xs font-mono text-textmuted">Cmd/Ctrl + Enter</kbd>
+            </div>
+            <div class="flex items-center justify-between py-2 border-b border-white/[0.03]">
+              <span class="text-textprimary text-sm">Copy Output to Clipboard</span>
+              <kbd class="bg-[#1e1e1e] border border-[#2e2e2e] rounded px-2 py-1 text-xs font-mono text-textmuted">Cmd/Ctrl + Shift + C</kbd>
+            </div>
+            <div class="flex items-center justify-between py-2">
+              <span class="text-textprimary text-sm">Clear All Inputs</span>
+              <kbd class="bg-[#1e1e1e] border border-[#2e2e2e] rounded px-2 py-1 text-xs font-mono text-textmuted">Cmd/Ctrl + Shift + X</kbd>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  const modal = document.getElementById('shortcut-modal');
+  const backdrop = document.getElementById('shortcut-backdrop');
+  const container = document.getElementById('shortcut-container');
+  const closeBtn = document.getElementById('close-shortcut-modal');
+
+  let isOpen = false;
+
+  // Expose global openShortcutGuide function
+  declare global {
+    interface Window {
+      openShortcutGuide: () => void;
+    }
+  }
+
+  window.openShortcutGuide = () => toggleModal(true);
+
+  // Toggle Modal
+  function toggleModal(force?: boolean) {
+    isOpen = force !== undefined ? force : !isOpen;
+    
+    if (isOpen) {
+      modal?.classList.remove('hidden');
+      // Trigger reflow
+      void modal?.offsetWidth;
+      modal?.classList.remove('opacity-0');
+      container?.classList.remove('scale-95');
+      document.body.style.overflow = 'hidden';
+    } else {
+      modal?.classList.add('opacity-0');
+      container?.classList.add('scale-95');
+      setTimeout(() => {
+        modal?.classList.add('hidden');
+        document.body.style.overflow = '';
+      }, 200);
+    }
+  }
+
+  document.addEventListener('keydown', (e) => {
+    // We already handle Cmd+K globally in SearchModal
+    // Just need to handle ESC here
+    if (isOpen && e.key === 'Escape') {
+      toggleModal(false);
+    }
+  });
+
+  // Close on backdrop click or close button
+  backdrop?.addEventListener('click', () => toggleModal(false));
+  closeBtn?.addEventListener('click', () => toggleModal(false));
+</script>

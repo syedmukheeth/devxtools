@@ -1,0 +1,134 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import Button from '../../components/ui/Button.astro';
+import Card from '../../components/ui/Card.astro';
+import Divider from '../../components/ui/Divider.astro';
+import CopyButton from '../../components/CopyButton.astro';
+const faqs = [
+  { q: "What is the CSS Unit Converter?", a: "Convert between CSS units: px, rem, em, vw, vh, %, pt. Set a base font size for accurate rem/em conversion." },
+  { q: "What is the default base font size?", a: "16px, which is the browser default. You can change it to match your project." },
+  { q: "Is this tool safe?", a: "Yes, all calculations are local." },
+  { q: "Does it work offline?", a: "Yes." },
+  { q: "How much does it cost?", a: "Free." }
+];
+const relatedTools = [
+  { name: "Color Contrast", slug: "color-contrast", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="2" x2="12" y2="22"/></svg>' },
+  { name: "Number Base Converter", slug: "number-base", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/></svg>' },
+  { name: "JSON Formatter", slug: "json-formatter", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>' }
+];
+const howToSteps = ["Enter a value and select the source unit.", "Set the base font size (default 16px) and viewport width.", "See all converted values instantly."];
+---
+<ToolLayout title="CSS Unit Converter — PX, REM, EM, VW, VH" description="Convert CSS units instantly. PX to REM, EM, VW, VH and more. Perfect for responsive web design and styling." toolSlug="css-unit-converter" keywords="css unit converter, px to rem, rem to px, css converter, responsive web design" faqs={faqs} relatedTools={relatedTools} howToSteps={howToSteps}>
+  <div class="flex flex-col gap-6">
+    <div id="error-msg" role="alert" aria-live="polite" style="display:none;color:#f87171;background:#1a0505;border:1px solid #f8717144;padding:10px 14px;border-radius:6px;font-size:13px;margin-top:8px"></div>
+    <div class="flex flex-col sm:flex-row flex-wrap items-center gap-3 pb-4 border-b border-border">
+      <Button id="btn-example"  variant="ghost" size="md" class="tool-btn gap-2" aria-label="Load example data">
+        Try an example
+      </Button>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div>
+        <label class="text-xs font-mono text-textmuted uppercase mb-1 block">Value</label>
+        <input id="css-value" type="number" value="16" step="any" class="w-full bg-[#0d0d0d] border border-[#1e1e1e] rounded-lg p-4 font-mono text-2xl text-textprimary focus:border-primary outline-none" />
+      </div>
+      <div>
+        <label class="text-xs font-mono text-textmuted uppercase mb-1 block">From Unit</label>
+        <select id="css-unit" class="w-full bg-[#0d0d0d] border border-[#1e1e1e] rounded-lg p-4 font-mono text-textprimary focus:border-primary outline-none">
+          <option value="px">px</option>
+          <option value="rem">rem</option>
+          <option value="em">em</option>
+          <option value="vw">vw</option>
+          <option value="vh">vh</option>
+          <option value="pt">pt</option>
+          <option value="%">%</option>
+        </select>
+      </div>
+      <div>
+        <label class="text-xs font-mono text-textmuted uppercase mb-1 block">Base Font Size (px)</label>
+        <input id="css-base" type="number" value="16" step="any" class="w-full bg-[#0d0d0d] border border-[#1e1e1e] rounded-lg p-4 font-mono text-textprimary focus:border-primary outline-none" />
+      </div>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" id="results-grid">
+      <!-- Dynamically filled -->
+    </div>
+  </div>
+</ToolLayout>
+<script>
+  function initTool() {
+    function showError(msg) {
+      var el = document.getElementById('error-msg');
+      if (el) { el.textContent = msg; el.style.display = 'block'; }
+    }
+
+    const valInput = document.getElementById('css-value') as HTMLInputElement;
+    const unitSelect = document.getElementById('css-unit') as HTMLSelectElement;
+    const baseInput = document.getElementById('css-base') as HTMLInputElement;
+    const grid = document.getElementById('results-grid');
+    if (!valInput || !unitSelect || !baseInput || !grid) return;
+
+    const VP_W = window.innerWidth;
+    const VP_H = window.innerHeight;
+
+    function toPx(val: number, unit: string, base: number): number {
+      switch (unit) {
+        case 'px': return val;
+        case 'rem': case 'em': return val * base;
+        case 'vw': return val * VP_W / 100;
+        case 'vh': return val * VP_H / 100;
+        case 'pt': return val * 1.3333;
+        case '%': return val * base / 100;
+        default: return val;
+      }
+    }
+
+    function fromPx(px: number, unit: string, base: number): number {
+      switch (unit) {
+        case 'px': return px;
+        case 'rem': case 'em': return px / base;
+        case 'vw': return px / VP_W * 100;
+        case 'vh': return px / VP_H * 100;
+        case 'pt': return px / 1.3333;
+        case '%': return px / base * 100;
+        default: return px;
+      }
+    }
+
+    function calculate() {
+      const val = parseFloat(valInput.value) || 0;
+      const unit = unitSelect.value;
+      const base = parseFloat(baseInput.value) || 16;
+      const px = toPx(val, unit, base);
+      const units = ['px', 'rem', 'em', 'vw', 'vh', 'pt', '%'];
+      grid.innerHTML = units.map(u => {
+        const converted = fromPx(px, u, base);
+        const display = Number.isInteger(converted) ? String(converted) : converted.toFixed(4).replace(/0+$/, '').replace(/\.$/, '');
+        return `<div class="bg-surface border border-border rounded-lg p-4 ${u === unit ? 'border-primary/50' : ''}">
+          <div class="text-[10px] font-mono text-textmuted uppercase tracking-wider mb-1">${u}</div>
+          <div class="font-mono text-xl font-bold text-textprimary">${display}</div>
+        </div>`;
+      }).join('');
+    }
+
+    valInput.addEventListener('input', calculate);
+    unitSelect.addEventListener('change', calculate);
+    baseInput.addEventListener('input', calculate);
+    calculate();
+  
+    const lsKey = 'devx_css-unit-converter';
+    const mainInput = document.querySelector('textarea') || document.querySelector('input[type="text"]') || document.querySelector('input[type="number"]');
+    if (mainInput) {
+      const saved = localStorage.getItem(lsKey);
+      if (saved) {
+        mainInput.value = saved;
+        mainInput.dispatchEvent(new Event('input'));
+      }
+      mainInput.addEventListener('input', () => {
+        localStorage.setItem(lsKey, mainInput.value);
+        const errEl = document.getElementById('error-msg');
+        if(errEl) errEl.style.display = 'none';
+      });
+    }
+    }
+  document.addEventListener('DOMContentLoaded', initTool);
+  document.addEventListener('astro:page-load', initTool);
+</script>

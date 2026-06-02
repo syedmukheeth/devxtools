@@ -1,0 +1,89 @@
+---
+// CopyButton.astro
+interface Props {
+  targetId: string;
+  label?: string;
+}
+const { targetId, label = 'Copy' } = Astro.props;
+---
+
+<button
+  class="copy-btn"
+  data-copy-btn
+  data-target={targetId}
+  type="button"
+  aria-label="Copy output to clipboard"
+>
+  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <rect x="9" y="9" width="13" height="13" rx="2"/>
+    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+  </svg>
+  {label}
+</button>
+
+<style>
+  .copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    min-height: 48px;
+    background: #1a1a1a;
+    border: 1px solid #2e2e2e;
+    border-radius: 6px;
+    color: #a0a0a0;
+    font-size: 13px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .copy-btn:hover { border-color: #00ff88; color: #00ff88; }
+  .copy-btn.copied { background: #0d2d1a; border-color: #4ade80; color: #4ade80; }
+  @media (max-width: 640px) { .copy-btn { width: 100%; justify-content: center; } }
+</style>
+
+<script>
+  function init() {
+    var buttons = document.querySelectorAll('[data-copy-btn]');
+    for (var i = 0; i < buttons.length; i++) {
+      var btn = buttons[i];
+      // Prevent adding multiple event listeners by checking a flag
+      if (btn.hasAttribute('data-copy-initialized')) continue;
+      btn.setAttribute('data-copy-initialized', 'true');
+
+      btn.addEventListener('click', function(event) {
+        var buttonElement = event.currentTarget;
+        var targetId = buttonElement.getAttribute('data-target');
+        var el = document.getElementById(targetId);
+        if (!el) return;
+        
+        var text = el.value !== undefined ? el.value : el.textContent;
+        
+        navigator.clipboard.writeText(text).then(function() {
+          buttonElement.textContent = '✓ Copied!';
+          buttonElement.classList.add('copied');
+          
+          var toast = document.createElement('div');
+          toast.textContent = 'Copied to clipboard ✓';
+          toast.style.cssText = 'position:fixed;bottom:1.5rem;right:1.5rem;background:#00ff88;color:#0a0a0a;padding:0.5rem 1rem;border-radius:6px;font-size:13px;font-weight:500;z-index:9999';
+          document.body.appendChild(toast);
+          
+          setTimeout(function() {
+            buttonElement.textContent = 'Copy';
+            buttonElement.classList.remove('copied');
+            if (document.body.contains(toast)) {
+              toast.remove();
+            }
+          }, 2000);
+        }).catch(function() {
+          buttonElement.textContent = 'Failed';
+          setTimeout(function() {
+            buttonElement.textContent = 'Copy';
+          }, 2000);
+        });
+      });
+    }
+  }
+  document.addEventListener('DOMContentLoaded', init);
+  document.addEventListener('astro:page-load', init);
+</script>

@@ -1,0 +1,289 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import Button from '../../components/ui/Button.astro';
+import Card from '../../components/ui/Card.astro';
+import Divider from '../../components/ui/Divider.astro';
+import CopyButton from '../../components/CopyButton.astro';
+
+const faqs = [
+  { q: "What is Markdown to HTML?", a: "This tool converts Markdown syntax into clean HTML code. It supports headings, lists, links, images, code blocks, tables, and more." },
+  { q: "Is this tool safe and private?", a: "Yes. All processing happens 100% locally in your browser. Your data never leaves your computer." },
+  { q: "Does it support GitHub Flavored Markdown?", a: "Yes. The converter supports GFM including tables, task lists, strikethrough, and fenced code blocks." },
+  { q: "Does it work offline?", a: "Yes. Once loaded, scripts are cached and the tool works without an internet connection." },
+  { q: "How much does it cost?", a: "It is completely free to use without any sign-ups or limits." }
+];
+
+const relatedTools = [
+  { name: "HTML to Markdown", slug: "html-to-markdown", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>' },
+  { name: "PDF to Markdown", slug: "pdf-to-markdown", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg>' },
+  { name: "JSON Formatter", slug: "json-formatter", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>' }
+];
+
+const howToSteps = [
+  "Enter or paste your Markdown text into the input field.",
+  "The HTML output updates in real-time as you type.",
+  "Switch between raw HTML and rendered preview using the tabs.",
+  "Copy the generated HTML to your clipboard using the copy button."
+];
+---
+
+<ToolLayout
+  title="Markdown to HTML Converter — Real-time Preview"
+  description="Convert Markdown to HTML with live preview. Fast, local, and secure formatting for developers and writers."
+  toolSlug="markdown-to-html"
+  keywords="markdown to html, md to html, convert markdown to html, markdown previewer"
+  faqs={faqs}
+  relatedTools={relatedTools}
+  howToSteps={howToSteps}
+>
+  <div class="flex flex-col gap-6">
+    <div id="error-msg" role="alert" aria-live="polite" style="display:none;color:#f87171;background:#1a0505;border:1px solid #f8717144;padding:10px 14px;border-radius:6px;font-size:13px;margin-top:8px"></div>
+    <!-- Action Bar -->
+    <div class="flex flex-col sm:flex-row flex-wrap items-center gap-3 pb-4 border-b border-border">
+      <Button id="btn-convert"  variant="primary" size="md" class="tool-btn gap-2" aria-label="Convert Input">
+        Convert <kbd class="hidden sm:inline-block font-mono text-[10px] bg-primary/20 px-1.5 py-0.5 rounded text-primary">Ctrl+Enter</kbd>
+       </Button>
+      <Button id="btn-clear"  variant="danger" size="md" class="tool-btn gap-2" aria-label="Clear all input">
+        Clear <kbd class="hidden sm:inline-block font-mono text-[10px] bg-surface border border-border px-1.5 py-0.5 rounded text-textmuted">Ctrl+Shift+X</kbd>
+       </Button>
+      <Button id="btn-example"  variant="ghost" size="md" class="tool-btn gap-2" aria-label="Load example data">
+        Try Example
+      </Button>
+      <div class="flex items-center gap-2 bg-surface border border-border rounded-lg p-1">
+        <button id="tab-html" class="px-4 py-1.5 rounded text-xs font-bold bg-primary/10 text-primary transition-colors">Raw HTML</button>
+        <button id="tab-preview" class="px-4 py-1.5 rounded text-xs font-bold text-textmuted hover:text-textprimary transition-colors">Preview</button>
+      </div>
+    </div>
+
+    <!-- Error Banner -->
+    <div id="error-banner" class="hidden bg-red-500/10 border border-red-500/50 text-red-400 p-4 rounded-lg font-mono text-sm break-all"></div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- Input Panel -->
+      <div class="flex flex-col h-full">
+        <label for="input-area" class="mb-2 text-sm font-medium font-mono text-primary/80 tracking-wide uppercase">Markdown Input</label>
+        <textarea 
+          id="input-area" 
+          class="w-full h-80 md:h-[450px] bg-[#0d0d0d] border border-[#1e1e1e] rounded-lg p-4 font-mono text-sm text-textprimary focus:border-primary focus:ring-1 focus:ring-primary/50 outline-none transition-all resize-y"
+          placeholder="# Hello World&#10;&#10;Write your **Markdown** here..."
+         aria-label="Tool Input"></textarea>
+      </div>
+
+      <!-- Output Panel -->
+      <div class="flex flex-col h-full relative">
+        <label class="mb-2 text-sm font-medium font-mono text-secondary/80 tracking-wide uppercase">HTML Output</label>
+        <div class="relative w-full h-80 md:h-[450px] bg-[#0a0a0a] border border-[#1e1e1e] rounded-lg overflow-hidden">
+          <textarea 
+            id="output-html" 
+            class="absolute inset-0 w-full h-full bg-transparent p-4 font-mono text-sm text-textprimary outline-none resize-none z-10"
+            placeholder="HTML output will appear here..."
+            readonly
+           aria-live="polite" aria-label="Tool Output"></textarea>
+          <div 
+            id="output-preview" 
+            class="absolute inset-0 w-full h-full bg-transparent p-4 overflow-auto prose prose-invert max-w-none hidden z-10"
+           aria-live="polite" aria-label="Tool Output"></div>
+          <div class="absolute bottom-4 left-4 right-4 sm:left-auto z-40">
+            <CopyButton targetId="output-html" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div id="stats-bar" class="flex flex-wrap gap-4 text-xs font-mono text-textmuted bg-surface border border-border rounded-lg p-3">
+      <span>Lines: <span id="stat-lines" class="text-textprimary">0</span></span>
+      <span>Characters: <span id="stat-chars" class="text-textprimary">0</span></span>
+      <span>HTML Size: <span id="stat-size" class="text-textprimary">0 B</span></span>
+    </div>
+  </div>
+  <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.6/purify.min.js"></script>
+</ToolLayout>
+
+<script>
+  import { marked } from 'marked';
+
+  function initTool() {
+    function showError(msg) {
+      var el = document.getElementById('error-msg');
+      if (el) { el.textContent = msg; el.style.display = 'block'; }
+    }
+
+    const inputEl = document.getElementById('input-area') as HTMLTextAreaElement;
+    const outputHtml = document.getElementById('output-html') as HTMLTextAreaElement;
+    const outputPreview = document.getElementById('output-preview') as HTMLDivElement;
+    const btnConvert = document.getElementById('btn-convert');
+    const btnClear = document.getElementById('btn-clear');
+    const btnExample = document.getElementById('btn-example');
+    const tabHtml = document.getElementById('tab-html');
+    const tabPreview = document.getElementById('tab-preview');
+    const errorBanner = document.getElementById('error-banner');
+    const statLines = document.getElementById('stat-lines');
+    const statChars = document.getElementById('stat-chars');
+    const statSize = document.getElementById('stat-size');
+
+    if (!inputEl || !outputHtml) return;
+
+    const STORAGE_KEY = 'devx_markdown_to_html';
+    let currentTab = 'html';
+
+
+    function convert() {
+      const val = inputEl.value;
+      localStorage.setItem(STORAGE_KEY, val);
+      errorBanner?.classList.add('hidden');
+
+      if (!val.trim()) {
+        outputHtml.value = '';
+        if (outputPreview) outputPreview.innerHTML = '';
+        updateStats('');
+        return;
+      }
+
+      try {
+        const result = marked.parse(val) as string;
+        outputHtml.value = result;
+        if (outputPreview) {
+          // @ts-ignore
+          var clean = DOMPurify.sanitize(result, { 
+            ALLOWED_TAGS: ['p','b','i','em','strong','a','h1','h2','h3','h4','ul','ol','li','code','pre','blockquote','br','hr'],
+            ALLOWED_ATTR: ['href', 'class']
+          });
+          outputPreview.innerHTML = clean;
+        }
+        updateStats(result);
+      } catch (err: any) {
+        if (errorBanner) {
+          errorBanner.textContent = `❌ Error: ${err.message}`;
+          errorBanner.classList.remove('hidden');
+        }
+        showError('Something went wrong: ' + err.message);
+      }
+    }
+
+    function updateStats(html: string) {
+      if (statLines) statLines.textContent = String(html.split('\n').length);
+      if (statChars) statChars.textContent = String(html.length);
+      if (statSize) {
+        const bytes = new Blob([html]).size;
+        statSize.textContent = bytes > 1024 ? `${(bytes / 1024).toFixed(1)} KB` : `${bytes} B`;
+      }
+    }
+
+    function switchTab(tab: string) {
+      currentTab = tab;
+      if (tab === 'html') {
+        outputHtml.classList.remove('hidden');
+        outputPreview?.classList.add('hidden');
+        tabHtml?.classList.add('bg-primary/10', 'text-primary');
+        tabHtml?.classList.remove('text-textmuted');
+        tabPreview?.classList.remove('bg-primary/10', 'text-primary');
+        tabPreview?.classList.add('text-textmuted');
+      } else {
+        outputHtml.classList.add('hidden');
+        outputPreview?.classList.remove('hidden');
+        tabPreview?.classList.add('bg-primary/10', 'text-primary');
+        tabPreview?.classList.remove('text-textmuted');
+        tabHtml?.classList.remove('bg-primary/10', 'text-primary');
+        tabHtml?.classList.add('text-textmuted');
+      }
+    }
+
+    // Event listeners
+    btnConvert?.addEventListener('click', convert);
+    btnClear?.addEventListener('click', () => {
+      inputEl.value = '';
+      outputHtml.value = '';
+      if (outputPreview) outputPreview.innerHTML = '';
+      localStorage.removeItem(STORAGE_KEY);
+      updateStats('');
+      inputEl.focus();
+    });
+
+    btnExample?.addEventListener('click', () => {
+      inputEl.value = `# Hello World
+
+This is a **Markdown** to _HTML_ converter.
+
+## Features
+
+- Real-time conversion
+- Code block support
+- **Bold**, *italic*, and ~~strikethrough~~
+
+### Code Example
+
+\`\`\`javascript
+function greet(name) {
+  return \`Hello, \${name}!\`;
+}
+\`\`\`
+
+### Table
+
+| Feature | Status |
+| ------- | ------ |
+| Headings | ✅ |
+| Lists | ✅ |
+| Code | ✅ |
+
+> This is a blockquote
+
+Visit [DevXTools](https://devxtools.com) for more tools.`;
+      convert();
+    });
+
+    tabHtml?.addEventListener('click', () => switchTab('html'));
+    tabPreview?.addEventListener('click', () => switchTab('preview'));
+
+    // Live conversion on input
+    inputEl.addEventListener('input', convert);
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); convert(); }
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'x') { e.preventDefault(); btnClear?.click(); }
+    });
+
+    // Load saved
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) { inputEl.value = saved; convert(); }
+  
+    const lsKey = 'devx_markdown-to-html';
+    const mainInput = document.querySelector('textarea') || document.querySelector('input[type="text"]') || document.querySelector('input[type="number"]');
+    if (mainInput) {
+      const saved = localStorage.getItem(lsKey);
+      if (saved) {
+        mainInput.value = saved;
+        mainInput.dispatchEvent(new Event('input'));
+      }
+      mainInput.addEventListener('input', () => {
+        localStorage.setItem(lsKey, mainInput.value);
+        const errEl = document.getElementById('error-msg');
+        if(errEl) errEl.style.display = 'none';
+      });
+    }
+    }
+
+  document.addEventListener('DOMContentLoaded', initTool);
+  document.addEventListener('astro:page-load', initTool);
+</script>
+
+<style>
+  .prose h1 { font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem; }
+  .prose h2 { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .prose h3 { font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .prose p { margin-bottom: 0.75rem; }
+  .prose ul, .prose ol { padding-left: 1.5rem; margin-bottom: 0.75rem; }
+  .prose li { margin-bottom: 0.25rem; }
+  .prose blockquote { border-left: 3px solid var(--color-primary, #00e5a0); padding-left: 1rem; margin: 0.75rem 0; opacity: 0.85; }
+  .prose pre { background: #111; padding: 1rem; border-radius: 0.5rem; overflow-x: auto; margin: 0.75rem 0; }
+  .prose code { font-family: monospace; font-size: 0.875rem; }
+  .prose table { width: 100%; border-collapse: collapse; margin: 0.75rem 0; }
+  .prose th, .prose td { border: 1px solid #333; padding: 0.5rem; text-align: left; }
+  .prose th { background: #1a1a1a; font-weight: 600; }
+  .prose hr { border-color: #333; margin: 1rem 0; }
+  .prose a { color: var(--color-primary, #00e5a0); text-decoration: underline; }
+  .prose img { max-width: 100%; border-radius: 0.5rem; }
+  .prose del { opacity: 0.5; }
+</style>

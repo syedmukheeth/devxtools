@@ -1,0 +1,31 @@
+---
+const faqs = [
+  { q: "Is DevXTools completely free?", a: "Yes, 100% free with no paywalls or sign-ups required." },
+  { q: "Do you store my data?", a: "No. All tools are designed to run client-side. Your JSON payloads, JWT tokens, and prompts never leave your browser." },
+  { q: "Can I use this offline?", a: "Once the page loads, most tools function entirely offline via service workers and cached WASM bundles." },
+  { q: "Are the AI tools actually AI?", a: "The AI Reviews section provides detailed analysis of LLM assistants, while tools like Prompt Minifier help you optimize your payloads for AI consumption." }
+];
+---
+
+<section class="py-16 bg-surface/30">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl">
+    <h2 class="text-2xl font-bold mb-8 text-center text-textprimary">Frequently Asked Questions</h2>
+    <div class="space-y-4">
+      {faqs.map((faq, idx) => (
+        <details class="group border border-border rounded-lg bg-surface [&_summary::-webkit-details-marker]:hidden">
+          <summary class="flex cursor-pointer items-center justify-between gap-1.5 p-4 text-textprimary font-medium hover:text-primary transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-lg">
+            {faq.q}
+            <span class="shrink-0 transition duration-300 group-open:-rotate-180">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+              </svg>
+            </span>
+          </summary>
+          <div class="px-4 pb-4 pt-0 text-textmuted text-sm leading-relaxed border-t border-border/50 mt-1 pt-3">
+            {faq.a}
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

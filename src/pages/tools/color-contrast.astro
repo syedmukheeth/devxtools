@@ -1,0 +1,182 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import Button from '../../components/ui/Button.astro';
+import Card from '../../components/ui/Card.astro';
+import Divider from '../../components/ui/Divider.astro';
+import CopyButton from '../../components/CopyButton.astro';
+
+const faqs = [
+  { q: "What is the Color Contrast Checker?", a: "Check if two colors meet WCAG accessibility contrast ratio guidelines for AA and AAA compliance." },
+  { q: "What are WCAG contrast ratios?", a: "WCAG 2.1 requires a minimum contrast ratio of 4.5:1 for normal text (AA) and 7:1 for enhanced (AAA). Large text requires 3:1 (AA) and 4.5:1 (AAA)." },
+  { q: "Is this tool safe?", a: "Yes. All calculations happen locally in your browser." },
+  { q: "Does it work offline?", a: "Yes, once loaded." },
+  { q: "How much does it cost?", a: "Completely free." }
+];
+const relatedTools = [
+  { name: "CSS Unit Converter", slug: "css-unit-converter", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/></svg>' },
+  { name: "JSON Formatter", slug: "json-formatter", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>' },
+  { name: "Hash Generator", slug: "hash-generator", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>' }
+];
+const howToSteps = ["Enter foreground and background colors.", "View the contrast ratio and WCAG compliance results.", "Adjust colors until you achieve the desired level."];
+---
+<ToolLayout title="Color Contrast Checker — WCAG Accessibility Tool" description="Check color contrast ratios for WCAG compliance. Ensure your text is readable and accessible for all users." toolSlug="color-contrast" keywords="color contrast checker, wcag contrast checker, accessibility testing, color ratio, web accessibility" faqs={faqs} relatedTools={relatedTools} howToSteps={howToSteps}>
+  <div class="flex flex-col gap-6">
+    <div id="error-msg" role="alert" aria-live="polite" style="display:none;color:#f87171;background:#1a0505;border:1px solid #f8717144;padding:10px 14px;border-radius:6px;font-size:13px;margin-top:8px"></div>
+    <div class="flex flex-col sm:flex-row flex-wrap items-center gap-3 pb-4 border-b border-border">
+      <Button id="btn-example"  variant="ghost" size="md" class="tool-btn gap-2" aria-label="Load example data">
+        Try an example
+      </Button>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="flex flex-col gap-4">
+        <label class="text-sm font-medium font-mono text-primary/80 tracking-wide uppercase">Foreground Color</label>
+        <div class="flex gap-3 items-center">
+          <input id="fg-color" type="color" value="#ffffff" class="w-16 h-12 rounded-lg border border-border cursor-pointer bg-transparent" />
+          <input id="fg-hex" type="text" value="#ffffff" class="flex-1 bg-[#0d0d0d] border border-[#1e1e1e] rounded-lg p-3 font-mono text-textprimary focus:border-primary outline-none" />
+        </div>
+        <label class="text-sm font-medium font-mono text-secondary/80 tracking-wide uppercase mt-2">Background Color</label>
+        <div class="flex gap-3 items-center">
+          <input id="bg-color" type="color" value="#000000" class="w-16 h-12 rounded-lg border border-border cursor-pointer bg-transparent" />
+          <input id="bg-hex" type="text" value="#000000" class="flex-1 bg-[#0d0d0d] border border-[#1e1e1e] rounded-lg p-3 font-mono text-textprimary focus:border-primary outline-none" />
+        </div>
+        <button id="btn-swap" class="w-full mt-2 px-6 min-h-[48px] bg-surface border border-border hover:border-primary rounded-lg font-medium text-sm transition-colors">⇅ Swap Colors</button>
+      </div>
+      <div class="flex flex-col gap-4">
+        <div id="preview-box" class="rounded-xl p-8 text-center border border-border" style="background:#000000;color:#ffffff;">
+          <p class="text-3xl font-bold mb-2">Aa</p>
+          <p class="text-lg">Sample text preview</p>
+          <p class="text-sm mt-1 opacity-70">The quick brown fox jumps over the lazy dog</p>
+        </div>
+        <div class="bg-surface border border-border rounded-lg p-4 text-center">
+          <div class="text-xs font-mono text-textmuted uppercase mb-1">Contrast Ratio</div>
+          <div id="ratio" class="text-4xl font-black text-textprimary">21:1</div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div id="aa-normal" class="bg-green-500/10 border border-green-500/30 text-green-400 rounded-lg p-3 text-center">
+            <div class="text-xs font-mono uppercase mb-1">AA Normal</div>
+            <div class="text-lg font-bold">✅ Pass</div>
+          </div>
+          <div id="aa-large" class="bg-green-500/10 border border-green-500/30 text-green-400 rounded-lg p-3 text-center">
+            <div class="text-xs font-mono uppercase mb-1">AA Large</div>
+            <div class="text-lg font-bold">✅ Pass</div>
+          </div>
+          <div id="aaa-normal" class="bg-green-500/10 border border-green-500/30 text-green-400 rounded-lg p-3 text-center">
+            <div class="text-xs font-mono uppercase mb-1">AAA Normal</div>
+            <div class="text-lg font-bold">✅ Pass</div>
+          </div>
+          <div id="aaa-large" class="bg-green-500/10 border border-green-500/30 text-green-400 rounded-lg p-3 text-center">
+            <div class="text-xs font-mono uppercase mb-1">AAA Large</div>
+            <div class="text-lg font-bold">✅ Pass</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ToolLayout>
+
+<script>
+  function initTool() {
+    function showError(msg) {
+      var el = document.getElementById('error-msg');
+      if (el) { el.textContent = msg; el.style.display = 'block'; }
+    }
+
+    const fgColor = document.getElementById('fg-color') as HTMLInputElement;
+    const fgHex = document.getElementById('fg-hex') as HTMLInputElement;
+    const bgColor = document.getElementById('bg-color') as HTMLInputElement;
+    const bgHex = document.getElementById('bg-hex') as HTMLInputElement;
+    const btnSwap = document.getElementById('btn-swap');
+    const previewBox = document.getElementById('preview-box');
+    const ratioEl = document.getElementById('ratio');
+
+    if (!fgColor || !bgColor) return;
+
+    function hexToRgb(hex: string): [number, number, number] {
+      hex = hex.replace('#', '');
+      if (hex.length === 3) hex = hex.split('').map(c => c + c).join('');
+      return [parseInt(hex.substring(0, 2), 16), parseInt(hex.substring(2, 4), 16), parseInt(hex.substring(4, 6), 16)];
+    }
+
+    function luminance(r: number, g: number, b: number): number {
+      const [rs, gs, bs] = [r, g, b].map(c => {
+        c = c / 255;
+        return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+      });
+      return 0.2126 * rs + 0.7152 * gs + 0.0722 * bs;
+    }
+
+    function contrastRatio(fg: string, bg: string): number {
+      const [r1, g1, b1] = hexToRgb(fg);
+      const [r2, g2, b2] = hexToRgb(bg);
+      const l1 = luminance(r1, g1, b1);
+      const l2 = luminance(r2, g2, b2);
+      const lighter = Math.max(l1, l2);
+      const darker = Math.min(l1, l2);
+      return (lighter + 0.05) / (darker + 0.05);
+    }
+
+    function updateResult(id: string, pass: boolean) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const label = el.querySelector('.text-lg');
+      if (pass) {
+        el.className = 'bg-green-500/10 border border-green-500/30 text-green-400 rounded-lg p-3 text-center';
+        if (label) label.textContent = '✅ Pass';
+      } else {
+        el.className = 'bg-red-500/10 border border-red-500/30 text-red-400 rounded-lg p-3 text-center';
+        if (label) label.textContent = '❌ Fail';
+      }
+    }
+
+    function calculate() {
+      const fg = fgHex.value;
+      const bg = bgHex.value;
+      const errEl = document.getElementById('error-msg');
+      if (errEl) errEl.style.display = 'none';
+
+      if (!/^#[0-9a-fA-F]{6}$/.test(fg) || !/^#[0-9a-fA-F]{6}$/.test(bg)) {
+        showError('Please enter valid 6-character hex colors (e.g. #ffffff).');
+        return;
+      }
+
+      const ratio = contrastRatio(fg, bg);
+      if (ratioEl) ratioEl.textContent = ratio.toFixed(2) + ':1';
+      if (previewBox) { previewBox.style.backgroundColor = bg; previewBox.style.color = fg; }
+
+      updateResult('aa-normal', ratio >= 4.5);
+      updateResult('aa-large', ratio >= 3);
+      updateResult('aaa-normal', ratio >= 7);
+      updateResult('aaa-large', ratio >= 4.5);
+    }
+
+    fgColor.addEventListener('input', () => { fgHex.value = fgColor.value; calculate(); });
+    fgHex.addEventListener('input', () => { if (/^#[0-9a-fA-F]{6}$/.test(fgHex.value)) { fgColor.value = fgHex.value; calculate(); } });
+    bgColor.addEventListener('input', () => { bgHex.value = bgColor.value; calculate(); });
+    bgHex.addEventListener('input', () => { if (/^#[0-9a-fA-F]{6}$/.test(bgHex.value)) { bgColor.value = bgHex.value; calculate(); } });
+
+    btnSwap?.addEventListener('click', () => {
+      const tmpHex = fgHex.value; fgHex.value = bgHex.value; bgHex.value = tmpHex;
+      fgColor.value = fgHex.value; bgColor.value = bgHex.value;
+      calculate();
+    });
+
+    calculate();
+  
+    const lsKey = 'devx_color-contrast';
+    const mainInput = document.querySelector('textarea') || document.querySelector('input[type="text"]') || document.querySelector('input[type="number"]');
+    if (mainInput) {
+      const saved = localStorage.getItem(lsKey);
+      if (saved) {
+        mainInput.value = saved;
+        mainInput.dispatchEvent(new Event('input'));
+      }
+      mainInput.addEventListener('input', () => {
+        localStorage.setItem(lsKey, mainInput.value);
+        const errEl = document.getElementById('error-msg');
+        if(errEl) errEl.style.display = 'none';
+      });
+    }
+    }
+  document.addEventListener('DOMContentLoaded', initTool);
+  document.addEventListener('astro:page-load', initTool);
+</script>

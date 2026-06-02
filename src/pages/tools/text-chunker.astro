@@ -1,0 +1,119 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import Button from '../../components/ui/Button.astro';
+import Card from '../../components/ui/Card.astro';
+import Divider from '../../components/ui/Divider.astro';
+import CopyButton from '../../components/CopyButton.astro';
+const faqs = [
+  { q: "What is the Text Chunker?", a: "Split large text into smaller chunks by character count, word count, or line count. Perfect for RAG pipelines, LLM context windows, and batch processing." },
+  { q: "Is this tool safe?", a: "Yes. All processing is local." },
+  { q: "Does it work offline?", a: "Yes." },
+  { q: "How much does it cost?", a: "Free." }
+];
+const relatedTools = [
+  { name: "Token Counter", slug: "token-counter", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>' },
+  { name: "Prompt Minifier", slug: "prompt-minifier", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/></svg>' },
+  { name: "Text Diff", slug: "text-diff", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>' }
+];
+const howToSteps = ["Paste your text.", "Choose chunk mode (characters, words, or lines) and set the chunk size.", "Click Split to generate chunks."];
+---
+<ToolLayout title="Text Chunker for AI — Split Text for LLMs" description="Split large text into smaller chunks for AI processing. Respects sentences and paragraphs. Perfect for RAG applications." toolSlug="text-chunker" keywords="text chunker, split text for ai, text splitter for llm, chunking tool, rag text processing" faqs={faqs} relatedTools={relatedTools} howToSteps={howToSteps}>
+  <div class="flex flex-col gap-6">
+    <div id="error-msg" role="alert" aria-live="polite" style="display:none;color:#f87171;background:#1a0505;border:1px solid #f8717144;padding:10px 14px;border-radius:6px;font-size:13px;margin-top:8px"></div>
+    <div class="flex flex-wrap items-center gap-3 pb-4 border-b border-border">
+      <Button id="btn-example"  variant="ghost" size="md" class="tool-btn gap-2" aria-label="Load example data">
+        Try an example
+      </Button>
+      <button id="btn-split" class="tool-btn w-full sm:w-auto px-6 min-h-[48px] bg-primary/10 text-primary border border-primary/20 hover:bg-primary/20 rounded-lg font-bold text-sm transition-colors">Split Text</button>
+      <Button id="btn-clear"  variant="danger" size="md" class="tool-btn gap-2" aria-label="Clear all input">Clear </Button>
+      <select id="chunk-mode" class="bg-[#0d0d0d] border border-[#1e1e1e] rounded-lg px-4 py-2 font-mono text-sm text-textprimary">
+        <option value="chars">By Characters</option>
+        <option value="words">By Words</option>
+        <option value="lines">By Lines</option>
+      </select>
+      <input id="chunk-size" type="number" value="500" min="1" class="w-24 bg-[#0d0d0d] border border-[#1e1e1e] rounded-lg px-4 py-2 font-mono text-sm text-textprimary" />
+      <label id="overlap-label" class="flex items-center gap-2 text-sm text-textmuted">
+        Overlap: <input id="chunk-overlap" type="number" value="50" min="0" class="w-20 bg-[#0d0d0d] border border-[#1e1e1e] rounded-lg px-3 py-2 font-mono text-sm text-textprimary" />
+      </label>
+    </div>
+    <textarea id="input-area" class="w-full h-48 bg-[#0d0d0d] border border-[#1e1e1e] rounded-lg p-4 font-mono text-sm text-textprimary focus:border-primary outline-none resize-y" placeholder="Paste your large text here..." aria-label="Tool Input"></textarea>
+    <div id="chunks-stats" class="hidden text-xs font-mono text-textmuted bg-surface border border-border rounded-lg p-3">
+      <span>Chunks: <span id="stat-chunks" class="text-textprimary">0</span></span>
+    </div>
+    <div id="chunks-output" class="hidden flex flex-col gap-4"></div>
+  </div>
+</ToolLayout>
+<script>
+  function initTool() {
+    function showError(msg) {
+      var el = document.getElementById('error-msg');
+      if (el) { el.textContent = msg; el.style.display = 'block'; }
+    }
+
+    const inputEl = document.getElementById('input-area') as HTMLTextAreaElement;
+    const modeSelect = document.getElementById('chunk-mode') as HTMLSelectElement;
+    const sizeInput = document.getElementById('chunk-size') as HTMLInputElement;
+    const overlapInput = document.getElementById('chunk-overlap') as HTMLInputElement;
+    const btnSplit = document.getElementById('btn-split');
+    const btnClear = document.getElementById('btn-clear');
+    const output = document.getElementById('chunks-output');
+    const statsEl = document.getElementById('chunks-stats');
+    const statChunks = document.getElementById('stat-chunks');
+    if (!inputEl || !output) return;
+
+    function split() {
+      const text = inputEl.value;
+      if (!text.trim()) { output.innerHTML = ''; output.classList.add('hidden'); return; }
+      const mode = modeSelect.value;
+      const size = parseInt(sizeInput.value) || 500;
+      const overlap = parseInt(overlapInput.value) || 0;
+      const chunks: string[] = [];
+
+      if (mode === 'chars') {
+        let i = 0;
+        while (i < text.length) { chunks.push(text.slice(i, i + size)); i += size - overlap; if (i >= text.length) break; }
+      } else if (mode === 'words') {
+        const words = text.split(/\s+/);
+        let i = 0;
+        while (i < words.length) { chunks.push(words.slice(i, i + size).join(' ')); i += size - overlap; if (i >= words.length) break; }
+      } else {
+        const lines = text.split('\n');
+        let i = 0;
+        while (i < lines.length) { chunks.push(lines.slice(i, i + size).join('\n')); i += size - overlap; if (i >= lines.length) break; }
+      }
+
+      output.innerHTML = chunks.map((chunk, i) => `
+        <div class="bg-surface border border-border rounded-lg p-4">
+          <div class="flex justify-between items-center mb-2">
+            <span class="text-xs font-mono text-primary">Chunk ${i + 1} of ${chunks.length}</span>
+            <span class="text-xs font-mono text-textmuted">${chunk.length} chars</span>
+          </div>
+          <pre class="text-sm text-textprimary font-mono whitespace-pre-wrap break-words max-h-48 overflow-auto">${chunk.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</pre>
+        </div>
+      `).join('');
+      output.classList.remove('hidden');
+      statsEl?.classList.remove('hidden');
+      if (statChunks) statChunks.textContent = String(chunks.length);
+    }
+
+    btnSplit?.addEventListener('click', split);
+    btnClear?.addEventListener('click', () => { inputEl.value = ''; output.innerHTML = ''; output.classList.add('hidden'); statsEl?.classList.add('hidden'); });
+  
+    const lsKey = 'devx_text-chunker';
+    const mainInput = document.querySelector('textarea') || document.querySelector('input[type="text"]') || document.querySelector('input[type="number"]');
+    if (mainInput) {
+      const saved = localStorage.getItem(lsKey);
+      if (saved) {
+        mainInput.value = saved;
+        mainInput.dispatchEvent(new Event('input'));
+      }
+      mainInput.addEventListener('input', () => {
+        localStorage.setItem(lsKey, mainInput.value);
+        const errEl = document.getElementById('error-msg');
+        if(errEl) errEl.style.display = 'none';
+      });
+    }
+    }
+  document.addEventListener('DOMContentLoaded', initTool);
+  document.addEventListener('astro:page-load', initTool);
+</script>

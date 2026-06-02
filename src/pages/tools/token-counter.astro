@@ -1,0 +1,277 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import Button from '../../components/ui/Button.astro';
+import Card from '../../components/ui/Card.astro';
+import Divider from '../../components/ui/Divider.astro';
+
+const faqs = [
+  { q: "How many tokens is my prompt?", a: "This offline calculator uses the exact `js-tiktoken` library (the same cl100k_base encoding OpenAI uses) to accurately count your prompt's tokens. For English text, 1 token is roughly 3/4 of a word. You can instantly see the character and token count update as you paste your document." },
+  { q: "What is the ChatGPT token limit?", a: "GPT-4o has a context window of 128,000 tokens. Other models vary: Claude 3.5 Sonnet supports up to 200,000 tokens, and Gemini 1.5 Pro supports up to 2 million tokens." },
+  { q: "Claude token counter vs OpenAI token counter?", a: "OpenAI uses the cl100k_base byte-pair encoding algorithm (BPE), while Anthropic (Claude) uses a different tokenization strategy. However, as an industry standard, estimating API costs using the OpenAI token algorithm provides a highly accurate baseline for most major LLMs." },
+  { q: "How can I reduce OpenAI API costs?", a: "To reduce costs, you should minify JSON payloads, strip unnecessary HTML tags, remove redundant spaces/newlines, and keep instructions concise. Use our Prompt Minifier to automate this process and track your savings." },
+  { q: "Tokens vs Words: What's the difference?", a: "Tokens are chunks of text that the AI model processes. A short word like 'apple' is one token, but a complex word like 'hamburger' might be split into three tokens ('ham', 'bur', 'ger')." },
+  { q: "Is this offline ChatGPT token calculator free to use?", a: "Yes, this tool is completely free, runs 100% locally in your browser, and does not send your prompt text to any external servers. Your intellectual property remains secure." }
+];
+
+const relatedTools = [
+  { name: "Prompt Minifier", slug: "prompt-minifier", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h14a2 2 0 0 0 2-2V7.5L14.5 2H6a2 2 0 0 0-2 2v4"></path><polyline points="14 2 14 8 20 8"></polyline><path d="M2 15h10"></path><path d="M9 18l3-3-3-3"></path></svg>' },
+  { name: "PDF to Markdown", slug: "pdf-to-markdown", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>' },
+  { name: "JSON Minifier AI", slug: "json-minifier-ai", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="8" y1="12" x2="16" y2="12"></line></svg>' }
+];
+
+const relatedArticles = [
+  { title: "How to Reduce ChatGPT API Costs", url: "/blog/reduce-chatgpt-api-costs" },
+  { title: "Cursor vs GitHub Copilot", url: "/blog/cursor-vs-github-copilot" }
+];
+
+const howToSteps = [
+  "Paste your prompt, code, or context document into the text area.",
+  "The token counter will instantly update as you type, accurately calculating tokens via js-tiktoken.",
+  "Check the pricing table below to see exactly how much it would cost to run this text as an input or output across various major LLMs."
+];
+---
+
+<ToolLayout
+  title="Token Counter — Count Tokens & Estimate AI API Cost"
+  description="Count tokens and estimate API costs for GPT-4o, Claude, Gemini side by side. Optimize your AI prompts to save money."
+  toolSlug="token-counter"
+  keywords="token counter, chatgpt token counter, llm token calculator, ai api cost calculator, count tokens online"
+  faqs={faqs}
+  relatedTools={relatedTools}
+  relatedArticles={relatedArticles}
+  howToSteps={howToSteps}
+>
+  <div class="flex flex-col gap-6">
+    <div id="error-msg" role="alert" aria-live="polite" style="display:none;color:#f87171;background:#1a0505;border:1px solid #f8717144;padding:10px 14px;border-radius:6px;font-size:13px;margin-top:8px"></div>
+    <!-- Input Section -->
+    <!-- Controls -->
+    <div class="flex flex-col sm:flex-row items-center gap-3 pb-4 border-b border-border">
+      <Button id="btn-example"  variant="ghost" size="md" class="tool-btn gap-2" aria-label="Load example data">
+        Try Example
+      </Button>
+      <Button id="btn-clear"  variant="danger" size="md" class="tool-btn gap-2" aria-label="Clear all input">
+        Clear <kbd class="hidden sm:inline-block font-mono text-[10px] bg-surface border border-border px-1.5 py-0.5 rounded text-textmuted group-hover:text-red-500">⌘⇧X</kbd>
+       </Button>
+    </div>
+
+    <!-- Input Section -->
+    <div class="relative mt-2">
+      <div class="flex justify-between items-center mb-2">
+        <label for="text-input" class="text-sm font-medium font-mono text-[#00ff88]/60 tracking-wide">Input Text</label>
+      </div>
+      <textarea
+        id="text-input"
+        placeholder="Paste your prompt or document here to count tokens..."
+        class="w-full h-[300px] md:h-[400px] bg-[#0d0d0d] border border-[#1e1e1e] rounded-lg p-4 text-[#f0f0f0] font-mono text-[16px] leading-relaxed resize-y outline-none transition-all duration-300 placeholder:text-textmuted/50 focus:border-[#00ff88] focus:ring-1 focus:ring-[#00ff88]/50 focus:shadow-[0_0_15px_rgba(0,255,136,0.1)]"
+      ></textarea>
+      
+      <!-- Live Stats Bar -->
+      <div class="absolute bottom-4 right-4 flex items-center gap-4 bg-[#111111]/90 backdrop-blur border border-[#2e2e2e] rounded-lg px-4 py-2">
+        <div class="flex flex-col items-center">
+          <span class="text-[10px] text-textmuted uppercase tracking-wider font-bold">Characters</span>
+          <span id="char-count" class="font-mono font-bold text-textprimary">0</span>
+        </div>
+        <div class="w-px h-6 bg-[#2e2e2e]"></div>
+        <div class="flex flex-col items-center">
+          <span class="text-[10px] text-primary uppercase tracking-wider font-bold">Tokens</span>
+          <span id="token-count" class="font-mono font-bold text-primary text-lg">0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Savings Callout -->
+    <div id="savings-banner" class="hidden bg-blue-500/10 border border-blue-500/30 rounded-lg p-4 flex items-start gap-3">
+      <svg class="w-5 h-5 text-blue-400 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+      <div>
+        <h4 class="text-blue-400 font-bold text-sm mb-1">Optimization Potential</h4>
+        <p class="text-blue-200/80 text-sm">
+          If minified (removing extra spaces/newlines), you could reduce this by approximately <strong id="savings-percent" class="text-blue-300">0%</strong>, saving <strong id="savings-tokens" class="text-blue-300 font-mono">0</strong> tokens. Try the Prompt Minifier tool.
+        </p>
+      </div>
+    </div>
+
+    <!-- Pricing Table -->
+    <div class="bg-surface border border-border rounded-xl overflow-hidden mt-2">
+      <div class="p-4 bg-background/50 border-b border-border flex justify-between items-center">
+        <h3 class="font-bold text-textprimary">Estimated API Cost</h3>
+        <span class="text-xs text-textmuted">Based on 1M token pricing</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left">
+          <thead class="text-xs text-textmuted uppercase bg-[#111111]">
+            <tr>
+              <th scope="col" class="px-4 py-3 font-medium">Model</th>
+              <th scope="col" class="px-4 py-3 font-medium">Input Cost</th>
+              <th scope="col" class="px-4 py-3 font-medium">Output Cost</th>
+            </tr>
+          </thead>
+          <tbody id="pricing-body">
+            <!-- Rendered by JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</ToolLayout>
+
+<script>
+  import { encodingForModel } from 'js-tiktoken';
+
+  function initTool() {
+    function showError(msg) {
+      var el = document.getElementById('error-msg');
+      if (el) { el.textContent = msg; el.style.display = 'block'; }
+    }
+
+    const inputEl = document.getElementById('text-input') as HTMLTextAreaElement;
+    const charCountEl = document.getElementById('char-count');
+    const tokenCountEl = document.getElementById('token-count');
+    const pricingBody = document.getElementById('pricing-body');
+    
+    const savingsBanner = document.getElementById('savings-banner');
+    const savingsPercentEl = document.getElementById('savings-percent');
+    const savingsTokensEl = document.getElementById('savings-tokens');
+
+    const btnExample = document.getElementById('btn-example') as HTMLButtonElement;
+    const btnClear = document.getElementById('btn-clear') as HTMLButtonElement;
+
+    if (!inputEl) return;
+
+    const STORAGE_KEY = 'devx_tokens';
+
+    // Initialize tokenizer
+    let enc: any = null;
+    try {
+      enc = encodingForModel("gpt-4o");
+    } catch (e) {
+      console.error("Failed to load tokenizer", e);
+    }
+
+    // Pricing per 1M tokens [input, output]
+    const models = [
+      { name: "GPT-4o", brand: "OpenAI", prices: [5.00, 15.00] },
+      { name: "Claude 3.5 Sonnet", brand: "Anthropic", prices: [3.00, 15.00] },
+      { name: "Gemini 1.5 Pro", brand: "Google", prices: [1.25, 5.00] },
+      { name: "Gemini 1.5 Flash", brand: "Google", prices: [0.075, 0.30] },
+    ];
+
+    function formatMoney(amount: number) {
+      if (amount === 0) return "$0.0000";
+      if (amount < 0.0001) return `< $0.0001`;
+      return "$" + amount.toLocaleString(undefined, { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+    }
+
+    function updateStats() {
+      const text = inputEl.value;
+      const charCount = text.length;
+      
+      // Accurate counting via js-tiktoken
+      let tokenCount = 0;
+      if (enc && text.trim().length > 0) {
+        tokenCount = enc.encode(text).length;
+      }
+
+      if (charCountEl) charCountEl.textContent = charCount.toLocaleString();
+      if (tokenCountEl) tokenCountEl.textContent = tokenCount.toLocaleString();
+
+      // Savings estimate logic (very rough estimate based on whitespace)
+      const whitespaceCount = (text.match(/\s/g) || []).length;
+      if (charCount > 100 && whitespaceCount > charCount * 0.15) {
+        const minifiedText = text.replace(/\s+/g, ' ').trim();
+        let minifiedTokens = 0;
+        if (enc && minifiedText.length > 0) {
+          minifiedTokens = enc.encode(minifiedText).length;
+        }
+        const savedTokens = tokenCount - minifiedTokens;
+        
+        if (savedTokens > 5) {
+          const percent = Math.round((savedTokens / tokenCount) * 100);
+          if (savingsPercentEl) savingsPercentEl.textContent = `${percent}%`;
+          if (savingsTokensEl) savingsTokensEl.textContent = savedTokens.toLocaleString();
+          savingsBanner?.classList.remove('hidden');
+        } else {
+          savingsBanner?.classList.add('hidden');
+        }
+      } else {
+        savingsBanner?.classList.add('hidden');
+      }
+
+      // Render Pricing Table
+      if (pricingBody) {
+        pricingBody.innerHTML = models.map(m => {
+          const inputCost = (tokenCount / 1_000_000) * m.prices[0];
+          const outputCost = (tokenCount / 1_000_000) * m.prices[1];
+          
+          return `
+            <tr class="border-b border-[#2e2e2e] hover:bg-white/[0.02] transition-colors">
+              <td class="px-4 py-3 font-medium text-textprimary">
+                ${m.name} <span class="text-xs text-textmuted ml-1">${m.brand}</span>
+              </td>
+              <td class="px-4 py-3 font-mono text-green-400">${formatMoney(inputCost)}</td>
+              <td class="px-4 py-3 font-mono text-purple-400">${formatMoney(outputCost)}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      localStorage.setItem(STORAGE_KEY, text);
+    }
+
+    btnExample?.addEventListener('click', () => {
+      const exampleText = `The cl100k_base tokenizer is used by GPT-4 and gpt-3.5-turbo. It represents a significant improvement over previous tokenization methods, particularly for code and non-English languages.
+
+When you send a prompt to an LLM, the raw string is translated into an array of integers (tokens). Because models have fixed context windows and charge per token, optimizing your prompt's length directly correlates with reduced latency and lower API bills.
+
+To keep costs low:
+1. Minify JSON payloads.
+2. Provide only relevant context in RAG systems.
+3. Cache prompt prefixes if your model provider supports it.`;
+      
+      inputEl.value = exampleText;
+      updateStats();
+    });
+
+    btnClear?.addEventListener('click', () => {
+      inputEl.value = '';
+      updateStats();
+      inputEl.focus();
+    });
+
+    inputEl.addEventListener('input', updateStats);
+
+    document.addEventListener('keydown', (e) => {
+      // Cmd/Ctrl + Shift + X => Clear
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'x') {
+        e.preventDefault();
+        btnClear?.click();
+      }
+    });
+
+    // Load from storage
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      inputEl.value = saved;
+    }
+    // Initial render
+    updateStats();
+  
+    const lsKey = 'devx_token-counter';
+    const mainInput = document.querySelector('textarea') || document.querySelector('input[type="text"]') || document.querySelector('input[type="number"]');
+    if (mainInput) {
+      const saved = localStorage.getItem(lsKey);
+      if (saved) {
+        mainInput.value = saved;
+        mainInput.dispatchEvent(new Event('input'));
+      }
+      mainInput.addEventListener('input', () => {
+        localStorage.setItem(lsKey, mainInput.value);
+        const errEl = document.getElementById('error-msg');
+        if(errEl) errEl.style.display = 'none';
+      });
+    }
+    }
+
+  document.addEventListener('DOMContentLoaded', initTool);
+  document.addEventListener('astro:page-load', initTool);
+</script>

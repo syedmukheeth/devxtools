@@ -1,0 +1,167 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import Button from '../../components/ui/Button.astro';
+import Card from '../../components/ui/Card.astro';
+import Divider from '../../components/ui/Divider.astro';
+const faqs = [
+  { q: "What is AI Model Pricing?", a: "Compare API pricing across top LLMs including GPT-4, Claude, Gemini, Llama, and more. See input/output token costs at a glance." },
+  { q: "How often is pricing updated?", a: "Pricing data is embedded in the tool and reflects the latest publicly available rates." },
+  { q: "Is this tool safe?", a: "Yes. It's a static comparison table with no API calls." },
+  { q: "Does it work offline?", a: "Yes." },
+  { q: "How much does it cost?", a: "Free." }
+];
+const relatedTools = [
+  { name: "Token Counter", slug: "token-counter", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>' },
+  { name: "Prompt Minifier", slug: "prompt-minifier", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/></svg>' },
+  { name: "Text Chunker", slug: "text-chunker", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/></svg>' }
+];
+const howToSteps = ["Browse the pricing table below.", "Use the search to filter models.", "Click on column headers to sort."];
+---
+<ToolLayout title="AI Model Pricing Calculator — Compare API Costs" description="Compare API costs and features for GPT-4, Claude, Gemini, and more. Find the best AI model for your budget." toolSlug="ai-model-pricing" keywords="ai model pricing, openai pricing, claude pricing, gemini pricing, llm api cost" faqs={faqs} relatedTools={relatedTools} howToSteps={howToSteps}>
+  <div class="flex flex-col gap-6">
+    <div id="error-msg" role="alert" aria-live="polite" style="display:none;color:#f87171;background:#1a0505;border:1px solid #f8717144;padding:10px 14px;border-radius:6px;font-size:13px;margin-top:8px"></div>
+    <div class="flex flex-wrap items-center gap-3 pb-4 border-b border-border">
+      <Button id="btn-example"  variant="ghost" size="md" class="tool-btn gap-2" aria-label="Load example data">
+        Try an example
+      </Button>
+      <input id="model-search" type="text" placeholder="Search models..." class="flex-1 min-w-[200px] bg-[#0d0d0d] border border-[#1e1e1e] rounded-lg px-4 py-2 font-mono text-sm text-textprimary focus:border-primary outline-none" />
+      <select id="provider-filter" class="bg-[#0d0d0d] border border-[#1e1e1e] rounded-lg px-4 py-2 font-mono text-sm text-textprimary">
+        <option value="all">All Providers</option>
+        <option value="OpenAI">OpenAI</option>
+        <option value="Anthropic">Anthropic</option>
+        <option value="Google">Google</option>
+        <option value="Meta">Meta</option>
+        <option value="Mistral">Mistral</option>
+      </select>
+    </div>
+    <div id="cost-calculator" class="bg-surface border border-border rounded-lg p-4">
+      <h3 class="text-sm font-mono text-textmuted uppercase mb-3">Cost Calculator</h3>
+      <div class="flex flex-wrap gap-4 items-end">
+        <div><label class="text-xs text-textmuted block mb-1">Input Tokens</label><input id="calc-input" type="number" value="1000" class="w-32 bg-[#0d0d0d] border border-[#1e1e1e] rounded-lg px-3 py-2 font-mono text-sm text-textprimary" /></div>
+        <div><label class="text-xs text-textmuted block mb-1">Output Tokens</label><input id="calc-output" type="number" value="500" class="w-32 bg-[#0d0d0d] border border-[#1e1e1e] rounded-lg px-3 py-2 font-mono text-sm text-textprimary" /></div>
+        <div><label class="text-xs text-textmuted block mb-1">Requests/day</label><input id="calc-requests" type="number" value="100" class="w-32 bg-[#0d0d0d] border border-[#1e1e1e] rounded-lg px-3 py-2 font-mono text-sm text-textprimary" /></div>
+      </div>
+    </div>
+    <div class="overflow-x-auto">
+      <table id="pricing-table" class="w-full text-left border-collapse">
+        <thead>
+          <tr class="border-b border-border">
+            <th class="p-3 text-xs font-mono text-textmuted uppercase cursor-pointer hover:text-primary" data-sort="model">Model</th>
+            <th class="p-3 text-xs font-mono text-textmuted uppercase cursor-pointer hover:text-primary" data-sort="provider">Provider</th>
+            <th class="p-3 text-xs font-mono text-textmuted uppercase cursor-pointer hover:text-primary" data-sort="input">Input $/1M</th>
+            <th class="p-3 text-xs font-mono text-textmuted uppercase cursor-pointer hover:text-primary" data-sort="output">Output $/1M</th>
+            <th class="p-3 text-xs font-mono text-textmuted uppercase cursor-pointer hover:text-primary" data-sort="context">Context</th>
+            <th class="p-3 text-xs font-mono text-textmuted uppercase">Est. Cost/day</th>
+          </tr>
+        </thead>
+        <tbody id="pricing-body"></tbody>
+      </table>
+    </div>
+  </div>
+</ToolLayout>
+<script>
+  function initTool() {
+    function showError(msg) {
+      var el = document.getElementById('error-msg');
+      if (el) { el.textContent = msg; el.style.display = 'block'; }
+    }
+
+    const models = [
+      { model: "GPT-4o", provider: "OpenAI", input: 2.50, output: 10.00, context: "128K" },
+      { model: "GPT-4o mini", provider: "OpenAI", input: 0.15, output: 0.60, context: "128K" },
+      { model: "GPT-4 Turbo", provider: "OpenAI", input: 10.00, output: 30.00, context: "128K" },
+      { model: "GPT-3.5 Turbo", provider: "OpenAI", input: 0.50, output: 1.50, context: "16K" },
+      { model: "o1", provider: "OpenAI", input: 15.00, output: 60.00, context: "200K" },
+      { model: "o1-mini", provider: "OpenAI", input: 3.00, output: 12.00, context: "128K" },
+      { model: "Claude 3.5 Sonnet", provider: "Anthropic", input: 3.00, output: 15.00, context: "200K" },
+      { model: "Claude 3 Opus", provider: "Anthropic", input: 15.00, output: 75.00, context: "200K" },
+      { model: "Claude 3 Haiku", provider: "Anthropic", input: 0.25, output: 1.25, context: "200K" },
+      { model: "Claude 4 Sonnet", provider: "Anthropic", input: 3.00, output: 15.00, context: "200K" },
+      { model: "Gemini 2.5 Pro", provider: "Google", input: 1.25, output: 10.00, context: "1M" },
+      { model: "Gemini 2.5 Flash", provider: "Google", input: 0.15, output: 0.60, context: "1M" },
+      { model: "Gemini 2.0 Flash", provider: "Google", input: 0.10, output: 0.40, context: "1M" },
+      { model: "Llama 3.1 405B", provider: "Meta", input: 3.00, output: 3.00, context: "128K" },
+      { model: "Llama 3.1 70B", provider: "Meta", input: 0.80, output: 0.80, context: "128K" },
+      { model: "Llama 3.1 8B", provider: "Meta", input: 0.10, output: 0.10, context: "128K" },
+      { model: "Mistral Large", provider: "Mistral", input: 2.00, output: 6.00, context: "128K" },
+      { model: "Mistral Small", provider: "Mistral", input: 0.20, output: 0.60, context: "128K" },
+      { model: "Codestral", provider: "Mistral", input: 0.30, output: 0.90, context: "256K" },
+    ];
+
+    const body = document.getElementById('pricing-body');
+    const searchInput = document.getElementById('model-search') as HTMLInputElement;
+    const providerFilter = document.getElementById('provider-filter') as HTMLSelectElement;
+    const calcInput = document.getElementById('calc-input') as HTMLInputElement;
+    const calcOutput = document.getElementById('calc-output') as HTMLInputElement;
+    const calcRequests = document.getElementById('calc-requests') as HTMLInputElement;
+    if (!body) return;
+
+    let sortKey = 'input';
+    let sortAsc = true;
+
+    function render() {
+      const search = searchInput?.value.toLowerCase() || '';
+      const provider = providerFilter?.value || 'all';
+      const inTokens = parseInt(calcInput?.value || '1000');
+      const outTokens = parseInt(calcOutput?.value || '500');
+      const requests = parseInt(calcRequests?.value || '100');
+
+      let filtered = models.filter(m => {
+        if (provider !== 'all' && m.provider !== provider) return false;
+        if (search && !m.model.toLowerCase().includes(search) && !m.provider.toLowerCase().includes(search)) return false;
+        return true;
+      });
+
+      filtered.sort((a: any, b: any) => {
+        const va = a[sortKey]; const vb = b[sortKey];
+        if (typeof va === 'string') return sortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
+        return sortAsc ? va - vb : vb - va;
+      });
+
+      body.innerHTML = filtered.map(m => {
+        const dailyCost = ((inTokens * m.input + outTokens * m.output) / 1000000) * requests;
+        return `<tr class="border-b border-border/50 hover:bg-surface transition-colors">
+          <td class="p-3 font-mono text-sm font-bold text-textprimary">${m.model}</td>
+          <td class="p-3 font-mono text-xs text-textmuted">${m.provider}</td>
+          <td class="p-3 font-mono text-sm text-green-400">$${m.input.toFixed(2)}</td>
+          <td class="p-3 font-mono text-sm text-yellow-400">$${m.output.toFixed(2)}</td>
+          <td class="p-3 font-mono text-xs text-textmuted">${m.context}</td>
+          <td class="p-3 font-mono text-sm text-primary font-bold">$${dailyCost.toFixed(4)}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    // Sort on header click
+    document.querySelectorAll('[data-sort]').forEach(th => {
+      th.addEventListener('click', () => {
+        const key = (th as HTMLElement).dataset.sort!;
+        if (sortKey === key) sortAsc = !sortAsc; else { sortKey = key; sortAsc = true; }
+        render();
+      });
+    });
+
+    searchInput?.addEventListener('input', render);
+    providerFilter?.addEventListener('change', render);
+    calcInput?.addEventListener('input', render);
+    calcOutput?.addEventListener('input', render);
+    calcRequests?.addEventListener('input', render);
+    render();
+  
+    const lsKey = 'devx_ai-model-pricing';
+    const mainInput = document.querySelector('textarea') || document.querySelector('input[type="text"]') || document.querySelector('input[type="number"]');
+    if (mainInput) {
+      const saved = localStorage.getItem(lsKey);
+      if (saved) {
+        mainInput.value = saved;
+        mainInput.dispatchEvent(new Event('input'));
+      }
+      mainInput.addEventListener('input', () => {
+        localStorage.setItem(lsKey, mainInput.value);
+        const errEl = document.getElementById('error-msg');
+        if(errEl) errEl.style.display = 'none';
+      });
+    }
+    }
+  document.addEventListener('DOMContentLoaded', initTool);
+  document.addEventListener('astro:page-load', initTool);
+</script>

@@ -1,0 +1,291 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import Button from '../../components/ui/Button.astro';
+import Card from '../../components/ui/Card.astro';
+import Divider from '../../components/ui/Divider.astro';
+import CopyButton from '../../components/CopyButton.astro';
+
+const faqs = [
+  { q: "What is an offline JSON Formatter?", a: "An offline JSON Formatter takes minified or unreadable JSON data and formats it with proper indentation and line breaks, making it easy for humans to read and understand. Because it runs locally in your browser, it is completely secure and requires no internet connection." },
+  { q: "How do you validate JSON locally?", a: "Our tool automatically validates your JSON as you type or paste it using the browser's native parser. If there is a syntax error, it will immediately display a red error message indicating the exact problem without sending your data to a server." },
+  { q: "What is the difference between a formatter and a validator?", a: "A formatter strictly changes the visual appearance (whitespace) of valid JSON. A validator checks if the data structure conforms to strict JSON syntax rules. This tool performs both simultaneously." },
+  { q: "How do I fix JSON errors online?", a: "Paste your JSON into the input box. If it's invalid, the error message will help you identify the issue (like a missing comma or unquoted string). Fix the typo and click 'Format JSON' again." },
+  { q: "Is this JSON beautifier safe for proprietary data?", a: "Yes. Unlike many online JSON formatters that upload your payload to an external server, this tool executes 100% on your machine. Your API keys and proprietary schemas remain private." }
+];
+
+const relatedTools = [
+  { name: "JSON Minifier", slug: "json-minifier", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h14a2 2 0 0 0 2-2V7.5L14.5 2H6a2 2 0 0 0-2 2v4"></path><polyline points="14 2 14 8 20 8"></polyline><path d="M2 15h10"></path><path d="M9 18l3-3-3-3"></path></svg>' },
+  { name: "Base64 Encoder", slug: "base64-encoder", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect><polyline points="17 2 12 7 7 2"></polyline></svg>' },
+  { name: "URL Encoder", slug: "url-encoder", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>' }
+];
+
+const relatedArticles = [
+  { title: "JSON vs YAML: Which is Better?", url: "/blog/json-vs-yaml" }
+];
+
+const howToSteps = [
+  "Paste or type your raw JSON data into the left input panel.",
+  "Click 'Format JSON' to indent and beautify the data, or 'Minify' to compress it.",
+  "If there are errors, they will appear in red. Otherwise, use the Copy button to grab your formatted JSON."
+];
+---
+
+<ToolLayout
+  title="JSON Formatter & Validator — Free Online Tool"
+  description="Format, beautify and validate JSON instantly. Color-coded output with error detection. Free, no signup, works offline."
+  toolSlug="json-formatter"
+  keywords="json formatter, json validator, json beautifier, format json online, json pretty print"
+  faqs={faqs}
+  relatedTools={relatedTools}
+  relatedArticles={relatedArticles}
+  howToSteps={howToSteps}
+>
+  <div class="flex flex-col gap-6">
+    <div id="error-msg" role="alert" aria-live="polite" style="display:none;color:#f87171;background:#1a0505;border:1px solid #f8717144;padding:10px 14px;border-radius:6px;font-size:13px;margin-top:8px"></div>
+    <!-- Action Bar -->
+    <div class="flex flex-col sm:flex-row flex-wrap items-center gap-3 pb-4 border-b border-border">
+      <Button id="btn-format"  variant="primary" size="md" class="tool-btn gap-2">
+        Format JSON <kbd class="hidden sm:inline-block font-mono text-[10px] bg-primary/20 px-1.5 py-0.5 rounded text-primary">⌘↵</kbd>
+      </Button>
+      <Button id="btn-minify"  variant="primary" size="md" class="tool-btn gap-2">
+        Minify
+      </Button>
+      <Button id="btn-clear"  variant="danger" size="md" class="tool-btn gap-2" aria-label="Clear all input">
+        Clear <kbd class="hidden sm:inline-block font-mono text-[10px] bg-surface border border-border px-1.5 py-0.5 rounded text-textmuted group-hover:text-red-500">⌘⇧X</kbd>
+       </Button>
+      <Button id="btn-example"  variant="ghost" size="md" class="tool-btn gap-2" aria-label="Load example data">
+        Try Example
+      </Button>
+    </div>
+
+    <!-- Error Banner -->
+    <div id="error-banner" class="hidden bg-red-500/10 border border-red-500/50 text-red-400 p-4 rounded-lg font-mono text-sm break-all">
+    </div>
+
+    <!-- Panels -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="flex flex-col h-full">
+        <label for="json-input" class="mb-2 text-sm font-medium font-mono text-primary/80 tracking-wide uppercase">Input JSON</label>
+        <textarea
+          id="json-input"
+          placeholder="Paste your JSON here..."
+          class="w-full h-80 md:h-[500px] bg-[#0d0d0d] border border-[#1e1e1e] rounded-lg p-4 text-[#f0f0f0] font-mono text-[16px] leading-relaxed resize-y outline-none transition-all duration-300 placeholder:text-textmuted/50 focus:border-[#00ff88] focus:ring-1 focus:ring-[#00ff88]/50"
+        ></textarea>
+      </div>
+
+      <div class="flex flex-col h-full relative group">
+        <div class="flex items-center justify-between mb-2">
+          <label for="json-output" class="text-sm font-medium font-mono text-secondary/80 tracking-wide uppercase">Formatted Output</label>
+        </div>
+        <div class="relative w-full h-80 md:h-[500px] bg-[#0a0a0a] border border-[#1e1e1e] rounded-lg overflow-hidden group-focus-within:border-secondary transition-colors">
+          <textarea
+            id="json-output"
+            readonly
+            class="absolute inset-0 w-full h-full p-4 bg-transparent text-transparent caret-transparent font-mono text-[16px] leading-relaxed resize-none outline-none z-10"
+          ></textarea>
+          <!-- Loading overlay -->
+          <div id="loading-overlay" class="absolute inset-0 z-30 bg-[#0a0a0a]/80 backdrop-blur-sm hidden flex-col items-center justify-center">
+            <div class="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin"></div>
+            <span class="mt-2 text-primary font-mono text-sm">Processing...</span>
+          </div>
+          <pre id="json-highlight" class="absolute inset-0 w-full h-full p-4 overflow-auto font-mono text-[16px] leading-relaxed m-0 text-textmuted select-none pointer-events-none z-0 whitespace-pre-wrap break-words"></pre>
+        </div>
+        <!-- Sticky Copy Button -->
+        <div class="absolute bottom-4 left-4 right-4 sm:left-auto z-40">
+          <CopyButton targetId="json-output" />
+        </div>
+      </div>
+    </div>
+  </div>
+</ToolLayout>
+
+<script>
+  function initTool() {
+    function showError(msg) {
+      var el = document.getElementById('error-msg');
+      if (el) { el.textContent = msg; el.style.display = 'block'; }
+    }
+
+    const inputEl = document.getElementById('json-input') as HTMLTextAreaElement;
+    const outputEl = document.getElementById('json-output') as HTMLTextAreaElement;
+    const highlightEl = document.getElementById('json-highlight');
+    const errorBanner = document.getElementById('error-banner');
+    const loadingOverlay = document.getElementById('loading-overlay');
+    const btnFormat = document.getElementById('btn-format') as HTMLButtonElement;
+    const btnMinify = document.getElementById('btn-minify') as HTMLButtonElement;
+    const btnClear = document.getElementById('btn-clear') as HTMLButtonElement;
+    const btnExample = document.getElementById('btn-example') as HTMLButtonElement;
+    
+    if (!inputEl || !outputEl) return;
+
+    const STORAGE_KEY = 'devx_json';
+
+    function validateInput(input: string, maxLength: number, label: string) {
+      if (!input || input.trim() === '') {
+        showError('Please enter some ' + label + ' first.');
+        return false;
+      }
+      if (input.length > maxLength) {
+        showError('Input too large. Maximum ' + (maxLength/1000) + 'KB allowed.');
+        return false;
+      }
+      return true;
+    }
+
+    // Syntax highlighting logic
+    function syntaxHighlight(jsonStr: string) {
+      if (!jsonStr) return '';
+      jsonStr = jsonStr.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      return jsonStr.replace(/("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g, function (match) {
+        let cls = 'text-orange-400'; // number
+        if (/^"/.test(match)) {
+          if (/:$/.test(match)) {
+            cls = 'text-blue-400'; // key
+          } else {
+            cls = 'text-green-400'; // string
+          }
+        } else if (/true|false/.test(match)) {
+          cls = 'text-purple-400'; // boolean
+        } else if (/null/.test(match)) {
+          cls = 'text-gray-500'; // null
+        }
+        return '<span class="' + cls + '">' + match + '</span>';
+      });
+    }
+
+    function processJson(minify = false) {
+      const raw = inputEl.value;
+      if (!validateInput(raw, 5000000, 'JSON data')) {
+        return;
+      }
+      
+      const trimmed = raw.trim();
+
+      // Show loading
+      if (loadingOverlay && raw.length > 50000) {
+        loadingOverlay.classList.remove('hidden');
+        loadingOverlay.classList.add('flex');
+      }
+      if (btnFormat) btnFormat.disabled = true;
+
+      setTimeout(() => {
+        try {
+          const parsed = JSON.parse(raw);
+          const formatted = minify ? JSON.stringify(parsed) : JSON.stringify(parsed, null, 2);
+          
+          outputEl.value = formatted;
+          if(highlightEl) highlightEl.innerHTML = syntaxHighlight(formatted);
+          errorBanner?.classList.add('hidden');
+          
+          localStorage.setItem(STORAGE_KEY, raw);
+        } catch (e: any) {
+          outputEl.value = '';
+          if(highlightEl) highlightEl.innerHTML = '';
+          
+          let lineMsg = e.message;
+          const match = e.message.match(/at position (\d+)/);
+          if (match) {
+            const pos = parseInt(match[1], 10);
+            const lines = raw.substring(0, pos).split('\\n');
+            lineMsg += ` (Line ${lines.length}, Column ${lines[lines.length - 1].length + 1})`;
+          }
+
+          if (errorBanner) {
+            errorBanner.textContent = `❌ Invalid JSON: ${lineMsg}`;
+            errorBanner.classList.remove('hidden');
+          }
+          showError('Something went wrong: ' + lineMsg);
+        } finally {
+          if (loadingOverlay) {
+            loadingOverlay.classList.add('hidden');
+            loadingOverlay.classList.remove('flex');
+          }
+          if (btnFormat) btnFormat.disabled = false;
+        }
+      }, 0);
+    }
+
+    // Event Listeners
+    btnFormat?.addEventListener('click', () => processJson(false));
+    btnMinify?.addEventListener('click', () => processJson(true));
+    
+    btnClear?.addEventListener('click', () => {
+      inputEl.value = '';
+      outputEl.value = '';
+      if(highlightEl) highlightEl.innerHTML = '';
+      errorBanner?.classList.add('hidden');
+      localStorage.removeItem(STORAGE_KEY);
+      inputEl.focus();
+    });
+
+    btnExample?.addEventListener('click', () => {
+      const example = {
+        "project": "DevXTools",
+        "version": 1.0,
+        "features": ["JSON", "JWT", "Cron"],
+        "isActive": true,
+        "config": null,
+        "metadata": {
+          "author": "Developer",
+          "tags": ["tools", "utility"]
+        }
+      };
+      inputEl.value = JSON.stringify(example, null, 2);
+      processJson(false);
+    });
+
+    // Debounce for input auto-formatting
+    let timeout: ReturnType<typeof setTimeout>;
+    inputEl.addEventListener('input', () => {
+      clearTimeout(timeout);
+      timeout = setTimeout(() => processJson(false), 300);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        e.preventDefault();
+        processJson(false);
+      }
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'c') {
+        e.preventDefault();
+        const copyBtn = document.querySelector('.copy-button') as HTMLButtonElement;
+        if (copyBtn) copyBtn.click();
+      }
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'x') {
+        e.preventDefault();
+        btnClear?.click();
+      }
+    });
+
+    // Sync scroll for highlighted output
+    outputEl.addEventListener('scroll', () => {
+      if(highlightEl) highlightEl.scrollTop = outputEl.scrollTop;
+      if(highlightEl) highlightEl.scrollLeft = outputEl.scrollLeft;
+    });
+
+    // Load from storage
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      inputEl.value = saved;
+      processJson(false);
+    }
+  
+    const lsKey = 'devx_json-formatter';
+    const mainInput = document.querySelector('textarea') || document.querySelector('input[type="text"]') || document.querySelector('input[type="number"]');
+    if (mainInput) {
+      const saved = localStorage.getItem(lsKey);
+      if (saved) {
+        mainInput.value = saved;
+        mainInput.dispatchEvent(new Event('input'));
+      }
+      mainInput.addEventListener('input', () => {
+        localStorage.setItem(lsKey, mainInput.value);
+        const errEl = document.getElementById('error-msg');
+        if(errEl) errEl.style.display = 'none';
+      });
+    }
+    }
+
+  document.addEventListener('DOMContentLoaded', initTool);
+  document.addEventListener('astro:page-load', initTool);
+</script>

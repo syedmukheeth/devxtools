@@ -1,0 +1,151 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import Button from '../../components/ui/Button.astro';
+import Card from '../../components/ui/Card.astro';
+import Divider from '../../components/ui/Divider.astro';
+import CopyButton from '../../components/CopyButton.astro';
+const faqs = [
+  { q: "What is HTML to Markdown AI?", a: "Strip HTML tags for AI consumption. Optimized to produce clean, minimal Markdown that saves tokens when used as LLM context." },
+  { q: "How is this different from regular HTML to Markdown?", a: "This version strips styling attributes, scripts, and non-semantic elements that waste tokens. It focuses on content extraction." },
+  { q: "Is this tool safe?", a: "Yes. All processing is local." },
+  { q: "Does it work offline?", a: "Yes." },
+  { q: "How much does it cost?", a: "Free." }
+];
+const relatedTools = [
+  { name: "HTML to Markdown", slug: "html-to-markdown", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>' },
+  { name: "Token Counter", slug: "token-counter", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>' },
+  { name: "Prompt Minifier", slug: "prompt-minifier", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/></svg>' }
+];
+const howToSteps = ["Paste your HTML.", "The tool strips non-content elements and converts to minimal Markdown.", "Copy the AI-optimized output."];
+---
+<ToolLayout title="AI HTML to Markdown Converter — Smart Formatting" description="Convert HTML to Markdown using AI. Intelligently format complex layouts and tables accurately and efficiently." toolSlug="html-to-markdown-ai" keywords="ai html to markdown, smart html converter, html to md ai, complex html to markdown" faqs={faqs} relatedTools={relatedTools} howToSteps={howToSteps}>
+  <div class="flex flex-col gap-6">
+    <div id="error-msg" role="alert" aria-live="polite" style="display:none;color:#f87171;background:#1a0505;border:1px solid #f8717144;padding:10px 14px;border-radius:6px;font-size:13px;margin-top:8px"></div>
+    <div class="flex flex-wrap items-center gap-3 pb-4 border-b border-border">
+      <Button id="btn-convert"  variant="primary" size="md" class="tool-btn gap-2" aria-label="Convert Input">Convert for AI </Button>
+      <Button id="btn-clear"  variant="danger" size="md" class="tool-btn gap-2" aria-label="Clear all input">Clear </Button>
+      <Button id="btn-example"  variant="ghost" size="md" class="tool-btn gap-2" aria-label="Load example data">Try Example</Button>
+    </div>
+    <div id="error-banner" class="hidden bg-red-500/10 border border-red-500/50 text-red-400 p-4 rounded-lg font-mono text-sm"></div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="flex flex-col h-full">
+        <label class="mb-2 text-sm font-medium font-mono text-primary/80 tracking-wide uppercase">HTML Input</label>
+        <textarea id="input-area" class="w-full h-80 bg-[#0d0d0d] border border-[#1e1e1e] rounded-lg p-4 font-mono text-sm text-textprimary focus:border-primary outline-none resize-y" placeholder="Paste HTML here..." aria-label="Tool Input"></textarea>
+      </div>
+      <div class="flex flex-col h-full relative">
+        <label class="mb-2 text-sm font-medium font-mono text-secondary/80 tracking-wide uppercase">AI-Optimized Markdown</label>
+        <div class="relative w-full h-80 bg-[#0a0a0a] border border-[#1e1e1e] rounded-lg overflow-hidden">
+          <textarea id="output-area" class="absolute inset-0 w-full h-full bg-transparent p-4 font-mono text-sm text-textprimary outline-none resize-none" readonly aria-label="Tool Output" aria-live="polite"></textarea>
+          <div class="absolute bottom-4 right-4 z-40"><CopyButton targetId="output-area" /></div>
+        </div>
+      </div>
+    </div>
+    <div id="stats" class="hidden flex flex-wrap gap-4 text-xs font-mono text-textmuted bg-surface border border-border rounded-lg p-3">
+      <span>Original: <span id="stat-orig" class="text-textprimary">0</span> chars</span>
+      <span>Output: <span id="stat-out" class="text-textprimary">0</span> chars</span>
+      <span>Saved: <span id="stat-saved" class="text-green-400">0%</span></span>
+    </div>
+  </div>
+</ToolLayout>
+<script>
+  function initTool() {
+    function showError(msg) {
+      var el = document.getElementById('error-msg');
+      if (el) { el.textContent = msg; el.style.display = 'block'; }
+    }
+
+    const inputEl = document.getElementById('input-area') as HTMLTextAreaElement;
+    const outputEl = document.getElementById('output-area') as HTMLTextAreaElement;
+    const btnConvert = document.getElementById('btn-convert');
+    const btnClear = document.getElementById('btn-clear');
+    const btnExample = document.getElementById('btn-example');
+    const stats = document.getElementById('stats');
+    if (!inputEl || !outputEl) return;
+
+    function convert() {
+      const html = inputEl.value.trim();
+      if (!html) { outputEl.value = ''; stats?.classList.add('hidden'); return; }
+
+      // Parse HTML, strip non-content elements
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+
+      // Remove scripts, styles, nav, footer, ads, etc.
+      const removeSelectors = ['script', 'style', 'nav', 'footer', 'header', 'aside', 'iframe', 'noscript', 'svg', 'form', 'button', 'input', 'select', '.ad', '.advertisement', '.sidebar', '.menu', '.nav'];
+      removeSelectors.forEach(sel => {
+        try { doc.querySelectorAll(sel).forEach(el => el.remove()); } catch(e) {}
+      });
+
+      // Convert to clean markdown
+      function nodeToMd(node: Node): string {
+        let r = '';
+        for (const child of Array.from(node.childNodes)) {
+          if (child.nodeType === Node.TEXT_NODE) {
+            const text = (child.textContent || '').replace(/\s+/g, ' ');
+            if (text.trim()) r += text;
+          } else if (child.nodeType === Node.ELEMENT_NODE) {
+            const el = child as HTMLElement;
+            const tag = el.tagName.toLowerCase();
+            const inner = nodeToMd(el).trim();
+            if (!inner) continue;
+            switch (tag) {
+              case 'h1': r += `\n# ${inner}\n`; break;
+              case 'h2': r += `\n## ${inner}\n`; break;
+              case 'h3': r += `\n### ${inner}\n`; break;
+              case 'h4': case 'h5': case 'h6': r += `\n#### ${inner}\n`; break;
+              case 'p': r += `\n${inner}\n`; break;
+              case 'strong': case 'b': r += `**${inner}**`; break;
+              case 'em': case 'i': r += `*${inner}*`; break;
+              case 'a': r += `[${inner}](${el.getAttribute('href') || ''})`; break;
+              case 'li': r += `- ${inner}\n`; break;
+              case 'pre': case 'code': r += `\`${inner}\``; break;
+              case 'br': r += '\n'; break;
+              default: r += inner;
+            }
+          }
+        }
+        return r;
+      }
+
+      let md = nodeToMd(doc.body);
+      // Clean up excessive whitespace
+      md = md.replace(/\n{3,}/g, '\n\n').trim();
+
+      outputEl.value = md;
+      stats?.classList.remove('hidden');
+      const origLen = html.length;
+      const outLen = md.length;
+      const saved = ((1 - outLen / origLen) * 100).toFixed(1);
+      const so = document.getElementById('stat-orig');
+      const sm = document.getElementById('stat-out');
+      const ss = document.getElementById('stat-saved');
+      if (so) so.textContent = String(origLen);
+      if (sm) sm.textContent = String(outLen);
+      if (ss) ss.textContent = `${saved}%`;
+    }
+
+    btnConvert?.addEventListener('click', convert);
+    inputEl.addEventListener('input', convert);
+    btnClear?.addEventListener('click', () => { inputEl.value = ''; outputEl.value = ''; stats?.classList.add('hidden'); });
+    btnExample?.addEventListener('click', () => {
+      inputEl.value = `<!DOCTYPE html>\n<html>\n<head><style>body { font-family: sans-serif; }</style><script>console.log("hi");<\/script></head>\n<body>\n<nav><ul><li><a href="/">Home</a></li></ul></nav>\n<main>\n<h1>Understanding LLMs</h1>\n<p>Large Language Models are <strong>transforming</strong> how we build software.</p>\n<h2>Key Benefits</h2>\n<ul>\n<li>Natural language understanding</li>\n<li>Code generation</li>\n<li>Content creation</li>\n</ul>\n<p>Learn more at <a href="https://devxtools.com">DevXTools</a>.</p>\n</main>\n<footer><p>Copyright 2024</p></footer>\n</body></html>`;
+      convert();
+    });
+  
+    const lsKey = 'devx_html-to-markdown-ai';
+    const mainInput = document.querySelector('textarea') || document.querySelector('input[type="text"]') || document.querySelector('input[type="number"]');
+    if (mainInput) {
+      const saved = localStorage.getItem(lsKey);
+      if (saved) {
+        mainInput.value = saved;
+        mainInput.dispatchEvent(new Event('input'));
+      }
+      mainInput.addEventListener('input', () => {
+        localStorage.setItem(lsKey, mainInput.value);
+        const errEl = document.getElementById('error-msg');
+        if(errEl) errEl.style.display = 'none';
+      });
+    }
+    }
+  document.addEventListener('DOMContentLoaded', initTool);
+  document.addEventListener('astro:page-load', initTool);
+</script>

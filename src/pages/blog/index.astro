@@ -34,7 +34,7 @@ function getReadTime(body: string) {
       <div class="lg:w-3/4">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
           {posts.map((post) => (
-            <a href={`/blog/${post.slug}`} class="group flex flex-col bg-surface border border-border rounded-xl overflow-hidden hover:border-primary/50 transition-all duration-300 hover:shadow-[0_0_30px_rgba(0,255,136,0.05)] hover:-translate-y-1">
+            <a href={`/blog/${post.id}`} class="group flex flex-col bg-surface border border-border rounded-xl overflow-hidden hover:border-primary/50 transition-all duration-300 hover:shadow-[0_0_30px_rgba(0,255,136,0.05)] hover:-translate-y-1">
               <div class="p-6 flex flex-col flex-grow">
                 <div class="flex items-center gap-2 mb-4">
                   {post.data.tags.slice(0, 2).map((tag) => (
@@ -57,7 +57,7 @@ function getReadTime(body: string) {
                       day: 'numeric',
                     })}
                   </time>
-                  <span>{getReadTime(post.body)}</span>
+                  <span>{getReadTime(post.body || '')}</span>
                 </div>
               </div>
             </a>

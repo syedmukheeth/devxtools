@@ -1,0 +1,156 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import Button from '../../components/ui/Button.astro';
+import Card from '../../components/ui/Card.astro';
+import Divider from '../../components/ui/Divider.astro';
+import CopyButton from '../../components/CopyButton.astro';
+const faqs = [
+  { q: "What is the Text Diff tool?", a: "Compare two texts side by side and see exactly what changed — additions, deletions, and modifications highlighted." },
+  { q: "Is this tool safe?", a: "Yes. All comparison is done locally." },
+  { q: "Does it work offline?", a: "Yes." },
+  { q: "How much does it cost?", a: "Free." }
+];
+const relatedTools = [
+  { name: "JSON Formatter", slug: "json-formatter", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>' },
+  { name: "Text Case Converter", slug: "text-case-converter", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/></svg>' },
+  { name: "Regex Tester", slug: "regex-tester", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>' }
+];
+const howToSteps = ["Paste the original text on the left.", "Paste the modified text on the right.", "Click Compare to see differences highlighted."];
+---
+<ToolLayout title="Text Diff Checker — Compare Text Differences" description="Compare two texts and find differences instantly. Highlights added, removed, and modified lines side-by-side." toolSlug="text-diff" keywords="text diff, diff checker, text compare, compare text online, string comparison" faqs={faqs} relatedTools={relatedTools} howToSteps={howToSteps}>
+  <div class="flex flex-col gap-6">
+    <div id="error-msg" role="alert" aria-live="polite" style="display:none;color:#f87171;background:#1a0505;border:1px solid #f8717144;padding:10px 14px;border-radius:6px;font-size:13px;margin-top:8px"></div>
+    <div class="flex flex-wrap items-center gap-3 pb-4 border-b border-border">
+      <button id="btn-compare" class="tool-btn w-full sm:w-auto px-6 min-h-[48px] bg-primary/10 text-primary border border-primary/20 hover:bg-primary/20 rounded-lg font-bold text-sm transition-colors">Compare</button>
+      <Button id="btn-clear"  variant="danger" size="md" class="tool-btn gap-2" aria-label="Clear all input">Clear </Button>
+      <button id="btn-swap" class="tool-btn w-full sm:w-auto px-6 min-h-[48px] bg-surface border border-border hover:border-secondary hover:text-secondary rounded-lg font-medium text-sm transition-colors">⇅ Swap</button>
+      <Button id="btn-example"  variant="ghost" size="md" class="tool-btn gap-2" aria-label="Load example data">Try Example</Button>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="flex flex-col">
+        <label class="mb-2 text-sm font-medium font-mono text-primary/80 tracking-wide uppercase">Original</label>
+        <textarea id="text-a" class="w-full h-64 bg-[#0d0d0d] border border-[#1e1e1e] rounded-lg p-4 font-mono text-sm text-textprimary focus:border-primary outline-none resize-y" placeholder="Paste original text..."></textarea>
+      </div>
+      <div class="flex flex-col">
+        <label class="mb-2 text-sm font-medium font-mono text-secondary/80 tracking-wide uppercase">Modified</label>
+        <textarea id="text-b" class="w-full h-64 bg-[#0d0d0d] border border-[#1e1e1e] rounded-lg p-4 font-mono text-sm text-textprimary focus:border-secondary outline-none resize-y" placeholder="Paste modified text..."></textarea>
+      </div>
+    </div>
+    <div id="diff-stats" class="hidden flex gap-4 text-xs font-mono text-textmuted bg-surface border border-border rounded-lg p-3">
+      <span>Added: <span id="stat-added" class="text-green-400">0</span></span>
+      <span>Removed: <span id="stat-removed" class="text-red-400">0</span></span>
+      <span>Unchanged: <span id="stat-unchanged" class="text-textprimary">0</span></span>
+    </div>
+    <div id="diff-output" class="hidden bg-[#0a0a0a] border border-[#1e1e1e] rounded-lg p-4 font-mono text-sm overflow-auto max-h-[500px]"></div>
+  </div>
+</ToolLayout>
+<script>
+  function initTool() {
+    function showError(msg) {
+      var el = document.getElementById('error-msg');
+      if (el) { el.textContent = msg; el.style.display = 'block'; }
+    }
+
+    const textA = document.getElementById('text-a') as HTMLTextAreaElement;
+    const textB = document.getElementById('text-b') as HTMLTextAreaElement;
+    const btnCompare = document.getElementById('btn-compare');
+    const btnClear = document.getElementById('btn-clear');
+    const btnSwap = document.getElementById('btn-swap');
+    const btnExample = document.getElementById('btn-example');
+    const diffOutput = document.getElementById('diff-output');
+    const diffStats = document.getElementById('diff-stats');
+    if (!textA || !textB || !diffOutput) return;
+
+    function validateInput(input: string, maxLength: number, label: string) {
+      if (!input || input.trim() === '') {
+        showError('Please enter some ' + label + ' first.');
+        return false;
+      }
+      if (input.length > maxLength) {
+        showError('Input too large. Maximum ' + (maxLength/1000) + 'KB allowed.');
+        return false;
+      }
+      return true;
+    }
+
+    function compare() {
+      if (!validateInput(textA.value, 500000, 'Original text') || !validateInput(textB.value, 500000, 'Modified text')) {
+        diffOutput.innerHTML = '';
+        diffOutput.classList.add('hidden');
+        diffStats?.classList.add('hidden');
+        return;
+      }
+      const linesA = textA.value.split('\n');
+      const linesB = textB.value.split('\n');
+      const maxLen = Math.max(linesA.length, linesB.length);
+      let html = '';
+      let added = 0, removed = 0, unchanged = 0;
+
+      for (let i = 0; i < maxLen; i++) {
+        const a = linesA[i];
+        const b = linesB[i];
+        const lineNum = String(i + 1).padStart(3, ' ');
+
+        if (a === undefined) {
+          html += `<div class="flex"><span class="text-textmuted mr-3 select-none">${lineNum}</span><span class="text-green-400 bg-green-500/10 flex-1 px-2 rounded">+ ${escHtml(b)}</span></div>`;
+          added++;
+        } else if (b === undefined) {
+          html += `<div class="flex"><span class="text-textmuted mr-3 select-none">${lineNum}</span><span class="text-red-400 bg-red-500/10 flex-1 px-2 rounded">- ${escHtml(a)}</span></div>`;
+          removed++;
+        } else if (a === b) {
+          html += `<div class="flex"><span class="text-textmuted mr-3 select-none">${lineNum}</span><span class="text-textmuted flex-1 px-2">  ${escHtml(a)}</span></div>`;
+          unchanged++;
+        } else {
+          html += `<div class="flex"><span class="text-textmuted mr-3 select-none">${lineNum}</span><span class="text-red-400 bg-red-500/10 flex-1 px-2 rounded">- ${escHtml(a)}</span></div>`;
+          html += `<div class="flex"><span class="text-textmuted mr-3 select-none">   </span><span class="text-green-400 bg-green-500/10 flex-1 px-2 rounded">+ ${escHtml(b)}</span></div>`;
+          added++; removed++;
+        }
+      }
+
+      diffOutput.innerHTML = html || '<p class="text-textmuted text-center py-8">No differences found — texts are identical.</p>';
+      diffOutput.classList.remove('hidden');
+      diffStats?.classList.remove('hidden');
+
+      const statAdded = document.getElementById('stat-added');
+      const statRemoved = document.getElementById('stat-removed');
+      const statUnchanged = document.getElementById('stat-unchanged');
+      if (statAdded) statAdded.textContent = String(added);
+      if (statRemoved) statRemoved.textContent = String(removed);
+      if (statUnchanged) statUnchanged.textContent = String(unchanged);
+    }
+
+    function escHtml(s: string): string {
+      return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+
+    btnCompare?.addEventListener('click', compare);
+    btnClear?.addEventListener('click', () => { textA.value = ''; textB.value = ''; diffOutput.innerHTML = ''; diffOutput.classList.add('hidden'); diffStats?.classList.add('hidden'); });
+    btnSwap?.addEventListener('click', () => { const tmp = textA.value; textA.value = textB.value; textB.value = tmp; });
+    btnExample?.addEventListener('click', () => {
+      textA.value = 'function greet(name) {\n  console.log("Hello, " + name);\n  return true;\n}';
+      textB.value = 'function greet(name) {\n  console.log(`Hello, ${name}!`);\n  return true;\n}\n\nexport default greet;';
+      compare();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); compare(); }
+    });
+  
+    const lsKey = 'devx_text-diff';
+    const mainInput = document.querySelector('textarea') || document.querySelector('input[type="text"]') || document.querySelector('input[type="number"]');
+    if (mainInput) {
+      const saved = localStorage.getItem(lsKey);
+      if (saved) {
+        mainInput.value = saved;
+        mainInput.dispatchEvent(new Event('input'));
+      }
+      mainInput.addEventListener('input', () => {
+        localStorage.setItem(lsKey, mainInput.value);
+        const errEl = document.getElementById('error-msg');
+        if(errEl) errEl.style.display = 'none';
+      });
+    }
+    }
+  document.addEventListener('DOMContentLoaded', initTool);
+  document.addEventListener('astro:page-load', initTool);
+</script>

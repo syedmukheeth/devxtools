@@ -1,0 +1,169 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import Button from '../../components/ui/Button.astro';
+import Card from '../../components/ui/Card.astro';
+import Divider from '../../components/ui/Divider.astro';
+import CopyButton from '../../components/CopyButton.astro';
+const faqs = [
+  { q: "What is the QR Code Generator?", a: "Generate QR codes from any text, URL, or data. Download as PNG. Works entirely in your browser." },
+  { q: "Is this tool safe?", a: "Yes. QR codes are generated locally using the Canvas API." },
+  { q: "Can I customize the size?", a: "Yes. Adjust the size slider from 128px to 512px." },
+  { q: "Does it work offline?", a: "Yes." },
+  { q: "How much does it cost?", a: "Free." }
+];
+const relatedTools = [
+  { name: "Base64 Encoder", slug: "base64-encoder", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17l6-6-6-6"/><line x1="12" y1="19" x2="20" y2="19"/></svg>' },
+  { name: "URL Encoder", slug: "url-encoder", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>' },
+  { name: "Password Generator", slug: "password-generator", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>' }
+];
+const howToSteps = ["Enter text or a URL.", "Adjust the size if needed.", "Click Generate, then Download to save the QR code."];
+---
+<ToolLayout title="QR Code Generator — Free Client-Side Tool" description="Generate custom QR codes for URLs, text, and data. Fast, secure, and 100% offline. No tracking or limits." toolSlug="qr-generator" keywords="qr code generator, free qr creator, local qr generator, offline qr tool" faqs={faqs} relatedTools={relatedTools} howToSteps={howToSteps}>
+  <div class="flex flex-col gap-6">
+    <div id="error-msg" role="alert" aria-live="polite" style="display:none;color:#f87171;background:#1a0505;border:1px solid #f8717144;padding:10px 14px;border-radius:6px;font-size:13px;margin-top:8px"></div>
+    <div class="flex flex-wrap items-center gap-3 pb-4 border-b border-border">
+      <Button id="btn-example"  variant="ghost" size="md" class="tool-btn gap-2" aria-label="Load example data">
+        Try an example
+      </Button>
+      <Button id="btn-generate"  variant="primary" size="md" class="tool-btn gap-2" aria-label="Generate Output">Generate QR </Button>
+      <Button id="btn-download"  variant="ghost" size="md" class="tool-btn gap-2" aria-label="Download File">Download PNG</Button>
+      <Button id="btn-clear"  variant="danger" size="md" class="tool-btn gap-2" aria-label="Clear all input">Clear </Button>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="flex flex-col gap-4">
+        <label for="qr-input" class="text-sm font-medium font-mono text-primary/80 tracking-wide uppercase">Text or URL</label>
+        <textarea id="qr-input" class="w-full h-32 bg-[#0d0d0d] border border-[#1e1e1e] rounded-lg p-4 font-mono text-sm text-textprimary focus:border-primary outline-none resize-y" placeholder="https://devxtools.com"></textarea>
+        <label class="text-xs font-mono text-textmuted">Size: <span id="size-label">256</span>px</label>
+        <input id="qr-size" type="range" min="128" max="512" value="256" step="32" class="w-full accent-primary" />
+        <label class="text-xs font-mono text-textmuted flex items-center gap-2">
+          <input id="qr-dark" type="checkbox" class="accent-primary" /> Dark mode QR (white on black)
+        </label>
+      </div>
+      <div class="flex flex-col items-center justify-center">
+        <div id="qr-placeholder" class="w-64 h-64 bg-surface border border-dashed border-border rounded-xl flex items-center justify-center text-textmuted text-sm font-mono">
+          QR code will appear here
+        </div>
+        <canvas id="qr-canvas" class="hidden rounded-xl border border-border" width="256" height="256"></canvas>
+      </div>
+    </div>
+  </div>
+</ToolLayout>
+<script>
+  function initTool() {
+    function showError(msg) {
+      var el = document.getElementById('error-msg');
+      if (el) { el.textContent = msg; el.style.display = 'block'; }
+    }
+
+    const inputEl = document.getElementById('qr-input') as HTMLTextAreaElement;
+    const canvas = document.getElementById('qr-canvas') as HTMLCanvasElement;
+    const placeholder = document.getElementById('qr-placeholder');
+    const sizeSlider = document.getElementById('qr-size') as HTMLInputElement;
+    const sizeLabel = document.getElementById('size-label');
+    const darkCheckbox = document.getElementById('qr-dark') as HTMLInputElement;
+    const btnGenerate = document.getElementById('btn-generate');
+    const btnDownload = document.getElementById('btn-download');
+    const btnClear = document.getElementById('btn-clear');
+    if (!inputEl || !canvas) return;
+    const ctx = canvas.getContext('2d')!;
+
+    sizeSlider?.addEventListener('input', () => { if (sizeLabel) sizeLabel.textContent = sizeSlider.value; });
+
+    function loadQRCode(callback) {
+      // @ts-ignore
+      if (window.QRCode) { callback(); return; }
+      var script = document.createElement('script');
+      script.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
+      script.onload = callback;
+      document.head.appendChild(script);
+    }
+
+    function generateQR(text: string, size: number, darkMode: boolean) {
+      loadQRCode(() => {
+        const fg = darkMode ? '#ffffff' : '#000000';
+        const bg = darkMode ? '#0a0a0a' : '#ffffff';
+        
+        // Create a temporary container for qrcode.js
+        const tempDiv = document.createElement('div');
+        
+        // @ts-ignore
+        new window.QRCode(tempDiv, {
+          text: text,
+          width: size,
+          height: size,
+          colorDark: fg,
+          colorLight: bg,
+          correctLevel: 1 // QRCode.CorrectLevel.M
+        });
+
+        // The library creates a canvas inside the div
+        setTimeout(() => {
+          const generatedCanvas = tempDiv.querySelector('canvas');
+          if (generatedCanvas) {
+            canvas.width = size;
+            canvas.height = size;
+            ctx.clearRect(0, 0, size, size);
+            ctx.drawImage(generatedCanvas, 0, 0);
+            
+            canvas.classList.remove('hidden');
+            placeholder?.classList.add('hidden');
+          } else {
+            showError("Failed to generate QR code canvas.");
+          }
+        }, 50);
+      });
+    }
+
+    function validateInput(input: string, maxLength: number, label: string) {
+      if (!input || input.trim() === '') {
+        showError('Please enter some ' + label + ' first.');
+        return false;
+      }
+      if (input.length > maxLength) {
+        showError('Input too large. Maximum ' + (maxLength/1000) + 'KB allowed.');
+        return false;
+      }
+      return true;
+    }
+
+    btnGenerate?.addEventListener('click', () => {
+      const text = inputEl.value;
+      if (!validateInput(text, 2000, 'text or URL')) return;
+      const textTrimmed = text.trim();
+      const size = parseInt(sizeSlider.value) || 256;
+      const darkMode = darkCheckbox?.checked || false;
+      generateQR(textTrimmed, size, darkMode);
+    });
+
+    btnDownload?.addEventListener('click', () => {
+      const link = document.createElement('a');
+      link.download = 'qrcode.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    });
+
+    btnClear?.addEventListener('click', () => {
+      inputEl.value = '';
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      canvas.classList.add('hidden');
+      placeholder?.classList.remove('hidden');
+    });
+  
+    const lsKey = 'devx_qr-generator';
+    const mainInput = document.querySelector('textarea') || document.querySelector('input[type="text"]') || document.querySelector('input[type="number"]');
+    if (mainInput) {
+      const saved = localStorage.getItem(lsKey);
+      if (saved) {
+        mainInput.value = saved;
+        mainInput.dispatchEvent(new Event('input'));
+      }
+      mainInput.addEventListener('input', () => {
+        localStorage.setItem(lsKey, mainInput.value);
+        const errEl = document.getElementById('error-msg');
+        if(errEl) errEl.style.display = 'none';
+      });
+    }
+    }
+  document.addEventListener('DOMContentLoaded', initTool);
+  document.addEventListener('astro:page-load', initTool);
+</script>

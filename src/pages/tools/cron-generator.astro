@@ -1,0 +1,295 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import Button from '../../components/ui/Button.astro';
+import Card from '../../components/ui/Card.astro';
+import Divider from '../../components/ui/Divider.astro';
+import CopyButton from '../../components/CopyButton.astro';
+
+const faqs = [
+  { q: "What is a Cron expression?", a: "A cron expression is a string consisting of five or six fields separated by white space that represents a set of times, normally as a schedule to execute routines in Unix-like operating systems." },
+  { q: "What does the asterisk (*) mean in Cron?", a: "The asterisk (*) is a wildcard character that means 'every'. For example, an asterisk in the minute field means 'every minute'." },
+  { q: "How do I run a cron job every 5 minutes?", a: "To run a job every 5 minutes, use the slash syntax in the minute field: '*/5 * * * *'. This tells the system to run on any minute that is divisible by 5." },
+  { q: "What is the standard cron job syntax?", a: "The standard syntax has 5 fields: Minute (0-59), Hour (0-23), Day of Month (1-31), Month (1-12), and Day of Week (0-6, where 0 is Sunday)." },
+  { q: "Do Cron schedules account for timezones?", a: "By default, cron jobs run based on the server's local system time. However, many modern cron runners (like GitHub Actions or Vercel) default to UTC time." }
+];
+
+const relatedTools = [
+  { name: "Timestamp Converter", slug: "timestamp-converter", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>' },
+  { name: "Regex Tester", slug: "regex-tester", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>' },
+  { name: "Hash Generator", slug: "hash-generator", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>' }
+];
+
+const howToSteps = [
+  "Use the input fields to specify the exact Minute, Hour, Day, Month, and Weekday for your schedule.",
+  "Alternatively, click one of the quick preset buttons for common schedules like 'Daily at midnight'.",
+  "The tool will automatically generate the Cron expression and translate it into a human-readable sentence so you can verify it's correct."
+];
+---
+
+<ToolLayout
+  title="Cron Expression Generator — Visual Cron Job Builder"
+  description="Build cron expressions visually. See human-readable translation and next run times. Supports all standard cron formats."
+  toolSlug="cron-generator"
+  keywords="cron generator, cron expression builder, cron job scheduler, cron syntax, cron every 5 minutes"
+  faqs={faqs}
+  relatedTools={relatedTools}
+  howToSteps={howToSteps}
+>
+  <!-- Load cronstrue for human readable translation -->
+  <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/cronstrue/2.41.0/cronstrue.min.js"></script>
+
+  <div class="flex flex-col gap-8">
+    
+    <!-- Presets -->
+    <div class="flex flex-col sm:flex-row sm:flex-wrap gap-3">
+      <button class="preset-btn w-full sm:w-auto tool-btn px-4 py-2 bg-surface border border-border hover:border-primary hover:text-primary rounded-lg font-medium text-sm transition-colors flex justify-center items-center" data-cron="* * * * *">Every minute</button>
+      <button class="preset-btn w-full sm:w-auto tool-btn px-4 py-2 bg-surface border border-border hover:border-primary hover:text-primary rounded-lg font-medium text-sm transition-colors flex justify-center items-center" data-cron="0 * * * *">Every hour</button>
+      <button class="preset-btn w-full sm:w-auto tool-btn px-4 py-2 bg-surface border border-border hover:border-primary hover:text-primary rounded-lg font-medium text-sm transition-colors flex justify-center items-center" data-cron="0 0 * * *">Daily at midnight</button>
+      <button class="preset-btn w-full sm:w-auto tool-btn px-4 py-2 bg-surface border border-border hover:border-primary hover:text-primary rounded-lg font-medium text-sm transition-colors flex justify-center items-center" data-cron="0 0 * * 1">Weekly (Monday)</button>
+      <button class="preset-btn w-full sm:w-auto tool-btn px-4 py-2 bg-surface border border-border hover:border-primary hover:text-primary rounded-lg font-medium text-sm transition-colors flex justify-center items-center" data-cron="0 0 1 * *">Monthly (1st)</button>
+    </div>
+
+    <!-- Live Output Box -->
+    <div class="bg-[#0a0a0a] border-2 border-primary/30 rounded-xl p-6 pb-16 sm:pb-6 text-center relative overflow-hidden group">
+      <div class="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-primary/5 pointer-events-none"></div>
+      
+      <div class="flex flex-col items-center justify-center relative z-10">
+        <div class="flex items-center gap-4 mb-4 w-full">
+          <input type="text" id="cron-output" value="* * * * *" class="bg-transparent text-4xl sm:text-6xl font-black font-mono text-textprimary text-center outline-none w-full" readonly />
+        </div>
+        <p id="cron-human" class="text-primary font-medium text-lg sm:text-xl">Every minute</p>
+      </div>
+
+      <div class="absolute bottom-4 left-4 right-4 sm:left-auto z-20">
+        <CopyButton targetId="cron-output" />
+      </div>
+    </div>
+
+    <!-- Inputs -->
+    <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+      <div class="flex flex-col">
+        <label class="text-xs font-mono text-textmuted uppercase tracking-wider mb-2">Minute (0-59)</label>
+        <input type="text" id="input-minute" value="*" class="cron-input w-full bg-[#0d0d0d] border border-[#1e1e1e] rounded-lg p-3 text-textprimary font-mono text-center focus:border-primary outline-none" />
+      </div>
+      <div class="flex flex-col">
+        <label class="text-xs font-mono text-textmuted uppercase tracking-wider mb-2">Hour (0-23)</label>
+        <input type="text" id="input-hour" value="*" class="cron-input w-full bg-[#0d0d0d] border border-[#1e1e1e] rounded-lg p-3 text-textprimary font-mono text-center focus:border-primary outline-none" />
+      </div>
+      <div class="flex flex-col">
+        <label class="text-xs font-mono text-textmuted uppercase tracking-wider mb-2">Day (1-31)</label>
+        <input type="text" id="input-day" value="*" class="cron-input w-full bg-[#0d0d0d] border border-[#1e1e1e] rounded-lg p-3 text-textprimary font-mono text-center focus:border-primary outline-none" />
+      </div>
+      <div class="flex flex-col">
+        <label class="text-xs font-mono text-textmuted uppercase tracking-wider mb-2">Month (1-12)</label>
+        <input type="text" id="input-month" value="*" class="cron-input w-full bg-[#0d0d0d] border border-[#1e1e1e] rounded-lg p-3 text-textprimary font-mono text-center focus:border-primary outline-none" />
+      </div>
+      <div class="flex flex-col">
+        <label class="text-xs font-mono text-textmuted uppercase tracking-wider mb-2">Weekday (0-6)</label>
+        <input type="text" id="input-weekday" value="*" class="cron-input w-full bg-[#0d0d0d] border border-[#1e1e1e] rounded-lg p-3 text-textprimary font-mono text-center focus:border-primary outline-none" />
+      </div>
+    </div>
+
+    <!-- Next Runs -->
+    <div class="bg-surface border border-border rounded-xl p-6">
+      <h3 class="text-lg font-bold mb-4 text-textprimary border-b border-border pb-2">
+      <Button id="btn-example"  variant="ghost" size="md" class="tool-btn gap-2" aria-label="Load example data">
+        Try an example
+      </Button>Next 5 Scheduled Runs</h3>
+      <ul id="next-runs" class="space-y-3 font-mono text-sm text-textmuted">
+        <!-- JS injected -->
+      </ul>
+    </div>
+
+  </div>
+</ToolLayout>
+
+<script>
+  const outputEl = document.getElementById('cron-output');
+  const humanEl = document.getElementById('cron-human');
+  const nextRunsEl = document.getElementById('next-runs');
+
+  const inputs = {
+    minute: document.getElementById('input-minute'),
+    hour: document.getElementById('input-hour'),
+    day: document.getElementById('input-day'),
+    month: document.getElementById('input-month'),
+    weekday: document.getElementById('input-weekday'),
+  };
+
+  const presetBtns = document.querySelectorAll('.preset-btn');
+
+  // Simple brute-force cron matcher to find next 5 dates
+  // (Works well enough for standard crons on the client side without large dependencies)
+  function matchField(val: number, expr: string): boolean {
+    if (expr === '*' || expr === '?') return true;
+    
+    // Handle step values (*/5)
+    if (expr.includes('/')) {
+      const parts = expr.split('/');
+      const step = parseInt(parts[1], 10);
+      if (parts[0] === '*') return val % step === 0;
+      return val >= parseInt(parts[0], 10) && val % step === 0;
+    }
+    
+    // Handle ranges (1-5)
+    if (expr.includes('-')) {
+      const parts = expr.split('-');
+      return val >= parseInt(parts[0], 10) && val <= parseInt(parts[1], 10);
+    }
+    
+    // Handle lists (1,3,5)
+    if (expr.includes(',')) {
+      const parts = expr.split(',');
+      return parts.some(p => parseInt(p, 10) === val);
+    }
+    
+    // Exact match
+    return val === parseInt(expr, 10);
+  }
+
+  function getNextDates(cronStr: string, count: number = 5) {
+    const parts = cronStr.trim().split(/\s+/);
+    if (parts.length < 5) return [];
+
+    const minExpr = parts[0];
+    const hourExpr = parts[1];
+    const dayExpr = parts[2];
+    const monthExpr = parts[3];
+    const weekExpr = parts[4];
+
+    const results = [];
+    let current = new Date();
+    current.setSeconds(0, 0); // Start at top of minute
+    current.setMinutes(current.getMinutes() + 1); // Start checking from next minute
+
+    // Prevent infinite loop for impossible crons
+    let iterations = 0;
+    const MAX_ITERATIONS = 500000; // ~1 year of minutes
+
+    while (results.length < count && iterations < MAX_ITERATIONS) {
+      iterations++;
+      
+      const m = current.getMonth() + 1; // 1-12
+      const d = current.getDate(); // 1-31
+      const w = current.getDay(); // 0-6 (Sun-Sat)
+      const hr = current.getHours(); // 0-23
+      const min = current.getMinutes(); // 0-59
+
+      const monthMatch = matchField(m, monthExpr);
+      if (!monthMatch) {
+        // Fast forward to next month
+        current.setMonth(current.getMonth() + 1, 1);
+        current.setHours(0, 0, 0, 0);
+        continue;
+      }
+
+      const dayMatch = matchField(d, dayExpr);
+      const weekMatch = matchField(w, weekExpr);
+      
+      // Cron logic: if both Day and Week are specified, it's an OR condition in standard cron,
+      // but if one is *, we just match the other.
+      let dateMatch = false;
+      if (dayExpr !== '*' && weekExpr !== '*') {
+        dateMatch = dayMatch || weekMatch;
+      } else {
+        dateMatch = dayMatch && weekMatch;
+      }
+
+      if (!dateMatch) {
+        // Fast forward to next day
+        current.setDate(current.getDate() + 1);
+        current.setHours(0, 0, 0, 0);
+        continue;
+      }
+
+      const hourMatch = matchField(hr, hourExpr);
+      if (!hourMatch) {
+        // Fast forward to next hour
+        current.setHours(current.getHours() + 1, 0, 0, 0);
+        continue;
+      }
+
+      const minMatch = matchField(min, minExpr);
+      if (minMatch) {
+        results.push(new Date(current));
+      }
+      
+      current.setMinutes(current.getMinutes() + 1);
+    }
+
+    return results;
+  }
+
+  function updateUiFromInput() {
+    const expr = `${inputs.minute.value} ${inputs.hour.value} ${inputs.day.value} ${inputs.month.value} ${inputs.weekday.value}`;
+    outputEl.value = expr;
+    
+    try {
+      // @ts-ignore
+      const translation = cronstrue.toString(expr, { throwExceptionOnParseError: true });
+      if(humanEl) humanEl.textContent = translation;
+      if(humanEl) humanEl.classList.remove('text-red-500');
+      if(humanEl) humanEl.classList.add('text-primary');
+
+      // Calculate next runs
+      const nextDates = getNextDates(expr);
+      if (nextRunsEl) {
+        if (nextDates.length === 0) {
+           nextRunsEl.innerHTML = '<li class="text-red-400">Schedule will never execute or calculation limit reached.</li>';
+        } else {
+           nextRunsEl.innerHTML = nextDates.map(d => `
+            <li class="flex items-center gap-3">
+              <svg class="w-4 h-4 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              ${d.toLocaleString()}
+            </li>
+          `).join('');
+        }
+      }
+
+    } catch (e) {
+      if(humanEl) humanEl.textContent = "Invalid Cron Expression";
+      if(humanEl) humanEl.classList.add('text-red-500');
+      if(humanEl) humanEl.classList.remove('text-primary');
+      if(nextRunsEl) nextRunsEl.innerHTML = '<li>--</li>';
+    }
+  }
+
+  function applyPreset(expr: string) {
+    const parts = expr.split(' ');
+    inputs.minute.value = parts[0];
+    inputs.hour.value = parts[1];
+    inputs.day.value = parts[2];
+    inputs.month.value = parts[3];
+    inputs.weekday.value = parts[4];
+    updateUiFromInput();
+  }
+
+  // Event Listeners
+  Object.values(inputs).forEach(input => {
+    input.addEventListener('input', updateUiFromInput);
+  });
+
+  presetBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const expr = e.currentTarget.dataset.cron;
+      if (expr) applyPreset(expr);
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    // Cmd/Ctrl + Shift + C => Copy Output
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'c') {
+      e.preventDefault();
+      const copyBtn = document.querySelector('.copy-button');
+      if (copyBtn) copyBtn.click();
+    }
+    // Cmd/Ctrl + Shift + X => Clear
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'x') {
+      e.preventDefault();
+      applyPreset('* * * * *');
+    }
+  });
+
+  // Initial load
+  updateUiFromInput();
+</script>

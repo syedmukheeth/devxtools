@@ -1,0 +1,200 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import Button from '../../components/ui/Button.astro';
+import Card from '../../components/ui/Card.astro';
+import Divider from '../../components/ui/Divider.astro';
+import CopyButton from '../../components/CopyButton.astro';
+
+const faqs = [
+  { q: "What is the Timestamp Converter?", a: "Convert Unix timestamps (seconds/milliseconds) to human-readable dates and vice versa. Supports multiple formats." },
+  { q: "Is this tool safe and private?", a: "Yes. All conversion happens locally in your browser." },
+  { q: "What timestamp formats are supported?", a: "Unix seconds, Unix milliseconds, ISO 8601, and human-readable local/UTC formats." },
+  { q: "Does it work offline?", a: "Yes, once loaded." },
+  { q: "How much does it cost?", a: "Completely free with no limits." }
+];
+
+const relatedTools = [
+  { name: "Cron Generator", slug: "cron-generator", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>' },
+  { name: "JSON Formatter", slug: "json-formatter", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>' },
+  { name: "Number Base Converter", slug: "number-base", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>' }
+];
+
+const howToSteps = [
+  "Enter a Unix timestamp or click 'Now' to use the current time.",
+  "View the converted date in multiple formats.",
+  "Or enter a date to convert to a Unix timestamp."
+];
+---
+
+<ToolLayout
+  title="Unix Timestamp Converter — Epoch to Date"
+  description="Convert Unix timestamps to human-readable dates and vice versa. Supports seconds and milliseconds. Local timezone formatting."
+  toolSlug="timestamp-converter"
+  keywords="timestamp converter, unix timestamp, epoch to date, date to epoch, epoch converter"
+  faqs={faqs}
+  relatedTools={relatedTools}
+  howToSteps={howToSteps}
+>
+  <div class="flex flex-col gap-6">
+    <div id="error-msg" role="alert" aria-live="polite" style="display:none;color:#f87171;background:#1a0505;border:1px solid #f8717144;padding:10px 14px;border-radius:6px;font-size:13px;margin-top:8px"></div>
+    <div class="flex flex-col sm:flex-row flex-wrap items-center gap-3 pb-4 border-b border-border">
+      <Button id="btn-example"  variant="ghost" size="md" class="tool-btn gap-2" aria-label="Load example data">
+        Try an example
+      </Button>
+      <button id="btn-now" class="tool-btn w-full sm:w-auto px-6 min-h-[48px] bg-primary/10 text-primary border border-primary/20 hover:bg-primary/20 rounded-lg font-bold text-sm transition-colors">Now</button>
+      <Button id="btn-clear"  variant="danger" size="md" class="tool-btn gap-2" aria-label="Clear all input">Clear </Button>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- Unix Timestamp Input -->
+      <div class="flex flex-col gap-4">
+        <label for="ts-input" class="text-sm font-medium font-mono text-primary/80 tracking-wide uppercase">Unix Timestamp</label>
+        <input id="ts-input" type="text" class="w-full bg-[#0d0d0d] border border-[#1e1e1e] rounded-lg p-4 font-mono text-lg text-textprimary focus:border-primary outline-none transition-all" placeholder="e.g. 1717142400" />
+
+        <label for="date-input" class="text-sm font-medium font-mono text-secondary/80 tracking-wide uppercase mt-4">Or Enter a Date</label>
+        <input id="date-input" type="datetime-local" class="w-full bg-[#0d0d0d] border border-[#1e1e1e] rounded-lg p-4 font-mono text-textprimary focus:border-secondary outline-none transition-all" />
+      </div>
+
+      <!-- Results -->
+      <div class="flex flex-col gap-3">
+        <h3 class="text-sm font-medium font-mono text-secondary/80 tracking-wide uppercase">Results</h3>
+        <div class="space-y-3">
+          <div class="bg-surface border border-border rounded-lg p-4">
+            <div class="text-[10px] font-mono text-textmuted uppercase tracking-wider mb-1">Unix (seconds)</div>
+            <div id="out-unix" class="font-mono text-lg text-textprimary select-all">—</div>
+          </div>
+          <div class="bg-surface border border-border rounded-lg p-4">
+            <div class="text-[10px] font-mono text-textmuted uppercase tracking-wider mb-1">Unix (milliseconds)</div>
+            <div id="out-ms" class="font-mono text-lg text-textprimary select-all">—</div>
+          </div>
+          <div class="bg-surface border border-border rounded-lg p-4">
+            <div class="text-[10px] font-mono text-textmuted uppercase tracking-wider mb-1">ISO 8601</div>
+            <div id="out-iso" class="font-mono text-textprimary select-all">—</div>
+          </div>
+          <div class="bg-surface border border-border rounded-lg p-4">
+            <div class="text-[10px] font-mono text-textmuted uppercase tracking-wider mb-1">Local Date</div>
+            <div id="out-local" class="font-mono text-textprimary select-all">—</div>
+          </div>
+          <div class="bg-surface border border-border rounded-lg p-4">
+            <div class="text-[10px] font-mono text-textmuted uppercase tracking-wider mb-1">UTC Date</div>
+            <div id="out-utc" class="font-mono text-textprimary select-all">—</div>
+          </div>
+          <div class="bg-surface border border-border rounded-lg p-4">
+            <div class="text-[10px] font-mono text-textmuted uppercase tracking-wider mb-1">Relative</div>
+            <div id="out-relative" class="font-mono text-textprimary select-all">—</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ToolLayout>
+
+<script>
+  function initTool() {
+    function showError(msg) {
+      var el = document.getElementById('error-msg');
+      if (el) { el.textContent = msg; el.style.display = 'block'; }
+    }
+
+    const tsInput = document.getElementById('ts-input') as HTMLInputElement;
+    const dateInput = document.getElementById('date-input') as HTMLInputElement;
+    const btnNow = document.getElementById('btn-now');
+    const btnClear = document.getElementById('btn-clear');
+
+    if (!tsInput || !dateInput) return;
+
+    function displayDate(date: Date) {
+      const outUnix = document.getElementById('out-unix');
+      const outMs = document.getElementById('out-ms');
+      const outIso = document.getElementById('out-iso');
+      const outLocal = document.getElementById('out-local');
+      const outUtc = document.getElementById('out-utc');
+      const outRelative = document.getElementById('out-relative');
+
+      if (isNaN(date.getTime())) {
+        [outUnix, outMs, outIso, outLocal, outUtc, outRelative].forEach(el => { if (el) el.textContent = '❌ Invalid date'; });
+        return;
+      }
+
+      const unix = Math.floor(date.getTime() / 1000);
+      if (outUnix) outUnix.textContent = String(unix);
+      if (outMs) outMs.textContent = String(date.getTime());
+      if (outIso) outIso.textContent = date.toISOString();
+      if (outLocal) outLocal.textContent = date.toLocaleString();
+      if (outUtc) outUtc.textContent = date.toUTCString();
+      if (outRelative) outRelative.textContent = getRelativeTime(date);
+    }
+
+    function getRelativeTime(date: Date): string {
+      const now = Date.now();
+      const diff = now - date.getTime();
+      const abs = Math.abs(diff);
+      const suffix = diff > 0 ? 'ago' : 'from now';
+
+      if (abs < 60000) return `${Math.floor(abs / 1000)} seconds ${suffix}`;
+      if (abs < 3600000) return `${Math.floor(abs / 60000)} minutes ${suffix}`;
+      if (abs < 86400000) return `${Math.floor(abs / 3600000)} hours ${suffix}`;
+      if (abs < 2592000000) return `${Math.floor(abs / 86400000)} days ${suffix}`;
+      if (abs < 31536000000) return `${Math.floor(abs / 2592000000)} months ${suffix}`;
+      return `${Math.floor(abs / 31536000000)} years ${suffix}`;
+    }
+
+    tsInput.addEventListener('input', () => {
+      const val = tsInput.value.trim();
+      if (!val) return;
+      const num = Number(val);
+      if (isNaN(num)) return;
+      // Auto-detect seconds vs milliseconds
+      const ms = val.length >= 13 ? num : num * 1000;
+      const date = new Date(ms);
+      displayDate(date);
+      // Sync date input
+      const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+      dateInput.value = local.toISOString().slice(0, 16);
+    });
+
+    dateInput.addEventListener('input', () => {
+      const date = new Date(dateInput.value);
+      displayDate(date);
+      tsInput.value = String(Math.floor(date.getTime() / 1000));
+    });
+
+    btnNow?.addEventListener('click', () => {
+      const now = new Date();
+      tsInput.value = String(Math.floor(now.getTime() / 1000));
+      const local = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
+      dateInput.value = local.toISOString().slice(0, 16);
+      displayDate(now);
+    });
+
+    btnClear?.addEventListener('click', () => {
+      tsInput.value = '';
+      dateInput.value = '';
+      ['out-unix', 'out-ms', 'out-iso', 'out-local', 'out-utc', 'out-relative'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = '—';
+      });
+    });
+
+    // Auto-load current time on first visit
+    btnNow?.click();
+  
+    const lsKey = 'devx_timestamp-converter';
+    const mainInput = document.querySelector('textarea') || document.querySelector('input[type="text"]') || document.querySelector('input[type="number"]');
+    if (mainInput) {
+      const saved = localStorage.getItem(lsKey);
+      if (saved) {
+        mainInput.value = saved;
+        mainInput.dispatchEvent(new Event('input'));
+      }
+      mainInput.addEventListener('input', () => {
+        localStorage.setItem(lsKey, mainInput.value);
+        const errEl = document.getElementById('error-msg');
+        if(errEl) errEl.style.display = 'none';
+      });
+    }
+    }
+
+  document.addEventListener('DOMContentLoaded', initTool);
+  document.addEventListener('astro:page-load', initTool);
+</script>

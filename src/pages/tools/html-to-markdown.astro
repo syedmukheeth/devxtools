@@ -1,0 +1,242 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import Button from '../../components/ui/Button.astro';
+import Card from '../../components/ui/Card.astro';
+import Divider from '../../components/ui/Divider.astro';
+import CopyButton from '../../components/CopyButton.astro';
+
+const faqs = [
+  { q: "What is HTML to Markdown?", a: "This tool converts HTML markup into clean Markdown syntax. Paste any HTML and get readable Markdown output instantly." },
+  { q: "Is this tool safe and private?", a: "Yes. All conversion happens locally in your browser. No data is sent to any server." },
+  { q: "What HTML elements are supported?", a: "Headings, paragraphs, links, images, bold/italic, lists, tables, code blocks, blockquotes, and more." },
+  { q: "Does it work offline?", a: "Yes. Once loaded, scripts are cached and it works without internet." },
+  { q: "How much does it cost?", a: "Completely free with no sign-ups or limits." }
+];
+
+const relatedTools = [
+  { name: "Markdown to HTML", slug: "markdown-to-html", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>' },
+  { name: "HTML Entity Encoder", slug: "html-entity-encoder", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>' },
+  { name: "JSON Formatter", slug: "json-formatter", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>' }
+];
+
+const howToSteps = [
+  "Paste your HTML code into the input field.",
+  "The Markdown output updates in real-time as you type.",
+  "Copy the Markdown to your clipboard using the copy button."
+];
+---
+
+<ToolLayout
+  title="HTML to Markdown Converter — Free Online Tool"
+  description="Convert raw HTML into clean Markdown instantly. Secure, client-side processing. Free developer utility."
+  toolSlug="html-to-markdown"
+  keywords="html to markdown, html to md converter, convert html to markdown, online html converter"
+  faqs={faqs}
+  relatedTools={relatedTools}
+  howToSteps={howToSteps}
+>
+  <div class="flex flex-col gap-6">
+    <div id="error-msg" role="alert" aria-live="polite" style="display:none;color:#f87171;background:#1a0505;border:1px solid #f8717144;padding:10px 14px;border-radius:6px;font-size:13px;margin-top:8px"></div>
+    <div class="flex flex-col sm:flex-row flex-wrap items-center gap-3 pb-4 border-b border-border">
+      <Button id="btn-convert"  variant="primary" size="md" class="tool-btn gap-2" aria-label="Convert Input">
+        Convert <kbd class="hidden sm:inline-block font-mono text-[10px] bg-primary/20 px-1.5 py-0.5 rounded text-primary">Ctrl+Enter</kbd>
+       </Button>
+      <Button id="btn-clear"  variant="danger" size="md" class="tool-btn gap-2" aria-label="Clear all input">
+        Clear
+       </Button>
+      <Button id="btn-example"  variant="ghost" size="md" class="tool-btn gap-2" aria-label="Load example data">
+        Try Example
+      </Button>
+    </div>
+
+    <div id="error-banner" class="hidden bg-red-500/10 border border-red-500/50 text-red-400 p-4 rounded-lg font-mono text-sm break-all"></div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="flex flex-col h-full">
+        <label for="input-area" class="mb-2 text-sm font-medium font-mono text-primary/80 tracking-wide uppercase">HTML Input</label>
+        <textarea id="input-area" class="w-full h-80 md:h-[450px] bg-[#0d0d0d] border border-[#1e1e1e] rounded-lg p-4 font-mono text-sm text-textprimary focus:border-primary focus:ring-1 focus:ring-primary/50 outline-none transition-all resize-y" placeholder="<h1 aria-label='Tool Input'>Paste HTML here...</h1>"></textarea>
+      </div>
+      <div class="flex flex-col h-full relative">
+        <label class="mb-2 text-sm font-medium font-mono text-secondary/80 tracking-wide uppercase">Markdown Output</label>
+        <div class="relative w-full h-80 md:h-[450px] bg-[#0a0a0a] border border-[#1e1e1e] rounded-lg overflow-hidden">
+          <textarea id="output-area" class="absolute inset-0 w-full h-full bg-transparent p-4 font-mono text-sm text-textprimary outline-none resize-none z-10" placeholder="Markdown output will appear here..." readonly aria-label="Tool Output" aria-live="polite"></textarea>
+          <div class="absolute bottom-4 left-4 right-4 sm:left-auto z-40">
+            <CopyButton targetId="output-area" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.6/purify.min.js"></script>
+</ToolLayout>
+
+<script>
+  function initTool() {
+    function showError(msg) {
+      var el = document.getElementById('error-msg');
+      if (el) { el.textContent = msg; el.style.display = 'block'; }
+    }
+
+    const inputEl = document.getElementById('input-area') as HTMLTextAreaElement;
+    const outputEl = document.getElementById('output-area') as HTMLTextAreaElement;
+    const btnConvert = document.getElementById('btn-convert');
+    const btnClear = document.getElementById('btn-clear');
+    const btnExample = document.getElementById('btn-example');
+    const errorBanner = document.getElementById('error-banner');
+
+    if (!inputEl || !outputEl) return;
+
+    const STORAGE_KEY = 'devx_html_to_markdown';
+
+    function htmlToMarkdown(html: string): string {
+      // @ts-ignore
+      var clean = DOMPurify.sanitize(html, { 
+        ALLOWED_TAGS: ['p','b','i','em','strong','a','h1','h2','h3','h4','ul','ol','li','code','pre','blockquote','br','hr'],
+        ALLOWED_ATTR: ['href', 'class']
+      });
+      const doc = new DOMParser().parseFromString(clean, 'text/html');
+      return nodeToMd(doc.body).trim();
+    }
+
+    function nodeToMd(node: Node): string {
+      let result = '';
+      for (const child of Array.from(node.childNodes)) {
+        if (child.nodeType === Node.TEXT_NODE) {
+          result += child.textContent || '';
+        } else if (child.nodeType === Node.ELEMENT_NODE) {
+          const el = child as HTMLElement;
+          const tag = el.tagName.toLowerCase();
+          const inner = nodeToMd(el);
+
+          switch (tag) {
+            case 'h1': result += `\n# ${inner.trim()}\n\n`; break;
+            case 'h2': result += `\n## ${inner.trim()}\n\n`; break;
+            case 'h3': result += `\n### ${inner.trim()}\n\n`; break;
+            case 'h4': result += `\n#### ${inner.trim()}\n\n`; break;
+            case 'h5': result += `\n##### ${inner.trim()}\n\n`; break;
+            case 'h6': result += `\n###### ${inner.trim()}\n\n`; break;
+            case 'p': result += `\n${inner.trim()}\n\n`; break;
+            case 'br': result += `\n`; break;
+            case 'hr': result += `\n---\n\n`; break;
+            case 'strong': case 'b': result += `**${inner}**`; break;
+            case 'em': case 'i': result += `*${inner}*`; break;
+            case 'del': case 's': result += `~~${inner}~~`; break;
+            case 'code':
+              if (el.parentElement?.tagName.toLowerCase() === 'pre') {
+                result += inner;
+              } else {
+                result += `\`${inner}\``;
+              }
+              break;
+            case 'pre': {
+              const codeEl = el.querySelector('code');
+              const lang = codeEl?.className?.replace('language-', '') || '';
+              const code = codeEl ? codeEl.textContent : el.textContent;
+              result += `\n\`\`\`${lang}\n${code?.trim()}\n\`\`\`\n\n`;
+              break;
+            }
+            case 'a': {
+              const href = el.getAttribute('href') || '';
+              result += `[${inner}](${href})`;
+              break;
+            }
+            case 'img': {
+              const src = el.getAttribute('src') || '';
+              const alt = el.getAttribute('alt') || '';
+              result += `![${alt}](${src})`;
+              break;
+            }
+            case 'ul': case 'ol': result += `\n${inner}\n`; break;
+            case 'li': {
+              const parent = el.parentElement?.tagName.toLowerCase();
+              const prefix = parent === 'ol' ? `1. ` : `- `;
+              result += `${prefix}${inner.trim()}\n`;
+              break;
+            }
+            case 'blockquote': {
+              const lines = inner.trim().split('\n');
+              result += '\n' + lines.map((l: string) => `> ${l}`).join('\n') + '\n\n';
+              break;
+            }
+            case 'table': {
+              result += '\n' + tableToMd(el) + '\n';
+              break;
+            }
+            case 'thead': case 'tbody': case 'tr': case 'th': case 'td': case 'tfoot':
+              result += inner;
+              break;
+            case 'div': case 'section': case 'article': case 'main': case 'header': case 'footer': case 'nav': case 'span':
+              result += inner;
+              break;
+            default:
+              result += inner;
+          }
+        }
+      }
+      return result;
+    }
+
+    function tableToMd(table: HTMLElement): string {
+      const rows = Array.from(table.querySelectorAll('tr'));
+      if (rows.length === 0) return '';
+
+      const lines: string[] = [];
+      rows.forEach((row, i) => {
+        const cells = Array.from(row.querySelectorAll('th, td'));
+        const line = '| ' + cells.map(c => (c.textContent || '').trim()).join(' | ') + ' |';
+        lines.push(line);
+        if (i === 0) {
+          lines.push('| ' + cells.map(() => '---').join(' | ') + ' |');
+        }
+      });
+      return lines.join('\n');
+    }
+
+    function convert() {
+      const val = inputEl.value;
+      localStorage.setItem(STORAGE_KEY, val);
+      errorBanner?.classList.add('hidden');
+      if (!val.trim()) { outputEl.value = ''; return; }
+      try {
+        outputEl.value = htmlToMarkdown(val);
+      } catch (err: any) {
+        if (errorBanner) { errorBanner.textContent = `❌ Error: ${err.message}`; errorBanner.classList.remove('hidden'); }
+      }
+    }
+
+    btnConvert?.addEventListener('click', convert);
+    inputEl.addEventListener('input', convert);
+    btnClear?.addEventListener('click', () => { inputEl.value = ''; outputEl.value = ''; localStorage.removeItem(STORAGE_KEY); inputEl.focus(); });
+
+    btnExample?.addEventListener('click', () => {
+      inputEl.value = `<h1>Welcome to DevXTools</h1>\n<p>This is a <strong>powerful</strong> set of <em>developer tools</em>.</p>\n<h2>Features</h2>\n<ul>\n  <li>Fast conversion</li>\n  <li>Client-side only</li>\n  <li><a href="https://devxtools.com">Visit site</a></li>\n</ul>\n<h3>Code Example</h3>\n<pre><code class="language-js">console.log("Hello!");</code></pre>\n<blockquote>Built for developers, by developers.</blockquote>\n<table><tr><th>Tool</th><th>Status</th></tr><tr><td>MD→HTML</td><td>✅</td></tr></table>`;
+      convert();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); convert(); }
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'x') { e.preventDefault(); btnClear?.click(); }
+    });
+
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) { inputEl.value = saved; convert(); }
+  
+    const lsKey = 'devx_html-to-markdown';
+    const mainInput = document.querySelector('textarea') || document.querySelector('input[type="text"]') || document.querySelector('input[type="number"]');
+    if (mainInput) {
+      const saved = localStorage.getItem(lsKey);
+      if (saved) {
+        mainInput.value = saved;
+        mainInput.dispatchEvent(new Event('input'));
+      }
+      mainInput.addEventListener('input', () => {
+        localStorage.setItem(lsKey, mainInput.value);
+        const errEl = document.getElementById('error-msg');
+        if(errEl) errEl.style.display = 'none';
+      });
+    }
+    }
+
+  document.addEventListener('DOMContentLoaded', initTool);
+  document.addEventListener('astro:page-load', initTool);
+</script>

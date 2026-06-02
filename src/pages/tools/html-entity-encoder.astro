@@ -1,0 +1,103 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import Button from '../../components/ui/Button.astro';
+import Card from '../../components/ui/Card.astro';
+import Divider from '../../components/ui/Divider.astro';
+import CopyButton from '../../components/CopyButton.astro';
+const faqs = [
+  { q: "What is the HTML Entity Encoder?", a: "Escape special HTML characters into their entity equivalents (e.g. < → &lt;) or decode entities back to characters." },
+  { q: "Why encode HTML entities?", a: "To prevent XSS attacks and display HTML source code safely in web pages." },
+  { q: "Is this tool safe?", a: "Yes. All processing is local." },
+  { q: "Does it work offline?", a: "Yes." },
+  { q: "How much does it cost?", a: "Free." }
+];
+const relatedTools = [
+  { name: "URL Encoder", slug: "url-encoder", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>' },
+  { name: "Base64 Encoder", slug: "base64-encoder", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17l6-6-6-6"/><line x1="12" y1="19" x2="20" y2="19"/></svg>' },
+  { name: "HTML to Markdown", slug: "html-to-markdown", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>' }
+];
+const howToSteps = ["Paste text or HTML into the input.", "Click Encode or Decode.", "Copy the result."];
+---
+<ToolLayout title="HTML Entity Encoder — Escape HTML Characters" description="Encode and decode HTML entities safely. Prevent XSS attacks and display source code correctly in web pages." toolSlug="html-entity-encoder" keywords="html entity encoder, html escape, html unescape, html character encoder" faqs={faqs} relatedTools={relatedTools} howToSteps={howToSteps}>
+  <div class="flex flex-col gap-6">
+    <div id="error-msg" role="alert" aria-live="polite" style="display:none;color:#f87171;background:#1a0505;border:1px solid #f8717144;padding:10px 14px;border-radius:6px;font-size:13px;margin-top:8px"></div>
+    <div class="flex flex-col sm:flex-row flex-wrap items-center gap-3 pb-4 border-b border-border">
+      <Button id="btn-encode"  variant="primary" size="md" class="tool-btn gap-2">Encode</Button>
+      <Button id="btn-decode"  variant="primary" size="md" class="tool-btn gap-2">Decode</Button>
+      <Button id="btn-clear"  variant="danger" size="md" class="tool-btn gap-2" aria-label="Clear all input">Clear </Button>
+      <Button id="btn-example"  variant="ghost" size="md" class="tool-btn gap-2" aria-label="Load example data">Try Example</Button>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="flex flex-col h-full">
+        <label for="input-area" class="mb-2 text-sm font-medium font-mono text-primary/80 tracking-wide uppercase">Input</label>
+        <textarea id="input-area" class="w-full h-80 bg-[#0d0d0d] border border-[#1e1e1e] rounded-lg p-4 font-mono text-sm text-textprimary focus:border-primary outline-none resize-y" placeholder="<div aria-label='Tool Input'>Hello & World</div>"></textarea>
+      </div>
+      <div class="flex flex-col h-full relative">
+        <label class="mb-2 text-sm font-medium font-mono text-secondary/80 tracking-wide uppercase">Output</label>
+        <div class="relative w-full h-80 bg-[#0a0a0a] border border-[#1e1e1e] rounded-lg overflow-hidden">
+          <textarea id="output-area" class="absolute inset-0 w-full h-full bg-transparent p-4 font-mono text-sm text-textprimary outline-none resize-none" readonly aria-label="Tool Output" aria-live="polite"></textarea>
+          <div class="absolute bottom-4 right-4 z-40"><CopyButton targetId="output-area" /></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.6/purify.min.js"></script>
+</ToolLayout>
+<script>
+  function initTool() {
+    function showError(msg) {
+      var el = document.getElementById('error-msg');
+      if (el) { el.textContent = msg; el.style.display = 'block'; }
+    }
+
+    const inputEl = document.getElementById('input-area') as HTMLTextAreaElement;
+    const outputEl = document.getElementById('output-area') as HTMLTextAreaElement;
+    const btnEncode = document.getElementById('btn-encode');
+    const btnDecode = document.getElementById('btn-decode');
+    const btnClear = document.getElementById('btn-clear');
+    const btnExample = document.getElementById('btn-example');
+    if (!inputEl || !outputEl) return;
+
+    function encode() {
+      const val = inputEl.value;
+      outputEl.value = val.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    }
+    function decode() {
+      const val = inputEl.value;
+      const el = document.createElement('textarea');
+      // @ts-ignore
+      var clean = typeof DOMPurify !== 'undefined' ? DOMPurify.sanitize(val, { 
+        ALLOWED_TAGS: ['p','b','i','em','strong','a','h1','h2','h3','h4','ul','ol','li','code','pre','blockquote','br','hr'],
+        ALLOWED_ATTR: ['href', 'class']
+      }) : val;
+      el.innerHTML = clean;
+      outputEl.value = el.value;
+    }
+
+    btnEncode?.addEventListener('click', encode);
+    btnDecode?.addEventListener('click', decode);
+    btnClear?.addEventListener('click', () => { inputEl.value = ''; outputEl.value = ''; inputEl.focus(); });
+    btnExample?.addEventListener('click', () => { inputEl.value = '<div class="container">\n  <p>Hello & "World"</p>\n  <img src=\'image.png\' />\n</div>'; encode(); });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); encode(); }
+    });
+  
+    const lsKey = 'devx_html-entity-encoder';
+    const mainInput = document.querySelector('textarea') || document.querySelector('input[type="text"]') || document.querySelector('input[type="number"]');
+    if (mainInput) {
+      const saved = localStorage.getItem(lsKey);
+      if (saved) {
+        mainInput.value = saved;
+        mainInput.dispatchEvent(new Event('input'));
+      }
+      mainInput.addEventListener('input', () => {
+        localStorage.setItem(lsKey, mainInput.value);
+        const errEl = document.getElementById('error-msg');
+        if(errEl) errEl.style.display = 'none';
+      });
+    }
+    }
+  document.addEventListener('DOMContentLoaded', initTool);
+  document.addEventListener('astro:page-load', initTool);
+</script>

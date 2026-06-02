@@ -1,0 +1,22 @@
+---
+// Needs toolsData passed down or injected in a script tag
+---
+
+<section id="recent-tools-section" class="py-12 bg-background hidden">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="text-xl md:text-2xl font-bold flex items-center gap-2 text-textprimary">
+        <span class="text-primary font-mono text-lg">{`>`}</span> Recently Used
+      </h2>
+      <button id="clear-recent" class="text-xs text-textmuted hover:text-red-400 transition-colors">Clear History</button>
+    </div>
+    <div id="recent-tools-grid" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-4">
+      <!-- Injected by JS -->
+    </div>
+  </div>
+</section>
+
+<script>
+  // Script logic will be handled inside index.astro to share toolsData securely 
+  // or we can fetch it dynamically, but we'll stick to the existing approach of injecting toolsData in index.astro
+</script>

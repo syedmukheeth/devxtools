@@ -1,0 +1,31 @@
+---
+import { copyToClipboard } from '../utils/copy';
+---
+
+<script>
+  export let targetId = '';
+  export let fileName = 'download';
+  export let mimeType = 'text/plain';
+
+  function copy() {
+    const el = document.getElementById(targetId);
+    if (el) copyToClipboard(el.value || el.innerText);
+  }
+
+  function download() {
+    const el = document.getElementById(targetId);
+    const data = el ? (el.value || el.innerText) : '';
+    const blob = new Blob([data], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${fileName}.${mimeType.split('/')[1]}`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+</script>
+
+<div class="flex gap-2 mt-2">
+  <button on:click={copy} class="tool-btn bg-primary/10 text-primary border border-primary/20 hover:bg-primary/20 rounded-lg px-4 py-1">Copy</button>
+  <button on:click={download} class="tool-btn bg-secondary/10 text-secondary border border-secondary/20 hover:bg-secondary/20 rounded-lg px-4 py-1">Download</button>
+</div>

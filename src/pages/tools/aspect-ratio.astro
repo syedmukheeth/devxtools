@@ -1,0 +1,145 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import Button from '../../components/ui/Button.astro';
+import Card from '../../components/ui/Card.astro';
+import Divider from '../../components/ui/Divider.astro';
+const faqs = [
+  { q: "What is the Aspect Ratio Calculator?", a: "Calculate image and screen aspect ratios. Enter width and height to see the ratio, or lock a ratio and calculate the missing dimension." },
+  { q: "What common aspect ratios exist?", a: "16:9 (widescreen), 4:3 (standard), 1:1 (square), 21:9 (ultrawide), 9:16 (mobile portrait)." },
+  { q: "Is this tool safe?", a: "Yes. All calculations are local." },
+  { q: "Does it work offline?", a: "Yes." },
+  { q: "How much does it cost?", a: "Free." }
+];
+const relatedTools = [
+  { name: "CSS Unit Converter", slug: "css-unit-converter", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/></svg>' },
+  { name: "Color Contrast", slug: "color-contrast", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="2" x2="12" y2="22"/></svg>' },
+  { name: "Number Base Converter", slug: "number-base", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/></svg>' }
+];
+const howToSteps = ["Enter width and height.", "See the calculated aspect ratio.", "Or click a preset ratio and enter one dimension."];
+---
+<ToolLayout title="Aspect Ratio Calculator — Image Resizing Tool" description="Calculate aspect ratios for images and video instantly. Perfect for web design, photography, and video editing." toolSlug="aspect-ratio" keywords="aspect ratio calculator, image ratio calculator, aspect ratio converter, video ratio" faqs={faqs} relatedTools={relatedTools} howToSteps={howToSteps}>
+  <div class="flex flex-col gap-6">
+    <div id="error-msg" role="alert" aria-live="polite" style="display:none;color:#f87171;background:#1a0505;border:1px solid #f8717144;padding:10px 14px;border-radius:6px;font-size:13px;margin-top:8px"></div>
+    <div class="flex flex-col sm:flex-row flex-wrap items-center gap-3 pb-4 border-b border-border">
+      <Button id="btn-example"  variant="ghost" size="md" class="tool-btn gap-2" aria-label="Load example data">
+        Try an example
+      </Button>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="flex flex-col gap-4">
+        <label class="text-sm font-medium font-mono text-primary/80 tracking-wide uppercase">Dimensions</label>
+        <div class="flex gap-4 items-center">
+          <div class="flex-1">
+            <label class="text-xs text-textmuted block mb-1">Width</label>
+            <input id="ar-width" type="number" value="1920" class="w-full bg-[#0d0d0d] border border-[#1e1e1e] rounded-lg p-4 font-mono text-xl text-textprimary focus:border-primary outline-none" />
+          </div>
+          <span class="text-textmuted text-2xl font-bold mt-4">×</span>
+          <div class="flex-1">
+            <label class="text-xs text-textmuted block mb-1">Height</label>
+            <input id="ar-height" type="number" value="1080" class="w-full bg-[#0d0d0d] border border-[#1e1e1e] rounded-lg p-4 font-mono text-xl text-textprimary focus:border-primary outline-none" />
+          </div>
+        </div>
+        <div class="bg-surface border border-border rounded-lg p-6 text-center">
+          <div class="text-xs font-mono text-textmuted uppercase mb-2">Aspect Ratio</div>
+          <div id="ar-result" class="text-5xl font-black text-primary">16:9</div>
+          <div id="ar-decimal" class="text-sm font-mono text-textmuted mt-2">1.7778</div>
+        </div>
+        <h3 class="text-sm font-mono text-textmuted uppercase mt-2">Common Presets</h3>
+        <div class="flex flex-wrap gap-2">
+          <button data-r="16:9" class="preset-btn px-4 py-2 bg-surface border border-border hover:border-primary hover:text-primary rounded-lg font-mono text-sm transition-colors">16:9</button>
+          <button data-r="4:3" class="preset-btn px-4 py-2 bg-surface border border-border hover:border-primary hover:text-primary rounded-lg font-mono text-sm transition-colors">4:3</button>
+          <button data-r="1:1" class="preset-btn px-4 py-2 bg-surface border border-border hover:border-primary hover:text-primary rounded-lg font-mono text-sm transition-colors">1:1</button>
+          <button data-r="21:9" class="preset-btn px-4 py-2 bg-surface border border-border hover:border-primary hover:text-primary rounded-lg font-mono text-sm transition-colors">21:9</button>
+          <button data-r="9:16" class="preset-btn px-4 py-2 bg-surface border border-border hover:border-primary hover:text-primary rounded-lg font-mono text-sm transition-colors">9:16</button>
+          <button data-r="3:2" class="preset-btn px-4 py-2 bg-surface border border-border hover:border-primary hover:text-primary rounded-lg font-mono text-sm transition-colors">3:2</button>
+          <button data-r="5:4" class="preset-btn px-4 py-2 bg-surface border border-border hover:border-primary hover:text-primary rounded-lg font-mono text-sm transition-colors">5:4</button>
+        </div>
+      </div>
+      <div class="flex flex-col gap-4">
+        <label class="text-sm font-medium font-mono text-secondary/80 tracking-wide uppercase">Visual Preview</label>
+        <div class="bg-surface border border-border rounded-lg p-4 flex items-center justify-center min-h-[300px]">
+          <div id="ar-preview" class="bg-primary/20 border-2 border-primary rounded-lg transition-all" style="width:320px;height:180px;"></div>
+        </div>
+        <div id="ar-info" class="text-xs font-mono text-textmuted bg-surface border border-border rounded-lg p-3">
+          <div>Total Pixels: <span id="ar-pixels" class="text-textprimary">2,073,600</span></div>
+          <div>Megapixels: <span id="ar-mp" class="text-textprimary">2.07 MP</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ToolLayout>
+<script>
+  function initTool() {
+    function showError(msg) {
+      var el = document.getElementById('error-msg');
+      if (el) { el.textContent = msg; el.style.display = 'block'; }
+    }
+
+    const widthInput = document.getElementById('ar-width') as HTMLInputElement;
+    const heightInput = document.getElementById('ar-height') as HTMLInputElement;
+    const resultEl = document.getElementById('ar-result');
+    const decimalEl = document.getElementById('ar-decimal');
+    const previewEl = document.getElementById('ar-preview') as HTMLDivElement;
+    const pixelsEl = document.getElementById('ar-pixels');
+    const mpEl = document.getElementById('ar-mp');
+    if (!widthInput || !heightInput) return;
+
+    function gcd(a: number, b: number): number { return b === 0 ? a : gcd(b, a % b); }
+
+    function calculate() {
+      const w = parseInt(widthInput.value) || 0;
+      const h = parseInt(heightInput.value) || 0;
+      if (w <= 0 || h <= 0) return;
+
+      const g = gcd(w, h);
+      const rw = w / g;
+      const rh = h / g;
+
+      if (resultEl) resultEl.textContent = `${rw}:${rh}`;
+      if (decimalEl) decimalEl.textContent = (w / h).toFixed(4);
+
+      // Preview
+      const maxW = 320; const maxH = 300;
+      let pw, ph;
+      if (w / h > maxW / maxH) { pw = maxW; ph = Math.round(maxW * h / w); }
+      else { ph = maxH; pw = Math.round(maxH * w / h); }
+      if (previewEl) { previewEl.style.width = pw + 'px'; previewEl.style.height = ph + 'px'; }
+
+      const total = w * h;
+      if (pixelsEl) pixelsEl.textContent = total.toLocaleString();
+      if (mpEl) mpEl.textContent = (total / 1000000).toFixed(2) + ' MP';
+    }
+
+    widthInput.addEventListener('input', calculate);
+    heightInput.addEventListener('input', calculate);
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const ratio = (btn as HTMLElement).dataset.r!;
+        const [rw, rh] = ratio.split(':').map(Number);
+        const w = parseInt(widthInput.value) || 1920;
+        heightInput.value = String(Math.round(w * rh / rw));
+        calculate();
+      });
+    });
+
+    calculate();
+  
+    const lsKey = 'devx_aspect-ratio';
+    const mainInput = document.querySelector('textarea') || document.querySelector('input[type="text"]') || document.querySelector('input[type="number"]');
+    if (mainInput) {
+      const saved = localStorage.getItem(lsKey);
+      if (saved) {
+        mainInput.value = saved;
+        mainInput.dispatchEvent(new Event('input'));
+      }
+      mainInput.addEventListener('input', () => {
+        localStorage.setItem(lsKey, mainInput.value);
+        const errEl = document.getElementById('error-msg');
+        if(errEl) errEl.style.display = 'none';
+      });
+    }
+    }
+  document.addEventListener('DOMContentLoaded', initTool);
+  document.addEventListener('astro:page-load', initTool);
+</script>

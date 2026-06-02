@@ -75,7 +75,6 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://devxtool
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
-		<link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin />
 		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
 
 		<!-- Web App Manifest -->
@@ -93,10 +92,23 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://devxtool
 		<!-- Global UX Components -->
 		<SearchModal />
 		<ShortcutGuide />
-		<Toast />
-
-		<!-- Recently Used Tracker -->
+		<!-- Recently Used Tracker & Keyboard Shortcut OS Adjustments -->
 		<script>
+			// Dynamic OS detection for keyboard shortcuts (change ⌘ to Ctrl on Windows/Linux)
+			function updateKbdShortcuts() {
+				const isMac = navigator.platform.toUpperCase().indexOf('MAC') >= 0;
+				if (!isMac) {
+					document.querySelectorAll('kbd').forEach(kbd => {
+						if (kbd.textContent) {
+							kbd.textContent = kbd.textContent.replace(/⌘/g, 'Ctrl ');
+						}
+					});
+				}
+			}
+			document.addEventListener('DOMContentLoaded', updateKbdShortcuts);
+			// Also run immediately
+			updateKbdShortcuts();
+
 			const path = window.location.pathname;
 			if (path.startsWith('/tools/') && path !== '/tools' && path !== '/tools/') {
 				const slug = path.replace('/tools/', '').replace('/', '');

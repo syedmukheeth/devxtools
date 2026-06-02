@@ -1,0 +1,32 @@
+---
+import { createEventDispatcher } from 'astro/runtime';
+---
+
+<script>
+  const dispatch = createEventDispatcher();
+  let file = null;
+
+  function handleFiles(event) {
+    const files = event.target.files || event.dataTransfer.files;
+    if (files.length) {
+      file = files[0];
+      dispatch('fileselected', { file });
+    }
+  }
+
+  function preventDefaults(e) {
+    e.preventDefault();
+    e.stopPropagation();
+  }
+</script>
+
+<div class="border border-dashed border-textmuted rounded-lg p-6 text-center cursor-pointer bg-surface hover:bg-[#1a1a1a] transition-colors"
+     on:dragenter={preventDefaults}
+     on:dragover={preventDefaults}
+     on:dragleave={preventDefaults}
+     on:drop={e => { preventDefaults(e); handleFiles(e); }}
+>
+  <svg class="w-12 h-12 mx-auto mb-4 text-textmuted" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V8a4 4 0 018 0v8m-5-4h6"/></svg>
+  <p class="text-textmuted">Drag & drop a file here, or click to select</p>
+  <input type="file" class="hidden" on:change={handleFiles} />
+</div>

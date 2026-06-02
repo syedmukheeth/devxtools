@@ -1,0 +1,206 @@
+---
+import ToolCard from '../ToolCard.astro';
+
+interface Props {
+  topTools: any[];
+}
+const { topTools } = Astro.props;
+---
+
+<section class="relative pt-24 pb-16 overflow-hidden border-b border-border bg-background">
+  <!-- Abstract background grid (subtle) -->
+  <div class="absolute inset-0 bg-[linear-gradient(to_right,#1e1e1e_1px,transparent_1px),linear-gradient(to_bottom,#1e1e1e_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-20 pointer-events-none"></div>
+  
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl relative z-10">
+    <div class="flex flex-col lg:flex-row gap-12 lg:gap-8 items-center lg:items-start justify-between">
+      
+      <!-- Hero Left: Text & Search -->
+      <div class="w-full lg:w-5/12 text-center lg:text-left pt-4">
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-4 text-textprimary leading-[1.1]">
+          Every tool a dev needs.<br/>
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Zero friction.</span>
+        </h1>
+        <p class="text-lg text-textmuted mb-8 font-sans max-w-xl mx-auto lg:mx-0">
+          Instant, browser-based utilities for modern developers. No backend, no tracking, just raw speed.
+        </p>
+        
+        <!-- Real Search Bar with Inline Dropdown Results -->
+        <div class="relative w-full max-w-md mx-auto lg:mx-0" id="hero-search-wrapper">
+          <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none z-10">
+            <svg class="h-5 w-5 text-textmuted transition-colors" id="hero-search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z" clip-rule="evenodd" />
+            </svg>
+          </div>
+          <input 
+            type="text"
+            id="hero-search"
+            placeholder="Search tools... (e.g. JSON, JWT)"
+            autocomplete="off"
+            class="w-full pl-11 pr-24 py-4 bg-surface border border-border rounded-xl text-textprimary font-mono text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all shadow-[0_4px_20px_rgba(0,0,0,0.2)] hover:shadow-[0_4px_20px_rgba(0,255,136,0.05)]"
+          >
+          <div class="absolute inset-y-0 right-0 pr-3 flex items-center gap-1">
+            <kbd id="hero-kbd" class="hidden sm:inline-flex items-center border border-border rounded px-2 py-1 text-[10px] font-sans font-medium text-textmuted bg-background">Ctrl K</kbd>
+          </div>
+
+          <!-- Inline Dropdown Results -->
+          <div id="hero-results" class="absolute top-full left-0 right-0 mt-2 bg-[#111] border border-[#2e2e2e] rounded-xl overflow-hidden shadow-2xl z-50 hidden">
+            <div id="hero-results-list"></div>
+            <div class="px-4 py-2 border-t border-[#2e2e2e] text-[10px] text-[#666] flex justify-between">
+              <span>↑↓ navigate &bull; Enter open &bull; Esc close</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 flex flex-wrap justify-center lg:justify-start gap-4 font-mono text-xs text-textmuted">
+          <span class="flex items-center gap-1.5"><div class="w-1.5 h-1.5 rounded-full bg-primary/80"></div> Client-side only</span>
+          <span class="flex items-center gap-1.5"><div class="w-1.5 h-1.5 rounded-full bg-primary/80"></div> 100% Free</span>
+        </div>
+      </div>
+
+      <!-- Hero Right: Top Tools Grid -->
+      <div class="w-full lg:w-7/12">
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
+          {topTools.map(tool => (
+            <ToolCard {...tool} />
+          ))}
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+  var HERO_TOOLS = [
+    { name: 'JSON Formatter', slug: 'json-formatter', desc: 'Format and validate JSON', icon: '{ }' },
+    { name: 'JWT Decoder', slug: 'jwt-decoder', desc: 'Decode JWT tokens', icon: '🔑' },
+    { name: 'Token Counter', slug: 'token-counter', desc: 'Count AI tokens and estimate cost', icon: '🧮' },
+    { name: 'PDF to Markdown', slug: 'pdf-to-markdown', desc: 'Convert PDFs for AI', icon: '📄' },
+    { name: 'Password Generator', slug: 'password-generator', desc: 'Generate strong passwords', icon: '🔒' },
+    { name: 'Base64 Encoder', slug: 'base64-encoder', desc: 'Encode and decode Base64', icon: '#' },
+    { name: 'URL Encoder', slug: 'url-encoder', desc: 'Encode and decode URLs', icon: '🔗' },
+    { name: 'Regex Tester', slug: 'regex-tester', desc: 'Test regular expressions', icon: '.*' },
+    { name: 'Hash Generator', slug: 'hash-generator', desc: 'Generate MD5, SHA hashes', icon: '#️⃣' },
+    { name: 'Cron Generator', slug: 'cron-generator', desc: 'Build cron expressions visually', icon: '⏰' },
+    { name: 'Text Case Converter', slug: 'text-case-converter', desc: 'Convert text case', icon: 'Aa' },
+    { name: 'Timestamp Converter', slug: 'timestamp-converter', desc: 'Unix to human date', icon: '📅' },
+    { name: 'CSS Unit Converter', slug: 'css-unit-converter', desc: 'px to rem to em', icon: 'px' },
+    { name: 'Color Contrast', slug: 'color-contrast', desc: 'WCAG accessibility checker', icon: '🎨' },
+    { name: 'QR Generator', slug: 'qr-generator', desc: 'Generate QR codes', icon: '⬛' },
+    { name: 'Markdown to HTML', slug: 'markdown-to-html', desc: 'Convert markdown to HTML', icon: 'MD' },
+    { name: 'Text Diff', slug: 'text-diff', desc: 'Compare two texts', icon: '⇄' },
+    { name: 'Number Base Converter', slug: 'number-base', desc: 'Binary hex decimal octal', icon: '01' },
+    { name: 'AI Model Pricing', slug: 'ai-model-pricing', desc: 'Compare LLM API costs', icon: '$' },
+    { name: 'Token Minifier', slug: 'prompt-minifier', desc: 'Reduce prompt tokens', icon: '✂' },
+    { name: 'Aspect Ratio', slug: 'aspect-ratio', desc: 'Calculate aspect ratios', icon: '▭' },
+    { name: 'HTML Entity Encoder', slug: 'html-entity-encoder', desc: 'Encode HTML entities', icon: '&' },
+    { name: 'HTML to Markdown', slug: 'html-to-markdown', desc: 'Convert HTML to markdown', icon: '</>' },
+    { name: 'Text Chunker', slug: 'text-chunker', desc: 'Split text into chunks', icon: '✂' },
+  ];
+
+  var heroInput = document.getElementById('hero-search');
+  var heroResults = document.getElementById('hero-results');
+  var heroList = document.getElementById('hero-results-list');
+  var selectedIdx = 0;
+  var currentMatches = [];
+
+  function renderHeroResults(q) {
+    if (!heroList || !heroResults) return;
+    q = q.trim().toLowerCase();
+    if (q === '') {
+      heroResults.classList.add('hidden');
+      currentMatches = [];
+      return;
+    }
+    currentMatches = HERO_TOOLS.filter(function(t) {
+      return t.name.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q) || t.slug.includes(q);
+    }).slice(0, 8);
+
+    if (currentMatches.length === 0) {
+      heroList.innerHTML = '<div style="padding:16px;text-align:center;color:#666;font-size:13px;">No tools found for "' + q + '"</div>';
+      heroResults.classList.remove('hidden');
+      return;
+    }
+
+    selectedIdx = 0;
+    heroList.innerHTML = currentMatches.map(function(t, i) {
+      return '<a href="/tools/' + t.slug + '" class="hero-result-item" data-idx="' + i + '" style="display:flex;align-items:center;gap:12px;padding:10px 14px;text-decoration:none;transition:background 0.1s;' + (i === 0 ? 'background:#1a1a1a;border-left:2px solid #00ff88;' : '') + '">' +
+        '<div style="width:36px;height:36px;border-radius:6px;background:#1e1e1e;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;">' + t.icon + '</div>' +
+        '<div>' +
+          '<div style="font-size:13px;font-weight:600;color:#f0f0f0;">' + t.name + '</div>' +
+          '<div style="font-size:11px;color:#666;">' + t.desc + '</div>' +
+        '</div>' +
+      '</a>';
+    }).join('');
+
+    heroResults.classList.remove('hidden');
+
+    // Mouse hover selection
+    heroList.querySelectorAll('.hero-result-item').forEach(function(el) {
+      el.addEventListener('mouseenter', function() {
+        selectedIdx = parseInt(el.getAttribute('data-idx'));
+        updateHeroSelection();
+      });
+    });
+  }
+
+  function updateHeroSelection() {
+    if (!heroList) return;
+    heroList.querySelectorAll('.hero-result-item').forEach(function(el, i) {
+      if (i === selectedIdx) {
+        el.style.background = '#1a1a1a';
+        el.style.borderLeft = '2px solid #00ff88';
+      } else {
+        el.style.background = '';
+        el.style.borderLeft = '';
+      }
+    });
+  }
+
+  if (heroInput) {
+    heroInput.addEventListener('input', function() {
+      renderHeroResults(this.value);
+    });
+
+    heroInput.addEventListener('keydown', function(e) {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        selectedIdx = Math.min(selectedIdx + 1, currentMatches.length - 1);
+        updateHeroSelection();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        selectedIdx = Math.max(selectedIdx - 1, 0);
+        updateHeroSelection();
+      } else if (e.key === 'Enter' && currentMatches[selectedIdx]) {
+        e.preventDefault();
+        window.location.href = '/tools/' + currentMatches[selectedIdx].slug;
+      } else if (e.key === 'Escape') {
+        heroResults.classList.add('hidden');
+        heroInput.blur();
+      }
+    });
+
+    // Close dropdown on outside click
+    document.addEventListener('click', function(e) {
+      if (!document.getElementById('hero-search-wrapper').contains(e.target)) {
+        heroResults.classList.add('hidden');
+      }
+    });
+
+    // Focus styles
+    heroInput.addEventListener('focus', function() {
+      document.getElementById('hero-search-icon').style.color = '#00ff88';
+      if (heroInput.value.trim()) renderHeroResults(heroInput.value);
+    });
+    heroInput.addEventListener('blur', function() {
+      setTimeout(function() { document.getElementById('hero-search-icon').style.color = ''; }, 150);
+    });
+  }
+
+  // Change ⌘K to Ctrl K on Windows/non-Mac
+  var kbdEl = document.getElementById('hero-kbd');
+  if (kbdEl) {
+    var isMac = navigator.platform.toUpperCase().indexOf('MAC') >= 0;
+    kbdEl.textContent = isMac ? '⌘ K' : 'Ctrl K';
+  }
+</script>

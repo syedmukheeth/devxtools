@@ -1,0 +1,226 @@
+---
+---
+<div id="search-overlay" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[1000] hidden flex items-start justify-center pt-20 px-4">
+  <div id="search-modal" class="w-full max-w-[600px] bg-[#111111] border border-[#2e2e2e] rounded-xl shadow-2xl flex flex-col overflow-hidden" onclick="event.stopPropagation()">
+    
+    <div class="p-4 border-b border-[#2e2e2e] flex items-center gap-3">
+      <svg class="w-5 h-5 text-[#666]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+      <input 
+        type="text" 
+        id="search-input" 
+        class="w-full bg-transparent border-none outline-none text-[#f0f0f0] text-[16px] placeholder:text-[#666]" 
+        placeholder="Search tools..."
+        autocomplete="off"
+      />
+      <button id="search-close" class="text-[#666] hover:text-[#f0f0f0] transition-colors p-1 bg-[#1e1e1e] rounded-md text-[10px] font-mono px-2">ESC</button>
+    </div>
+
+    <div id="search-results" class="max-h-[400px] overflow-y-auto p-2">
+      <!-- Results populated here -->
+    </div>
+
+    <div class="p-3 border-t border-[#2e2e2e] bg-[#0a0a0a] text-[#666] text-xs flex justify-between items-center">
+      <div>Press <kbd class="font-sans px-1 border border-[#333] rounded bg-[#1e1e1e]">↑↓</kbd> to navigate &bull; <kbd class="font-sans px-1 border border-[#333] rounded bg-[#1e1e1e]">Enter</kbd> to select</div>
+      <div>DevXTools</div>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Custom scrollbar for results */
+  #search-results::-webkit-scrollbar { width: 6px; }
+  #search-results::-webkit-scrollbar-track { background: transparent; }
+  #search-results::-webkit-scrollbar-thumb { background: #2e2e2e; border-radius: 4px; }
+  
+  .search-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.1s;
+    color: #f0f0f0;
+    text-decoration: none;
+  }
+  .search-item:hover, .search-item.selected {
+    background: #1a1a1a;
+  }
+  .search-item.selected {
+    border-left: 2px solid #00ff88;
+  }
+</style>
+
+<script>
+  var TOOLS = [
+    { name: 'JSON Formatter', slug: 'json-formatter', desc: 'Format and validate JSON', icon: '{ }' },
+    { name: 'JWT Decoder', slug: 'jwt-decoder', desc: 'Decode JWT tokens', icon: '🔑' },
+    { name: 'Token Counter', slug: 'token-counter', desc: 'Count AI tokens and estimate cost', icon: '🧮' },
+    { name: 'PDF to Markdown', slug: 'pdf-to-markdown', desc: 'Convert PDFs for AI', icon: '📄' },
+    { name: 'Password Generator', slug: 'password-generator', desc: 'Generate strong passwords', icon: '🔒' },
+    { name: 'Base64 Encoder', slug: 'base64-encoder', desc: 'Encode and decode Base64', icon: '#' },
+    { name: 'URL Encoder', slug: 'url-encoder', desc: 'Encode and decode URLs', icon: '🔗' },
+    { name: 'Regex Tester', slug: 'regex-tester', desc: 'Test regular expressions', icon: '.*' },
+    { name: 'Hash Generator', slug: 'hash-generator', desc: 'Generate MD5, SHA hashes', icon: '#' },
+    { name: 'Cron Generator', slug: 'cron-generator', desc: 'Build cron expressions visually', icon: '⏰' },
+    { name: 'Text Case Converter', slug: 'text-case-converter', desc: 'Convert text case', icon: 'Aa' },
+    { name: 'Timestamp Converter', slug: 'timestamp-converter', desc: 'Unix to human date', icon: '📅' },
+    { name: 'CSS Unit Converter', slug: 'css-unit-converter', desc: 'px to rem to em', icon: 'px' },
+    { name: 'Color Contrast', slug: 'color-contrast', desc: 'WCAG accessibility checker', icon: '🎨' },
+    { name: 'QR Generator', slug: 'qr-generator', desc: 'Generate QR codes', icon: '⬛' },
+    { name: 'Markdown to HTML', slug: 'markdown-to-html', desc: 'Convert markdown to HTML', icon: 'MD' },
+    { name: 'Text Diff', slug: 'text-diff', desc: 'Compare two texts', icon: '⇄' },
+    { name: 'Number Base Converter', slug: 'number-base', desc: 'Binary hex decimal octal', icon: '01' },
+    { name: 'AI Model Pricing', slug: 'ai-model-pricing', desc: 'Compare LLM API costs', icon: '$' },
+    { name: 'Token Minifier', slug: 'prompt-minifier', desc: 'Reduce prompt tokens', icon: '✂' },
+  ];
+
+  document.addEventListener('astro:page-load', () => {
+    let isModalOpen = false;
+    let selectedIndex = 0;
+    let currentResults: any[] = [];
+
+    const overlay = document.getElementById('search-overlay');
+    const input = document.getElementById('search-input') as HTMLInputElement;
+    const resultsContainer = document.getElementById('search-results');
+    const closeBtn = document.getElementById('search-close');
+
+    if (!overlay || !input || !resultsContainer) return;
+
+    function getRecents() {
+      try {
+        const stored = localStorage.getItem('devx_recent_tools');
+        if (stored) {
+          const slugs = JSON.parse(stored);
+          return slugs.map((slug: string) => TOOLS.find(t => t.slug === slug)).filter(Boolean);
+        }
+      } catch(e) {}
+      return [];
+    }
+
+    function openModal() {
+      if (isModalOpen) return;
+      isModalOpen = true;
+      overlay?.classList.remove('hidden');
+      input.value = '';
+      renderResults();
+      setTimeout(() => input?.focus(), 50);
+    }
+
+    function closeModal() {
+      if (!isModalOpen) return;
+      isModalOpen = false;
+      overlay?.classList.add('hidden');
+    }
+
+    // Bind to global window so Navbar can call it
+    (window as any).openSearchModal = openModal;
+
+    function renderResults(query = '') {
+      if (!resultsContainer) return;
+      
+      resultsContainer.innerHTML = '';
+      currentResults = [];
+      selectedIndex = 0;
+      
+      const q = query.toLowerCase().trim();
+
+      if (q === '') {
+        const recents = getRecents();
+        if (recents.length > 0) {
+          const heading = document.createElement('div');
+          heading.className = 'text-[10px] font-bold text-[#666] uppercase tracking-wider px-3 py-2 mt-1';
+          heading.textContent = 'Recently Used';
+          resultsContainer.appendChild(heading);
+          currentResults = recents;
+        } else {
+          currentResults = TOOLS;
+        }
+      } else {
+        currentResults = TOOLS.filter(t => t.name.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q));
+      }
+
+      if (currentResults.length === 0) {
+        resultsContainer.innerHTML = '<div class="p-4 text-center text-[#666] text-sm py-8">No tools found for "' + query + '"</div>';
+        return;
+      }
+
+      currentResults.forEach((tool, idx) => {
+        const a = document.createElement('a');
+        a.href = '/tools/' + tool.slug;
+        a.className = 'search-item';
+        if (idx === selectedIndex) a.classList.add('selected');
+        
+        a.innerHTML = `
+          <div class="w-10 h-10 rounded bg-[#1e1e1e] flex items-center justify-center text-primary font-mono text-sm shrink-0">
+            ${tool.icon}
+          </div>
+          <div class="flex flex-col">
+            <span class="font-medium text-[#f0f0f0]">${tool.name}</span>
+            <span class="text-xs text-[#666]">${tool.desc}</span>
+          </div>
+        `;
+        
+        a.addEventListener('mouseenter', () => {
+          selectedIndex = idx;
+          updateSelection();
+        });
+        
+        resultsContainer.appendChild(a);
+      });
+    }
+
+    function updateSelection() {
+      if (!resultsContainer) return;
+      const items = resultsContainer.querySelectorAll('.search-item');
+      items.forEach((item, idx) => {
+        if (idx === selectedIndex) {
+          item.classList.add('selected');
+          (item as HTMLElement).scrollIntoView({ block: 'nearest' });
+        } else {
+          item.classList.remove('selected');
+        }
+      });
+    }
+
+    input.addEventListener('input', (e) => {
+      renderResults((e.target as HTMLInputElement).value);
+    });
+
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        selectedIndex = Math.min(selectedIndex + 1, currentResults.length - 1);
+        updateSelection();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        selectedIndex = Math.max(selectedIndex - 1, 0);
+        updateSelection();
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        if (currentResults.length > 0 && currentResults[selectedIndex]) {
+          window.location.href = '/tools/' + currentResults[selectedIndex].slug;
+        }
+      }
+    });
+
+    // Remove existing listener to prevent duplicate bindings on view transitions
+    if ((window as any)._searchKeydownHandler) {
+      document.removeEventListener('keydown', (window as any)._searchKeydownHandler);
+    }
+    
+    (window as any)._searchKeydownHandler = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openModal();
+      } else if (e.key === 'Escape' && isModalOpen) {
+        closeModal();
+      }
+    };
+    
+    document.addEventListener('keydown', (window as any)._searchKeydownHandler);
+
+    overlay.addEventListener('click', closeModal);
+    closeBtn?.addEventListener('click', closeModal);
+  });
+</script>

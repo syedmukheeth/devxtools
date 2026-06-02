@@ -1,0 +1,156 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post, allPosts: posts },
+  }));
+}
+
+const { post, allPosts } = Astro.props;
+const { Content, headings } = await render(post);
+
+function getReadTime(body: string) {
+  const words = body.split(/\s+/).length;
+  const minutes = Math.ceil(words / 200);
+  return `${minutes} min read`;
+}
+
+// Find related posts (shared tags, excluding current)
+const relatedPosts = allPosts
+  .filter((p) => p.id !== post.id)
+  .filter((p) => p.data.tags.some((t) => post.data.tags.includes(t)))
+  .slice(0, 2);
+---
+
+<BaseLayout
+  title={`${post.data.title} | DevXTools Blog`}
+  description={post.data.description}
+  image={post.data.image}
+>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": post.data.title,
+    "description": post.data.description,
+    "image": `https://devxtools.com${post.data.image}`,
+    "author": {
+      "@type": "Organization",
+      "name": post.data.author
+    },
+    "datePublished": post.data.pubDate.toISOString(),
+    "dateModified": post.data.updatedDate ? post.data.updatedDate.toISOString() : post.data.pubDate.toISOString()
+  })} />
+
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12 max-w-7xl">
+    <div class="flex flex-col lg:flex-row gap-12">
+      
+      <!-- Main Content -->
+      <article class="lg:w-[70%] max-w-3xl mx-auto lg:mx-0">
+        
+        <!-- Post Header -->
+        <header class="mb-10 border-b border-border pb-10">
+          <div class="flex items-center gap-3 mb-6">
+            {post.data.tags.map((tag: string) => (
+              <span class="text-xs font-bold uppercase tracking-wider text-primary bg-primary/10 px-2.5 py-1 rounded">
+                {tag}
+              </span>
+            ))}
+          </div>
+          <h1 class="text-4xl sm:text-5xl font-black mb-6 tracking-tight leading-tight text-textprimary">
+            {post.data.title}
+          </h1>
+          <div class="flex items-center gap-4 text-sm font-mono text-textmuted">
+            <div class="flex items-center gap-2">
+              <div class="w-6 h-6 rounded-full bg-surface border border-border flex items-center justify-center text-xs text-primary">DX</div>
+              <span>{post.data.author}</span>
+            </div>
+            <span>•</span>
+            <time datetime={post.data.pubDate.toISOString()}>
+              {post.data.pubDate.toLocaleDateString('en-us', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+              })}
+            </time>
+            <span>•</span>
+            <span>{getReadTime(post.body || '')}</span>
+          </div>
+        </header>
+
+        <!-- Markdown Content -->
+        <div class="prose prose-invert prose-lg max-w-none prose-headings:font-bold prose-headings:tracking-tight prose-a:text-primary prose-a:no-underline hover:prose-a:underline prose-pre:bg-[#0a0a0a] prose-pre:border prose-pre:border-[#2e2e2e]">
+          <Content />
+        </div>
+
+        <!-- Mobile Tool CTA (Hidden on desktop) -->
+        <div class="mt-12 lg:hidden bg-primary/10 border border-primary/30 rounded-xl p-6 text-center">
+          <h3 class="text-lg font-bold text-primary mb-2">Free Developer Tools</h3>
+          <p class="text-sm text-textprimary mb-4">Speed up your workflow with our free, client-side utilities. No tracking, zero friction.</p>
+          <a href="/tools/" class="inline-block w-full sm:w-auto bg-primary text-background font-bold px-6 py-3 rounded-lg hover:bg-primary/90 transition-colors">
+            Browse All 27 Tools &rarr;
+          </a>
+        </div>
+
+      </article>
+
+      <!-- Sidebar -->
+      <aside class="lg:w-[30%] hidden lg:block">
+        <div class="sticky top-24 space-y-8">
+          
+          <!-- Table of Contents -->
+          {headings.length > 0 && (
+            <div class="bg-surface border border-border rounded-xl p-6">
+              <h3 class="text-sm font-bold font-mono text-textprimary uppercase tracking-wider mb-4 border-b border-border pb-2">
+                Table of Contents
+              </h3>
+              <ul class="space-y-2 text-sm">
+                {headings.filter(h => h.depth <= 3).map((heading: any) => (
+                  <li class={`${heading.depth === 3 ? 'ml-4' : ''}`}>
+                    <a href={`#${heading.slug}`} class="text-textmuted hover:text-primary transition-colors block py-1">
+                      {heading.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <!-- Desktop Tool CTA -->
+          <div class="bg-surface border border-border rounded-xl p-6 relative overflow-hidden group">
+            <div class="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+            <h3 class="text-lg font-bold text-textprimary mb-2 relative z-10">Stop wasting time</h3>
+            <p class="text-sm text-textmuted mb-4 relative z-10">Format JSON, decode JWTs, test Regex, and count LLM tokens—all 100% offline and free.</p>
+            <a href="/tools/" class="inline-block w-full bg-[#111111] border border-[#2e2e2e] text-center font-bold px-4 py-2 rounded-lg hover:border-primary hover:text-primary transition-colors relative z-10">
+              Open Toolbox &rarr;
+            </a>
+          </div>
+
+          <!-- Related Posts -->
+          {relatedPosts.length > 0 && (
+            <div class="bg-surface border border-border rounded-xl p-6">
+              <h3 class="text-sm font-bold font-mono text-textprimary uppercase tracking-wider mb-4 border-b border-border pb-2">
+                Related Posts
+              </h3>
+              <div class="space-y-4">
+                {relatedPosts.map((rp: any) => (
+                  <a href={`/blog/${rp.id}`} class="block group/link">
+                    <h4 class="text-sm font-bold text-textprimary group-hover/link:text-primary transition-colors mb-1 line-clamp-2">
+                      {rp.data.title}
+                    </h4>
+                    <span class="text-xs text-textmuted font-mono">{getReadTime(rp.body || '')}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</BaseLayout>

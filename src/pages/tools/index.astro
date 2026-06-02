@@ -164,7 +164,7 @@ const clientToolsData = visibleTools.map(t => ({ name: t.name, slug: t.slug, cat
       }
     });
 
-    resultsCount.textContent = \`Showing \${visibleCount} of \${clientToolsData.length} tools\`;
+    resultsCount.textContent = `Showing ${visibleCount} of ${clientToolsData.length} tools`;
 
     if (visibleCount === 0) {
       toolsGrid.classList.add('hidden');
@@ -192,7 +192,7 @@ const clientToolsData = visibleTools.map(t => ({ name: t.name, slug: t.slug, cat
       target.classList.remove('bg-surface', 'lg:bg-transparent', 'text-textmuted', 'border-transparent');
       target.classList.add('bg-primary/10', 'text-primary', 'border-primary/30', 'lg:bg-[#111111]', 'lg:border-l-2', 'lg:border-l-primary', 'lg:rounded-l-none');
 
-      currentCategory = target.dataset.category;
+      currentCategory = target.dataset.category || 'All';
       filterTools();
     });
   });
@@ -213,14 +213,14 @@ const clientToolsData = visibleTools.map(t => ({ name: t.name, slug: t.slug, cat
           const recentTools = recents.map(slug => clientToolsData.find(t => t.slug === slug)).filter(Boolean);
           
           if (recentTools.length > 0) {
-            recentGrid.innerHTML = recentTools.map(tool => \`
-              <a href="/tools/\${tool.slug}" class="bg-surface border border-[#2e2e2e] hover:border-primary hover:bg-[#1a1a1a] rounded-lg p-3 transition-colors flex items-center gap-3">
+            recentGrid.innerHTML = recentTools.map(tool => `
+              <a href="/tools/${tool.slug}" class="bg-surface border border-[#2e2e2e] hover:border-primary hover:bg-[#1a1a1a] rounded-lg p-3 transition-colors flex items-center gap-3">
                 <div class="w-8 h-8 rounded bg-[#111111] border border-[#2e2e2e] flex items-center justify-center text-primary text-xs font-bold font-mono">
-                  \${tool.name.charAt(0)}
+                  ${tool.name.charAt(0)}
                 </div>
-                <span class="text-sm font-medium text-textprimary truncate">\${tool.name}</span>
+                <span class="text-sm font-medium text-textprimary truncate">${tool.name}</span>
               </a>
-            \`).join('');
+            `).join('');
             
             recentSection.classList.remove('hidden');
             return;

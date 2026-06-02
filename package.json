@@ -22,5 +22,9 @@
     "pdfjs-dist": "^6.0.227",
     "tailwindcss": "^4.3.0",
     "turndown": "^7.2.4"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.9",
+    "typescript": "^6.0.3"
   }
 }

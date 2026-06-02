@@ -1,0 +1,44 @@
+---
+interface Props {
+  id: string;
+  label: string;
+  placeholder?: string;
+  rows?: number;
+  monospace?: boolean;
+}
+
+const { id, label, placeholder = "", rows = 8, monospace = true } = Astro.props;
+---
+
+<div class="w-full flex flex-col mb-4">
+  <label for={id} class="mb-2 text-xs font-medium uppercase tracking-widest text-[#00ff88]/50">
+    {label}
+  </label>
+  <textarea
+    id={id}
+    aria-label={label}
+    placeholder={placeholder}
+    rows={rows}
+    class:list={[
+      "tool-input w-full bg-[#0d0d0d] border border-[#1e1e1e] rounded-lg p-4 text-[#f0f0f0] text-[16px] leading-relaxed resize-y outline-none transition-all duration-300 placeholder:text-textmuted/50 focus:border-[#00ff88] focus:shadow-[0_0_0_3px_rgba(0,255,136,0.1)]",
+      monospace ? "font-mono" : "font-sans"
+    ]}
+  ></textarea>
+</div>
+
+<style define:vars={{ desktopRows: rows, mobileRows: Math.max(2, rows - 2) }}>
+  .tool-input {
+    min-height: 100px;
+  }
+  @media (max-width: 640px) {
+    .tool-input {
+      /* Approximate height based on line-height */
+      height: calc(var(--mobileRows) * 1.5rem + 2rem);
+    }
+  }
+  @media (min-width: 641px) {
+    .tool-input {
+      height: calc(var(--desktopRows) * 1.5rem + 2rem);
+    }
+  }
+</style>
