@@ -52,12 +52,14 @@ const { targetId, label = 'Copy' } = Astro.props;
       btn.setAttribute('data-copy-initialized', 'true');
 
       btn.addEventListener('click', function(event) {
-        var buttonElement = event.currentTarget;
+        var buttonElement = event.currentTarget as HTMLButtonElement;
+        if (!buttonElement) return;
         var targetId = buttonElement.getAttribute('data-target');
+        if (!targetId) return;
         var el = document.getElementById(targetId);
         if (!el) return;
         
-        var text = el.value !== undefined ? el.value : el.textContent;
+        var text = (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) ? el.value : (el.textContent || '');
         
         navigator.clipboard.writeText(text).then(function() {
           buttonElement.textContent = '✓ Copied!';
