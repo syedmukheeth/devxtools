@@ -39,11 +39,16 @@
 }@theme {
   --color-background: #0a0a0a;
   --color-surface: #111111;
+  --color-surface-2: #161616;
   --color-border: #1e1e1e;
+  --color-border-hover: #2e2e2e;
   --color-primary: #00ff88;
   --color-secondary: #0ea5e9;
   --color-textprimary: #f0f0f0;
   --color-textmuted: #666666;
+  --color-error: #f87171;
+  --color-success: #4ade80;
+  --color-warning: #fbbf24;
   
   --font-sans: "Inter", sans-serif;
   --font-mono: "JetBrains Mono", monospace;

@@ -224,15 +224,15 @@ const jsonLdSchemas = [faqSchema];
 <script>
   document.addEventListener('keydown', function(e) {
     if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
-      const btn = document.querySelector('#btn-generate, #btn-convert');
+      const btn = document.querySelector<HTMLElement>('#btn-generate, #btn-convert');
       if (btn) { e.preventDefault(); btn.click(); }
     }
     if ((e.metaKey || e.ctrlKey) && e.shiftKey && e.key.toLowerCase() === 'c') {
-      const copyBtn = document.querySelector('.copy-btn, [data-copy-btn]');
+      const copyBtn = document.querySelector<HTMLElement>('.copy-btn, [data-copy-btn]');
       if (copyBtn) { e.preventDefault(); copyBtn.click(); }
     }
     if ((e.metaKey || e.ctrlKey) && e.shiftKey && e.key.toLowerCase() === 'x') {
-      const clearBtn = document.querySelector('#btn-clear');
+      const clearBtn = document.querySelector<HTMLElement>('#btn-clear');
       if (clearBtn) { e.preventDefault(); clearBtn.click(); }
     }
   });

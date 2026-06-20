@@ -12,7 +12,7 @@ const { categories } = Astro.props;
     </h2>
     <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
       {categories.map((cat) => (
-        <a href={`/tools?category=${cat.name.toLowerCase().replace(' ', '-')}`} class="group flex flex-col items-center p-6 bg-background border border-border rounded-xl hover:border-secondary transition-colors text-center shadow-sm hover:shadow-[0_4px_20px_rgba(14,165,233,0.05)]">
+        <a href={cat.link || `/tools?category=${encodeURIComponent(cat.name)}`} class="group flex flex-col items-center p-6 bg-background border border-border rounded-xl hover:border-secondary transition-colors text-center shadow-sm hover:shadow-[0_4px_20px_rgba(14,165,233,0.05)]">
           <div class="text-textmuted group-hover:text-secondary mb-3 transition-colors">
             <Fragment set:html={cat.icon} />
           </div>

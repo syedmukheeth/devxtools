@@ -18,19 +18,23 @@ const FileJsonIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height=
 const HashIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line></svg>`;
 const NetworkIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="6" height="6" rx="1"></rect><rect x="2" y="16" width="6" height="6" rx="1"></rect><rect x="9" y="2" width="6" height="6" rx="1"></rect><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"></path><path d="M12 12V8"></path></svg>`;
 
+const visibleTools = toolsData.filter(t => !t.hidden);
+const countByCategory = (cat: string) => visibleTools.filter(t => t.category === cat).length;
+
 const categories = [
-  { name: 'AI Productivity', count: aiData.length, icon: CpuIcon },
-  { name: 'Formatters', count: toolsData.filter(t => t.category === 'Formatter').length, icon: FileJsonIcon },
-  { name: 'Converters', count: toolsData.filter(t => t.category === 'Converter').length, icon: NetworkIcon },
-  { name: 'Generators', count: toolsData.filter(t => t.category === 'Generator').length, icon: CodeIcon },
-  { name: 'Cryptography', count: toolsData.filter(t => t.category === 'Cryptography').length, icon: HashIcon }
+  { name: 'AI Productivity', count: aiData.length, icon: CpuIcon, link: '/ai/' },
+  { name: 'AI Tools', count: countByCategory('AI Tools'), icon: HashIcon, link: '/tools?category=AI%20Tools' },
+  { name: 'Markdown Suite', count: countByCategory('Markdown Suite'), icon: FileJsonIcon, link: '/tools?category=Markdown%20Suite' },
+  { name: 'Formatters', count: countByCategory('Formatter'), icon: FileJsonIcon, link: '/tools?category=Formatter' },
+  { name: 'Converters', count: countByCategory('Converter'), icon: NetworkIcon, link: '/tools?category=Converter' },
+  { name: 'Generators', count: countByCategory('Generator'), icon: CodeIcon, link: '/tools?category=Generator' }
 ];
 
 const topSlugs = ['json-formatter', 'jwt-decoder', 'token-counter', 'prompt-minifier', 'base64-encoder', 'pdf-to-markdown'];
 const topTools = topSlugs.map(slug => toolsData.find(t => t.slug === slug)).filter(Boolean);
 
 // Popular Dev Tools list
-const popDevSlugs = ['regex-tester', 'uuid-generator', 'cron-generator', 'password-generator'];
+const popDevSlugs = ['regex-tester', 'hash-generator', 'cron-generator', 'password-generator'];
 const popDevTools = popDevSlugs.map(slug => toolsData.find(t => t.slug === slug)).filter(Boolean);
 
 // Popular AI Tools list

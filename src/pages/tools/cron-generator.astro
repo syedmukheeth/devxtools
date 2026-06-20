@@ -104,19 +104,19 @@ const howToSteps = [
 </ToolLayout>
 
 <script>
-  const outputEl = document.getElementById('cron-output');
+  const outputEl = document.getElementById('cron-output') as HTMLInputElement;
   const humanEl = document.getElementById('cron-human');
   const nextRunsEl = document.getElementById('next-runs');
 
   const inputs = {
-    minute: document.getElementById('input-minute'),
-    hour: document.getElementById('input-hour'),
-    day: document.getElementById('input-day'),
-    month: document.getElementById('input-month'),
-    weekday: document.getElementById('input-weekday'),
+    minute: document.getElementById('input-minute') as HTMLInputElement,
+    hour: document.getElementById('input-hour') as HTMLInputElement,
+    day: document.getElementById('input-day') as HTMLInputElement,
+    month: document.getElementById('input-month') as HTMLInputElement,
+    weekday: document.getElementById('input-weekday') as HTMLInputElement,
   };
 
-  const presetBtns = document.querySelectorAll('.preset-btn');
+  const presetBtns = document.querySelectorAll<HTMLButtonElement>('.preset-btn');
 
   // Simple brute-force cron matcher to find next 5 dates
   // (Works well enough for standard crons on the client side without large dependencies)
@@ -271,7 +271,7 @@ const howToSteps = [
 
   presetBtns.forEach(btn => {
     btn.addEventListener('click', (e) => {
-      const expr = e.currentTarget.dataset.cron;
+      const expr = (e.currentTarget as HTMLElement).dataset.cron;
       if (expr) applyPreset(expr);
     });
   });
@@ -280,7 +280,7 @@ const howToSteps = [
     // Cmd/Ctrl + Shift + C => Copy Output
     if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'c') {
       e.preventDefault();
-      const copyBtn = document.querySelector('.copy-button');
+      const copyBtn = document.querySelector<HTMLElement>('.copy-btn, [data-copy-btn]');
       if (copyBtn) copyBtn.click();
     }
     // Cmd/Ctrl + Shift + X => Clear

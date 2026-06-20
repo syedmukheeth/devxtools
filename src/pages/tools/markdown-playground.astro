@@ -1,0 +1,215 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import Button from '../../components/ui/Button.astro';
+import CopyButton from '../../components/CopyButton.astro';
+
+const faqs = [
+  { q: "What is the Markdown Playground?", a: "It is a live, split-screen Markdown editor. Type Markdown on the left and instantly see the rendered result on the right. It supports headings, lists, links, tables, code blocks, and GitHub Flavored Markdown." },
+  { q: "Is my content private?", a: "Yes. Everything runs 100% locally in your browser. Your text is never uploaded to a server, and your latest draft is auto-saved to your browser's local storage." },
+  { q: "Does it support GitHub Flavored Markdown?", a: "Yes. Tables, task lists, strikethrough, and fenced code blocks are all supported." },
+  { q: "Can I copy the generated HTML?", a: "Yes. Use the 'Copy HTML' button to grab the rendered HTML source, or use the toolbar to format text quickly." },
+  { q: "Does it work offline?", a: "Yes. Once the page has loaded, the editor works without an internet connection." }
+];
+
+const relatedTools = [
+  { name: "Markdown to HTML", slug: "markdown-to-html", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>' },
+  { name: "HTML to Markdown", slug: "html-to-markdown", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>' },
+  { name: "Markdown to PDF", slug: "markdown-to-pdf", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/></svg>' }
+];
+
+const howToSteps = [
+  "Type or paste Markdown into the editor on the left.",
+  "Watch the formatted preview update live on the right.",
+  "Use the toolbar to quickly insert bold, italic, links, and code, then copy the HTML when ready."
+];
+---
+
+<ToolLayout
+  title="Markdown Playground — Live Editor & Preview"
+  description="A free live Markdown editor with instant split-screen preview. Format text, write docs, and export HTML — entirely in your browser."
+  toolSlug="markdown-playground"
+  keywords="markdown playground, markdown editor, live markdown preview, online markdown editor, gfm editor"
+  faqs={faqs}
+  relatedTools={relatedTools}
+  howToSteps={howToSteps}
+>
+  <div class="flex flex-col gap-6">
+    <!-- Toolbar -->
+    <div class="flex flex-col sm:flex-row flex-wrap items-center gap-3 pb-4 border-b border-border">
+      <div class="flex items-center gap-1 bg-surface border border-border rounded-lg p-1">
+        <button type="button" data-md="bold" class="md-tool px-3 py-1.5 rounded text-sm font-bold text-textmuted hover:text-primary hover:bg-primary/10 transition-colors" title="Bold" aria-label="Bold">B</button>
+        <button type="button" data-md="italic" class="md-tool px-3 py-1.5 rounded text-sm italic text-textmuted hover:text-primary hover:bg-primary/10 transition-colors" title="Italic" aria-label="Italic">I</button>
+        <button type="button" data-md="heading" class="md-tool px-3 py-1.5 rounded text-sm font-bold text-textmuted hover:text-primary hover:bg-primary/10 transition-colors" title="Heading" aria-label="Heading">H</button>
+        <button type="button" data-md="link" class="md-tool px-3 py-1.5 rounded text-sm text-textmuted hover:text-primary hover:bg-primary/10 transition-colors" title="Link" aria-label="Link">🔗</button>
+        <button type="button" data-md="code" class="md-tool px-3 py-1.5 rounded text-sm font-mono text-textmuted hover:text-primary hover:bg-primary/10 transition-colors" title="Code" aria-label="Code">{`</>`}</button>
+        <button type="button" data-md="list" class="md-tool px-3 py-1.5 rounded text-sm text-textmuted hover:text-primary hover:bg-primary/10 transition-colors" title="List" aria-label="List">•</button>
+      </div>
+      <Button id="btn-clear" variant="danger" size="md" class="tool-btn gap-2" aria-label="Clear all input">
+        Clear <kbd class="hidden sm:inline-block font-mono text-[10px] bg-surface border border-border px-1.5 py-0.5 rounded text-textmuted">Ctrl+Shift+X</kbd>
+      </Button>
+      <Button id="btn-example" variant="ghost" size="md" class="tool-btn gap-2" aria-label="Load example data">
+        Try Example
+      </Button>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- Editor -->
+      <div class="flex flex-col h-full">
+        <label for="input-area" class="mb-2 text-sm font-medium font-mono text-primary/80 tracking-wide uppercase">Editor</label>
+        <textarea
+          id="input-area"
+          class="w-full h-80 md:h-[500px] bg-[#0d0d0d] border border-[#1e1e1e] rounded-lg p-4 font-mono text-sm text-textprimary focus:border-primary focus:ring-1 focus:ring-primary/50 outline-none transition-all resize-y"
+          placeholder="# Start writing Markdown..."
+          aria-label="Markdown editor"></textarea>
+      </div>
+
+      <!-- Preview -->
+      <div class="flex flex-col h-full relative">
+        <label class="mb-2 text-sm font-medium font-mono text-secondary/80 tracking-wide uppercase">Preview</label>
+        <div class="relative w-full h-80 md:h-[500px] bg-[#0a0a0a] border border-[#1e1e1e] rounded-lg overflow-hidden">
+          <div id="output-preview" class="absolute inset-0 w-full h-full bg-transparent p-4 overflow-auto prose prose-invert max-w-none" aria-live="polite" aria-label="Rendered preview"></div>
+          <textarea id="output-html" readonly class="hidden" aria-hidden="true"></textarea>
+          <div class="absolute bottom-4 left-4 right-4 sm:left-auto z-40">
+            <CopyButton targetId="output-html" label="Copy HTML" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="flex flex-wrap gap-4 text-xs font-mono text-textmuted bg-surface border border-border rounded-lg p-3">
+      <span>Words: <span id="stat-words" class="text-textprimary">0</span></span>
+      <span>Characters: <span id="stat-chars" class="text-textprimary">0</span></span>
+      <span>Lines: <span id="stat-lines" class="text-textprimary">0</span></span>
+    </div>
+  </div>
+  <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.6/purify.min.js"></script>
+</ToolLayout>
+
+<script>
+  import { marked } from 'marked';
+
+  function initTool() {
+    const inputEl = document.getElementById('input-area') as HTMLTextAreaElement | null;
+    const outputPreview = document.getElementById('output-preview') as HTMLDivElement | null;
+    const outputHtml = document.getElementById('output-html') as HTMLTextAreaElement | null;
+    const btnClear = document.getElementById('btn-clear') as HTMLButtonElement | null;
+    const btnExample = document.getElementById('btn-example') as HTMLButtonElement | null;
+    const statWords = document.getElementById('stat-words');
+    const statChars = document.getElementById('stat-chars');
+    const statLines = document.getElementById('stat-lines');
+    const toolBtns = document.querySelectorAll<HTMLButtonElement>('.md-tool');
+
+    if (!inputEl || !outputPreview) return;
+
+    const STORAGE_KEY = 'devx_markdown-playground';
+
+    function render() {
+      if (!inputEl || !outputPreview) return;
+      const val = inputEl.value;
+      localStorage.setItem(STORAGE_KEY, val);
+
+      const raw = marked.parse(val) as string;
+      // @ts-ignore - DOMPurify loaded via CDN
+      const clean = (window as any).DOMPurify ? (window as any).DOMPurify.sanitize(raw) : raw;
+      outputPreview.innerHTML = clean;
+      if (outputHtml) outputHtml.value = raw;
+
+      const words = val.trim() ? val.trim().split(/\s+/).length : 0;
+      if (statWords) statWords.textContent = String(words);
+      if (statChars) statChars.textContent = String(val.length);
+      if (statLines) statLines.textContent = String(val ? val.split('\n').length : 0);
+    }
+
+    function surround(before: string, after: string, placeholder: string) {
+      if (!inputEl) return;
+      const start = inputEl.selectionStart;
+      const end = inputEl.selectionEnd;
+      const selected = inputEl.value.slice(start, end) || placeholder;
+      const text = inputEl.value;
+      inputEl.value = text.slice(0, start) + before + selected + after + text.slice(end);
+      inputEl.focus();
+      inputEl.selectionStart = start + before.length;
+      inputEl.selectionEnd = start + before.length + selected.length;
+      render();
+    }
+
+    function applyTool(action: string) {
+      switch (action) {
+        case 'bold': surround('**', '**', 'bold text'); break;
+        case 'italic': surround('_', '_', 'italic text'); break;
+        case 'heading': surround('## ', '', 'Heading'); break;
+        case 'link': surround('[', '](https://)', 'link text'); break;
+        case 'code': surround('`', '`', 'code'); break;
+        case 'list': surround('- ', '', 'List item'); break;
+      }
+    }
+
+    toolBtns.forEach((btn) => {
+      btn.addEventListener('click', () => applyTool(btn.dataset.md || ''));
+    });
+
+    inputEl.addEventListener('input', render);
+
+    btnClear?.addEventListener('click', () => {
+      inputEl.value = '';
+      localStorage.removeItem(STORAGE_KEY);
+      render();
+      inputEl.focus();
+    });
+
+    btnExample?.addEventListener('click', () => {
+      inputEl.value = `# Markdown Playground
+
+Write **Markdown** and see it _rendered_ live.
+
+## Features
+- Live split-screen preview
+- GitHub Flavored Markdown
+- Auto-saves your draft
+
+### Code
+\`\`\`js
+console.log("Hello, DevXTools!");
+\`\`\`
+
+| Feature | Status |
+| ------- | ------ |
+| Tables  | ✅ |
+| Lists   | ✅ |
+
+> Tip: select text and click **B** to make it bold.`;
+      render();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'x') { e.preventDefault(); btnClear?.click(); }
+    });
+
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) inputEl.value = saved;
+    render();
+  }
+
+  document.addEventListener('DOMContentLoaded', initTool);
+  document.addEventListener('astro:page-load', initTool);
+</script>
+
+<style>
+  .prose h1 { font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem; }
+  .prose h2 { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .prose h3 { font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .prose p { margin-bottom: 0.75rem; }
+  .prose ul, .prose ol { padding-left: 1.5rem; margin-bottom: 0.75rem; }
+  .prose li { margin-bottom: 0.25rem; }
+  .prose blockquote { border-left: 3px solid var(--color-primary, #00ff88); padding-left: 1rem; margin: 0.75rem 0; opacity: 0.85; }
+  .prose pre { background: #111; padding: 1rem; border-radius: 0.5rem; overflow-x: auto; margin: 0.75rem 0; }
+  .prose code { font-family: monospace; font-size: 0.875rem; }
+  .prose table { width: 100%; border-collapse: collapse; margin: 0.75rem 0; }
+  .prose th, .prose td { border: 1px solid #333; padding: 0.5rem; text-align: left; }
+  .prose th { background: #1a1a1a; font-weight: 600; }
+  .prose hr { border-color: #333; margin: 1rem 0; }
+  .prose a { color: var(--color-primary, #00ff88); text-decoration: underline; }
+  .prose img { max-width: 100%; border-radius: 0.5rem; }
+  .prose del { opacity: 0.5; }
+</style>

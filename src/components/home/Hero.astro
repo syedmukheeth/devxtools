@@ -51,8 +51,10 @@ const { topTools } = Astro.props;
           </div>
         </div>
 
-        <div class="mt-8 flex flex-wrap justify-center lg:justify-start gap-4 font-mono text-xs text-textmuted">
+        <div class="mt-8 flex flex-wrap justify-center lg:justify-start gap-x-4 gap-y-2 font-mono text-xs text-textmuted">
+          <span class="flex items-center gap-1.5"><div class="w-1.5 h-1.5 rounded-full bg-primary/80"></div> 29 tools</span>
           <span class="flex items-center gap-1.5"><div class="w-1.5 h-1.5 rounded-full bg-primary/80"></div> Client-side only</span>
+          <span class="flex items-center gap-1.5"><div class="w-1.5 h-1.5 rounded-full bg-primary/80"></div> No signup</span>
           <span class="flex items-center gap-1.5"><div class="w-1.5 h-1.5 rounded-full bg-primary/80"></div> 100% Free</span>
         </div>
       </div>
@@ -61,7 +63,13 @@ const { topTools } = Astro.props;
       <div class="w-full lg:w-7/12">
         <div class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
           {topTools.map(tool => (
-            <ToolCard {...tool} />
+            <ToolCard
+              title={tool.name}
+              description={tool.description}
+              icon={tool.icon}
+              href={`/tools/${tool.slug}`}
+              tags={[tool.category]}
+            />
           ))}
         </div>
       </div>
@@ -98,7 +106,7 @@ const { topTools } = Astro.props;
     { name: 'Text Chunker', slug: 'text-chunker', desc: 'Split text into chunks', icon: '✂' },
   ];
 
-  var heroInput = document.getElementById('hero-search');
+  var heroInput = document.getElementById('hero-search') as HTMLInputElement | null;
   var heroResults = document.getElementById('hero-results');
   var heroList = document.getElementById('hero-results-list');
   var selectedIdx = 0;
@@ -146,7 +154,7 @@ const { topTools } = Astro.props;
 
   function updateHeroSelection() {
     if (!heroList) return;
-    heroList.querySelectorAll('.hero-result-item').forEach(function(el, i) {
+    heroList.querySelectorAll<HTMLElement>('.hero-result-item').forEach(function(el, i) {
       if (i === selectedIdx) {
         el.style.background = '#1a1a1a';
         el.style.borderLeft = '2px solid #00ff88';
@@ -159,7 +167,7 @@ const { topTools } = Astro.props;
 
   if (heroInput) {
     heroInput.addEventListener('input', function() {
-      renderHeroResults(this.value);
+      renderHeroResults(heroInput!.value);
     });
 
     heroInput.addEventListener('keydown', function(e) {
@@ -182,7 +190,7 @@ const { topTools } = Astro.props;
 
     // Close dropdown on outside click
     document.addEventListener('click', function(e) {
-      if (!document.getElementById('hero-search-wrapper').contains(e.target)) {
+      if (!document.getElementById('hero-search-wrapper')?.contains(e.target as Node)) {
         heroResults.classList.add('hidden');
       }
     });

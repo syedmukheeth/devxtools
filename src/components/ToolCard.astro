@@ -3,15 +3,22 @@ import Card from './ui/Card.astro';
 import Badge from './ui/Badge.astro';
 
 interface Props {
-  title: string;
+  title?: string;
+  name?: string;
+  slug?: string;
   description: string;
   icon: string;
-  href: string;
+  href?: string;
+  category?: string;
   tags?: string[];
   isNew?: boolean;
 }
 
-const { title, description, icon, href, tags = [], isNew = false } = Astro.props;
+const props = Astro.props;
+const title = props.title ?? props.name ?? '';
+const href = props.href ?? (props.slug ? `/tools/${props.slug}` : '#');
+const tags = props.tags ?? (props.category ? [props.category] : []);
+const { description, icon, isNew = false } = props;
 ---
 
 <a href={href} class="group block h-full">

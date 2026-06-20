@@ -1,0 +1,158 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import Button from '../../components/ui/Button.astro';
+import CopyButton from '../../components/CopyButton.astro';
+
+const faqs = [
+  { q: "How does the DOCX to Markdown converter work?", a: "It reads your Microsoft Word (.docx) file directly in your browser using the Mammoth library to extract semantic HTML, then converts that HTML into clean Markdown. Headings, lists, bold, italics, links, and tables are preserved." },
+  { q: "Is my Word document private?", a: "Yes. The file is parsed 100% locally in your browser and never uploaded to any server, making it safe for confidential or proprietary documents." },
+  { q: "Which file formats are supported?", a: "Modern Word documents in the .docx format are supported. Legacy .doc files are not supported — re-save them as .docx in Word first." },
+  { q: "Why convert DOCX to Markdown?", a: "Markdown is lightweight, version-control friendly, and ideal for documentation sites, README files, and feeding clean text to AI models without bloated formatting metadata." },
+  { q: "Does it extract images?", a: "This tool focuses on text and structure. Inline images are omitted to keep the Markdown output clean and portable." }
+];
+
+const relatedTools = [
+  { name: "PDF to Markdown", slug: "pdf-to-markdown", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg>' },
+  { name: "HTML to Markdown", slug: "html-to-markdown", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>' },
+  { name: "Markdown to DOCX", slug: "markdown-to-docx", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M9 9h6"/><path d="M9 13h6"/><path d="M9 17h4"/></svg>' }
+];
+
+const howToSteps = [
+  "Drag and drop a .docx file into the upload zone, or click to browse.",
+  "Your browser extracts the document structure and converts it to Markdown offline.",
+  "Copy the Markdown output for your docs, README, or AI prompts."
+];
+---
+
+<ToolLayout
+  title="DOCX to Markdown Converter — Free Online Tool"
+  description="Convert Microsoft Word (.docx) files to clean Markdown instantly. Client-side — your document never leaves your browser."
+  toolSlug="docx-to-markdown"
+  keywords="docx to markdown, word to markdown, convert docx to md, doc to markdown, word document to markdown"
+  faqs={faqs}
+  relatedTools={relatedTools}
+  howToSteps={howToSteps}
+>
+  <div class="flex flex-col gap-6">
+    <div id="error-msg" role="alert" aria-live="polite" style="display:none;color:#f87171;background:#1a0505;border:1px solid #f8717144;padding:10px 14px;border-radius:6px;font-size:13px;margin-top:8px"></div>
+
+    <div class="bg-primary/10 border border-primary/20 text-primary p-3 rounded-lg text-sm flex items-center justify-center gap-2">
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+      <strong>Client-side only:</strong> Your document never leaves your browser.
+    </div>
+
+    <!-- Drop Zone -->
+    <div id="drop-zone" class="relative w-full h-48 bg-[#0a0a0a] border-2 border-dashed border-[#2e2e2e] hover:border-primary/50 hover:bg-primary/5 rounded-xl flex flex-col items-center justify-center cursor-pointer transition-all duration-300">
+      <input type="file" id="file-input" accept=".docx" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" />
+      <svg class="w-10 h-10 text-textmuted mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+      </svg>
+      <p class="text-textprimary font-medium mb-1">Click to upload or drag &amp; drop</p>
+      <p class="text-textmuted text-sm font-mono">.docx files only</p>
+    </div>
+
+    <!-- Loading -->
+    <div id="loading-state" style="display:none;" class="flex-col items-center justify-center py-8">
+      <div class="w-8 h-8 border-4 border-[#2e2e2e] border-t-primary rounded-full animate-spin mb-4"></div>
+      <p class="text-textmuted font-mono animate-pulse">Converting document...</p>
+    </div>
+
+    <!-- Output -->
+    <div id="output-section" style="display:none;" class="flex-col gap-4">
+      <div class="flex items-center justify-end">
+        <Button id="btn-clear" variant="danger" size="md" class="tool-btn gap-2" aria-label="Clear">Clear</Button>
+      </div>
+      <div class="relative w-full h-[500px] bg-[#0d0d0d] border border-[#1e1e1e] rounded-lg overflow-hidden">
+        <textarea id="md-output" readonly class="absolute inset-0 w-full h-full p-4 bg-transparent text-[#f0f0f0] font-mono text-[14px] leading-relaxed resize-none outline-none z-10"></textarea>
+        <div class="absolute bottom-4 left-4 right-4 sm:left-auto z-20">
+          <CopyButton targetId="md-output" />
+        </div>
+      </div>
+    </div>
+  </div>
+  <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+  <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/turndown/7.1.2/turndown.min.js"></script>
+</ToolLayout>
+
+<script>
+  function initTool() {
+    const dropZone = document.getElementById('drop-zone');
+    const fileInput = document.getElementById('file-input') as HTMLInputElement | null;
+    const loadingState = document.getElementById('loading-state');
+    const outputSection = document.getElementById('output-section');
+    const mdOutput = document.getElementById('md-output') as HTMLTextAreaElement | null;
+    const btnClear = document.getElementById('btn-clear') as HTMLButtonElement | null;
+
+    if (!dropZone || !fileInput) return;
+
+    function showError(msg: string) {
+      const el = document.getElementById('error-msg');
+      if (el) { el.textContent = msg; (el as HTMLElement).style.display = 'block'; }
+    }
+
+    ['dragenter', 'dragover', 'dragleave', 'drop'].forEach((evt) => {
+      dropZone!.addEventListener(evt, (e) => { e.preventDefault(); e.stopPropagation(); });
+    });
+    ['dragenter', 'dragover'].forEach((evt) => {
+      dropZone!.addEventListener(evt, () => dropZone!.classList.add('border-primary', 'bg-primary/10'));
+    });
+    ['dragleave', 'drop'].forEach((evt) => {
+      dropZone!.addEventListener(evt, () => dropZone!.classList.remove('border-primary', 'bg-primary/10'));
+    });
+    dropZone.addEventListener('drop', (e) => {
+      const dt = (e as DragEvent).dataTransfer;
+      if (dt && dt.files.length) processFile(dt.files[0]);
+    });
+
+    fileInput.addEventListener('change', (e) => {
+      const target = e.target as HTMLInputElement;
+      if (target.files && target.files.length) processFile(target.files[0]);
+    });
+
+    async function processFile(file: File) {
+      const el = document.getElementById('error-msg');
+      if (el) (el as HTMLElement).style.display = 'none';
+
+      if (!file.name.toLowerCase().endsWith('.docx')) {
+        showError('Please upload a .docx file. Legacy .doc files are not supported.');
+        return;
+      }
+
+      if (dropZone) dropZone.style.display = 'none';
+      if (loadingState) loadingState.style.display = 'flex';
+
+      try {
+        const arrayBuffer = await file.arrayBuffer();
+        // @ts-ignore - mammoth loaded via CDN
+        const result = await (window as any).mammoth.convertToHtml({ arrayBuffer });
+        // @ts-ignore - TurndownService loaded via CDN
+        const turndown = new (window as any).TurndownService({ headingStyle: 'atx', codeBlockStyle: 'fenced' });
+        const markdown = turndown.turndown(result.value || '');
+
+        if (mdOutput) mdOutput.value = markdown.trim() || '_(No text content found in document.)_';
+        if (loadingState) loadingState.style.display = 'none';
+        if (dropZone) dropZone.style.display = '';
+        if (outputSection) outputSection.style.display = 'flex';
+      } catch (err: any) {
+        if (loadingState) loadingState.style.display = 'none';
+        if (dropZone) dropZone.style.display = '';
+        showError('Failed to convert document: ' + (err.message || 'Unknown error'));
+      }
+    }
+
+    function clearAll() {
+      if (fileInput) fileInput.value = '';
+      if (mdOutput) mdOutput.value = '';
+      if (outputSection) outputSection.style.display = 'none';
+      if (dropZone) dropZone.style.display = '';
+    }
+
+    btnClear?.addEventListener('click', clearAll);
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'x') { e.preventDefault(); clearAll(); }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', initTool);
+  document.addEventListener('astro:page-load', initTool);
+</script>

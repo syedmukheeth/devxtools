@@ -1,0 +1,140 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import Button from '../../components/ui/Button.astro';
+import CopyButton from '../../components/CopyButton.astro';
+
+const faqs = [
+  { q: "How does URL to Markdown work?", a: "Enter a public web page URL and the tool fetches the page through a reader service and returns the main content as clean Markdown — stripping navigation, ads, and boilerplate. It's ideal for turning articles into LLM-ready context." },
+  { q: "Does this tool run fully offline?", a: "No. Unlike most DevXTools utilities, fetching a remote URL requires a network request. This tool routes the fetch through the public Jina AI Reader service to bypass browser CORS restrictions. Don't use it for private or authenticated pages." },
+  { q: "Why convert a web page to Markdown?", a: "Markdown is compact and clean, which makes it perfect for feeding article content into ChatGPT, Claude, or a RAG pipeline without wasting tokens on HTML and layout markup." },
+  { q: "Can it read pages behind a login?", a: "No. Only publicly accessible pages can be fetched. Pages requiring authentication, cookies, or JavaScript-gated content may not convert correctly." },
+  { q: "Is there a length limit?", a: "Very large pages may be truncated by the reader service. For best results use article or documentation pages." }
+];
+
+const relatedTools = [
+  { name: "HTML to Markdown", slug: "html-to-markdown", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>' },
+  { name: "PDF to Markdown", slug: "pdf-to-markdown", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg>' },
+  { name: "Token Counter", slug: "token-counter", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>' }
+];
+
+const howToSteps = [
+  "Paste the URL of a public web page or article.",
+  "Click 'Fetch & Convert' to retrieve and clean the content.",
+  "Copy the Markdown for your notes, docs, or AI prompts."
+];
+---
+
+<ToolLayout
+  title="URL to Markdown Converter — Free Online Tool"
+  description="Fetch any public web page and convert its main content to clean Markdown. Great for turning articles into AI-ready context."
+  toolSlug="url-to-markdown"
+  keywords="url to markdown, webpage to markdown, website to markdown, html url to md, article to markdown"
+  faqs={faqs}
+  relatedTools={relatedTools}
+  howToSteps={howToSteps}
+>
+  <div class="flex flex-col gap-6">
+    <div id="error-msg" role="alert" aria-live="polite" style="display:none;color:#f87171;background:#1a0505;border:1px solid #f8717144;padding:10px 14px;border-radius:6px;font-size:13px;margin-top:8px"></div>
+
+    <div class="bg-secondary/10 border border-secondary/20 text-secondary p-3 rounded-lg text-sm flex items-start gap-2">
+      <svg class="w-4 h-4 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+      <span><strong>Heads up:</strong> This tool sends the URL to the public Jina AI Reader service to fetch the page (required to bypass browser CORS). Use it only for public pages.</span>
+    </div>
+
+    <!-- Input Row -->
+    <div class="flex flex-col sm:flex-row gap-3">
+      <input id="url-input" type="url" inputmode="url" placeholder="https://example.com/article" class="flex-1 bg-[#0d0d0d] border border-[#1e1e1e] rounded-lg px-4 py-3 font-mono text-sm text-textprimary focus:border-primary focus:ring-1 focus:ring-primary/50 outline-none transition-all" aria-label="Page URL" />
+      <Button id="btn-fetch" variant="primary" size="md" class="tool-btn gap-2" aria-label="Fetch and convert">
+        Fetch &amp; Convert
+      </Button>
+      <Button id="btn-clear" variant="danger" size="md" class="tool-btn gap-2" aria-label="Clear">
+        Clear
+      </Button>
+    </div>
+
+    <!-- Loading -->
+    <div id="loading-state" style="display:none;" class="flex items-center justify-center gap-3 py-6">
+      <div class="w-6 h-6 border-4 border-[#2e2e2e] border-t-primary rounded-full animate-spin"></div>
+      <p class="text-textmuted font-mono animate-pulse">Fetching page…</p>
+    </div>
+
+    <!-- Output -->
+    <div class="flex flex-col h-full relative">
+      <label for="md-output" class="mb-2 text-sm font-medium font-mono text-secondary/80 tracking-wide uppercase">Markdown Output</label>
+      <div class="relative w-full h-[460px] bg-[#0a0a0a] border border-[#1e1e1e] rounded-lg overflow-hidden">
+        <textarea id="md-output" readonly class="absolute inset-0 w-full h-full p-4 bg-transparent text-[#f0f0f0] font-mono text-[14px] leading-relaxed resize-none outline-none z-10" placeholder="Converted Markdown will appear here…" aria-label="Markdown output"></textarea>
+        <div class="absolute bottom-4 left-4 right-4 sm:left-auto z-20">
+          <CopyButton targetId="md-output" />
+        </div>
+      </div>
+    </div>
+  </div>
+</ToolLayout>
+
+<script>
+  function initTool() {
+    const urlInput = document.getElementById('url-input') as HTMLInputElement | null;
+    const btnFetch = document.getElementById('btn-fetch') as HTMLButtonElement | null;
+    const btnClear = document.getElementById('btn-clear') as HTMLButtonElement | null;
+    const mdOutput = document.getElementById('md-output') as HTMLTextAreaElement | null;
+    const loadingState = document.getElementById('loading-state');
+
+    if (!urlInput || !mdOutput) return;
+
+    function showError(msg: string) {
+      const el = document.getElementById('error-msg');
+      if (el) { el.textContent = msg; (el as HTMLElement).style.display = 'block'; }
+    }
+    function clearError() {
+      const el = document.getElementById('error-msg');
+      if (el) (el as HTMLElement).style.display = 'none';
+    }
+
+    async function fetchAndConvert() {
+      if (!urlInput || !mdOutput) return;
+      let url = urlInput.value.trim();
+      if (!url) { showError('Please enter a URL first.'); return; }
+      if (!/^https?:\/\//i.test(url)) { url = 'https://' + url; urlInput.value = url; }
+
+      try {
+        // Validate URL shape early
+        new URL(url);
+      } catch {
+        showError('That does not look like a valid URL.');
+        return;
+      }
+
+      clearError();
+      if (loadingState) loadingState.style.display = 'flex';
+      if (btnFetch) btnFetch.setAttribute('disabled', 'true');
+      mdOutput.value = '';
+
+      try {
+        const res = await fetch('https://r.jina.ai/' + url, { headers: { 'Accept': 'text/plain' } });
+        if (!res.ok) throw new Error('Reader service returned status ' + res.status);
+        const text = await res.text();
+        mdOutput.value = text.trim() || '_(No readable content found at that URL.)_';
+      } catch (err: any) {
+        showError('Failed to fetch page: ' + (err.message || 'network error') + '. The page may be private, blocked, or offline.');
+      } finally {
+        if (loadingState) loadingState.style.display = 'none';
+        if (btnFetch) btnFetch.removeAttribute('disabled');
+      }
+    }
+
+    btnFetch?.addEventListener('click', fetchAndConvert);
+    urlInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); fetchAndConvert(); }
+    });
+
+    btnClear?.addEventListener('click', () => {
+      urlInput.value = '';
+      mdOutput.value = '';
+      clearError();
+      urlInput.focus();
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', initTool);
+  document.addEventListener('astro:page-load', initTool);
+</script>
